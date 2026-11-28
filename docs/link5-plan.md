@@ -27,3 +27,12 @@ Every screen is desktop + mobile, so ~2 files per board. Two new canvases:
 
 Repeats are built as one source with a prop (module, role, question), so they cost little but every board still ships.
 After batch 12: audit, then handoff (same set as Landing / Link 4).
+
+## Progress
+Canvas 5A: https://claude.ai/artifact/32JUkwQKfQunJHbtreJVvo (local `design/canvas5a/project/`).
+Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1, `canvas5a.py` lays out canvas.json from `vb*_boards.json` + `vb*_h.json`). After running a generator, run `design/tools/cleancss.py design/canvas5a/project`.
+
+- **Batch 1, part 1 (done 2026-11-28):** 10 screens × desktop + mobile = 20 boards, one source `Validator.dc.html` (`state` = layout | new | approved | active | nowork | returning; `ov` = bell | me | cop | ask, also toggled live in Play).
+  S0-Layout, S0-Bell, S0-Account, S0-Copilot, S0-AskCopilot, D-01 just joined, D-05 approved, D-06 active work, D-07 no work, D-08b back after time away.
+- **Batch 1, next:** S0 dialog / state patterns, remaining D states (D-02…D-04, D-08a, D-09, D-10a/b), UPD, NOVA notices. Then the quality pass (`docs/batch-quality-prompt.md`).
+- Sidebar links other than Dashboard are `#` until their batches exist.

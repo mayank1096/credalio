@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "title": "Credalio · Link 5A · Becoming a validator",
+ "attachments": {},
+ "boards": {
+  "S0-Layout.dc.html": {
+   "x": 0,
+   "y": 140,
+   "w": 1440,
+   "h": 955,
+   "title": "Shell · layout: sidebar, header, footer · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-Layout-Mobile.dc.html": {
+   "x": 1520,
+   "y": 140,
+   "w": 390,
+   "h": 1173,
+   "title": "Shell · layout: sidebar, header, footer · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "S0-Bell.dc.html": {
+   "x": 0,
+   "y": 1473,
+   "w": 1440,
+   "h": 900,
+   "title": "Shell · notifications (bell) · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-Bell-Mobile.dc.html": {
+   "x": 1520,
+   "y": 1473,
+   "w": 390,
+   "h": 844,
+   "title": "Shell · notifications (bell) · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "S0-Account.dc.html": {
+   "x": 0,
+   "y": 2533,
+   "w": 1440,
+   "h": 900,
+   "title": "Shell · account menu · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-Account-Mobile.dc.html": {
+   "x": 1520,
+   "y": 2533,
+   "w": 390,
+   "h": 844,
+   "title": "Shell · account menu · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "S0-Copilot.dc.html": {
+   "x": 0,
+   "y": 3593,
+   "w": 1440,
+   "h": 900,
+   "title": "Shell · Nova pill · Creio quick view · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-Copilot-Mobile.dc.html": {
+   "x": 1520,
+   "y": 3593,
+   "w": 390,
+   "h": 844,
+   "title": "Shell · Nova pill · Creio quick view · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "S0-AskCopilot.dc.html": {
+   "x": 0,
+   "y": 4653,
+   "w": 1440,
+   "h": 900,
+   "title": "Shell · Ask Nova panel · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-AskCopilot-Mobile.dc.html": {
+   "x": 1520,
+   "y": 4653,
+   "w": 390,
+   "h": 844,
+   "title": "Shell · Ask Nova panel · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-01-NewJoined.dc.html": {
+   "x": 0,
+   "y": 6053,
+   "w": 1440,
+   "h": 1315,
+   "title": "Dashboard · just joined (readiness 2 of 4) · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-01-NewJoined-Mobile.dc.html": {
+   "x": 1520,
+   "y": 6053,
+   "w": 390,
+   "h": 2115,
+   "title": "Dashboard · just joined (readiness 2 of 4) · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-05-Activated.dc.html": {
+   "x": 0,
+   "y": 8328,
+   "w": 1440,
+   "h": 1375,
+   "title": "Dashboard · newly approved: setup and offers · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-05-Activated-Mobile.dc.html": {
+   "x": 1520,
+   "y": 8328,
+   "w": 390,
+   "h": 2139,
+   "title": "Dashboard · newly approved: setup and offers · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-06-ActiveWork.dc.html": {
+   "x": 0,
+   "y": 10627,
+   "w": 1440,
+   "h": 1560,
+   "title": "Dashboard · active work · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-06-ActiveWork-Mobile.dc.html": {
+   "x": 1520,
+   "y": 10627,
+   "w": 390,
+   "h": 2634,
+   "title": "Dashboard · active work · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-07-NoWork.dc.html": {
+   "x": 0,
+   "y": 13421,
+   "w": 1440,
+   "h": 1309,
+   "title": "Dashboard · no active work · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-07-NoWork-Mobile.dc.html": {
+   "x": 1520,
+   "y": 13421,
+   "w": 390,
+   "h": 2348,
+   "title": "Dashboard · no active work · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-08b-Returning.dc.html": {
+   "x": 0,
+   "y": 15929,
+   "w": 1440,
+   "h": 1269,
+   "title": "Dashboard · back after time away · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-08b-Returning-Mobile.dc.html": {
+   "x": 1520,
+   "y": 15929,
+   "w": 390,
+   "h": 1878,
+   "title": "Dashboard · back after time away · Mobile",
+   "page": "main",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-28T09:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "row-vb1-0",
+  "row-vb1-1"
+ ],
+ "notes": {
+  "row-vb1-0": {
+   "x": 0,
+   "y": 0,
+   "text": "Batch 1 · Validator shell: layout, notifications, account, Nova",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb1-1": {
+   "x": 0,
+   "y": 5913,
+   "text": "Batch 1 · Validator dashboard: from just joined to back after time away",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  }
+ },
+ "order": [
+  "S0-Layout.dc.html",
+  "S0-Layout-Mobile.dc.html",
+  "S0-Bell.dc.html",
+  "S0-Bell-Mobile.dc.html",
+  "S0-Account.dc.html",
+  "S0-Account-Mobile.dc.html",
+  "S0-Copilot.dc.html",
+  "S0-Copilot-Mobile.dc.html",
+  "S0-AskCopilot.dc.html",
+  "S0-AskCopilot-Mobile.dc.html",
+  "D-01-NewJoined.dc.html",
+  "D-01-NewJoined-Mobile.dc.html",
+  "D-05-Activated.dc.html",
+  "D-05-Activated-Mobile.dc.html",
+  "D-06-ActiveWork.dc.html",
+  "D-06-ActiveWork-Mobile.dc.html",
+  "D-07-NoWork.dc.html",
+  "D-07-NoWork-Mobile.dc.html",
+  "D-08b-Returning.dc.html",
+  "D-08b-Returning-Mobile.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "main",
+   "name": "Becoming a validator"
+  }
+ ]
+}

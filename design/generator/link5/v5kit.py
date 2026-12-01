@@ -38,6 +38,7 @@ def fix(s):
     return s
 
 def write(name, s):
+    if os.environ.get('V5_NOWRITE'): return
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, name), 'w').write(fix(s))
 

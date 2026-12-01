@@ -13,7 +13,7 @@ from l4kit import field
 
 QS = json.load(open(os.path.join(HERE, 'vo_q.json')))
 BASE = (kit.KIT_CSS + '\n' + dash.DASH_CSS + l4kit.BASE_CSS + SHELL_CSS + FOCUS_CSS + open(os.path.join(HERE, 'vb1.css')).read() + open(os.path.join(HERE, 'vb1c.css')).read()
-        + open(os.path.join(HERE, 'vb3.css')).read().replace('SCENE', SCENE) + open(os.path.join(HERE, 'vb4.css')).read())
+        + open(os.path.join(HERE, 'vb3.css')).read().replace('SCENE', SCENE).replace('.vf-main:has(.id-wrap){min-height:calc(100vh - 68px);box-sizing:border-box}', '').replace('.vf-root:has(.id-wrap) .vf-main{position:static}', '') + open(os.path.join(HERE, 'vb4.css')).read())
 TICK = '<svg class="ko-tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1"></path></svg>'
 def tagv(t, tone=''):
     return '<span class="ds-tag %s">%s%s</span>' % (tone, ck(11) if tone == 'green' else '', t)
@@ -80,8 +80,8 @@ def tabs(m, on):
 
 def mhead(m, status):
     M = MODS[m - 1]
-    return '''<div class="vo-mh"><div class="vo-mn" aria-hidden="true">%02d</div><div><span class="vl-k">Module %d of 6 · %s</span><h1 class="vd-h1">%s</h1><p class="vd-sub">%s</p>
-<div class="vl-meta"><span class="ds-tag line">%s%s</span>%s</div></div></div>''' % (m, m, M['k'], M['t'], M['lead'], ic('clock', 12), M['d'], status)
+    return '''<div class="vo-mh"><div class="vo-mn" aria-hidden="true">%02d</div><div><span class="vl-k">%s</span><h1 class="vd-h1">%s</h1><p class="vd-sub">%s</p>
+<div class="vl-meta"><span class="ds-tag line">%s%s</span>%s</div></div></div>''' % (m, M['k'], M['t'], M['lead'], ic('clock', 12), M['d'], status)
 
 def module_rail(m, on):
     steps = [('Overview', 'What you’ll learn'), ('Video lesson', 'About 5 minutes'), ('What to remember', '3 key points'), ('Knowledge check', '5 questions')]
@@ -101,21 +101,18 @@ def special(m, open_role='ev'):
         cards = ''.join('<details class="vo-role%s"%s><summary>%s<div><span class="vd-k">%s</span><b>%s</b></div>%s</summary><div class="vo-rb"><p class="vo-rq">%s</p><p>%s</p><div class="vo-ex"><span class="vd-k">Personal budgeting example</span><p>%s</p></div><p class="vo-out"><b>Review output</b> %s</p></div></details>' % (
             ' on' if k == open_role else '', ' open' if k == open_role else '', chip_ic(i), cat, t, ic('down', 16), q, d, ex, out) for k, t, cat, q, d, ex, out, i in R)
         return '''<section class="ds-card vd-card"><div class="vd-ch"><h3>Meet the three validator roles</h3><span class="vd-k">Tap a role to open it</span></div><div class="vo-roles">%s</div>
-<div class="vo-two"><div class="vo-mine">%s<div><span class="vd-k">Your approved role</span><b>Educational Validator</b><small>Learning design, outcomes and instructional quality</small></div>%s</div>
-<div class="vo-lead">%s<div><span class="vd-k">Who leads a case?</span><p>The highest-ranked eligible validator on the case becomes the Lead Validator. They coordinate the team and bring findings together.</p></div></div></div></section>''' % (
-            cards, chip_ic('path', 'ok'), tagv('Approved', 'green'), chip_ic('users'))
+<p class="vo-who">%s<span>Your approved role: <b>Educational Validator</b></span>%s<span class="vo-wlead">Who leads a case?%s</span></p>
+</section>''' % (cards, chip_ic('path', 'ok'), tagv('Approved', 'green'), tip('The highest-ranked eligible validator on the case becomes the Lead Validator. They coordinate the team and bring findings together.'))
     if m == 3:
         S = [('Receive assignment', 'An invitation appears in your workspace. It isn’t accepted until you accept it.'), ('Review and declare', 'Check your expertise and time, and declare any conflict of interest.'),
              ('Accept and open the workspace', 'Work in the secure workspace. Never download or share protected content.'), ('Review and record findings', 'Examine the materials, record evidence and apply the criteria.'),
              ('Clarify and collaborate', 'Ask through the case, discuss with your team, join meetings if needed.'), ('Submit your review', 'Submit your independent assessment once it’s complete.'), ('Final outcome', 'The Lead Validator brings the team’s findings together under Credalio’s rules.')]
-        return '<section class="ds-card vd-card"><div class="vd-ch"><h3>The validation journey</h3><span class="vd-k">7 stages, from invitation to outcome</span></div><ol class="vo-jr">%s</ol><p class="vo-te">%s<span><b>Training example</b> · Introduction to Personal Budgeting. These steps explain the process only; nothing here opens a live case.</span></p></section>' % (
-            ''.join('<li><i>%d</i><div><b>%s</b><small>%s</small></div></li>' % (n + 1, a, b) for n, (a, b) in enumerate(S)), ic('help', 15))
+        return '<section class="ds-card vd-card"><div class="vd-ch"><h3>The validation journey' + tip('Training example: Introduction to Personal Budgeting. These steps explain the process only; nothing here opens a live case.') + '</h3><span class="vd-k">7 stages, from invitation to outcome</span></div><ol class="vo-jr">%s</ol></section>' % (''.join('<li><i>%d</i><div><b>%s</b><small>%s</small></div></li>' % (n + 1, a, b) for n, (a, b) in enumerate(S)))
     if m == 4:
         return '''<section class="ds-card vd-card"><div class="vd-ch"><h3>From evidence to outcome</h3></div>
 <div class="vo-flow3"><div><i>1</i><b>Review</b><small>Examine evidence</small></div><span class="vo-ar">%s</span><div><i>2</i><b>Score</b><small>Apply criteria</small></div><span class="vo-ar">%s</span><div><i>3</i><b>Outcome</b><small>Determine quality</small></div></div>
-<div class="vo-tiers"><div class="t g"><span class="vo-med"></span><b>Gold</b><small>Excellent quality</small></div><div class="t s"><span class="vo-med"></span><b>Silver</b><small>Strong quality</small></div><div class="t b"><span class="vo-med"></span><b>Bronze</b><small>Meets standards</small></div></div>
-<p class="vo-te">%s<span>Thresholds and mandatory criteria are set by the approved framework. You never choose a tier yourself.</span></p>
-<div class="vo-efr"><div><span class="vd-k">Evidence</span><p>The outcome “create a monthly budget” has no matching practice activity.</p></div><div><span class="vd-k">Finding</span><p>Learners have no chance to practise the intended skill.</p></div><div><span class="vd-k">Recommendation</span><p>Add an activity where learners prepare a monthly budget.</p></div></div></section>''' % (ic('arrowr', 18), ic('arrowr', 18), ic('help', 15))
+<span class="vd-k vo-tk">Quality tiers%s</span><div class="vo-tiers"><div class="t g"><span class="vo-med"></span><b>Gold</b><small>Excellent quality</small></div><div class="t s"><span class="vo-med"></span><b>Silver</b><small>Strong quality</small></div><div class="t b"><span class="vo-med"></span><b>Bronze</b><small>Meets standards</small></div></div>
+<div class="vo-efr"><div><span class="vd-k">Evidence</span><p>The outcome “create a monthly budget” has no matching practice activity.</p></div><div><span class="vd-k">Finding</span><p>Learners have no chance to practise the intended skill.</p></div><div><span class="vd-k">Recommendation</span><p>Add an activity where learners prepare a monthly budget.</p></div></div></section>''' % (ic('arrowr', 18), ic('arrowr', 18), tip('Thresholds and mandatory criteria are set by the approved framework. You never choose a tier yourself.'))
     if m == 5:
         C = [('chat', 'Team discussion', 'Discuss findings with the assigned validators', 'Validators only · internal'), ('send', 'Creator clarification', 'Ask for missing information or evidence', 'Linked to the case · documented'), ('cal', 'Coordinated meetings', 'Resolve open issues in a scheduled meeting', 'Arranged by the Lead Validator')]
         return '''<section class="ds-card vd-card"><div class="vd-ch"><h3>How collaboration works</h3></div><div class="vo-ch3">%s</div></section>
@@ -125,8 +122,7 @@ def special(m, open_role='ev'):
             ''.join('<div class="vo-c">%s<b>%s</b><small>%s</small><span class="ds-tag line">%s</span></div>' % (chip_ic(i), a, b, c) for i, a, b, c in C), nova_av('sm'), SPARK, ck(11), ck(11), ck(11), ic('x', 12))
     if m == 6:
         R = [('Be impartial', 'Judge the evidence, not the creator.'), ('Protect content', 'Keep learning materials secure.'), ('Disclose conflicts', 'Declare anything affecting independence.'), ('Act professionally', 'Communicate respectfully.')]
-        return '<section class="ds-card vd-card"><div class="vd-ch"><h3>Your professional responsibilities</h3></div><div class="vo-r4">%s</div><p class="vo-te">%s<span>Orientation is one step. Live validation also needs role training, the workspace assessment and final authorization.</span></p></section>' % (
-            ''.join('<div><i>%02d</i><b>%s</b><small>%s</small></div>' % (n + 1, a, b) for n, (a, b) in enumerate(R)), ic('lock', 15))
+        return '<section class="ds-card vd-card"><div class="vd-ch"><h3>Your professional responsibilities</h3></div><div class="vo-r4">%s</div></section>' % ''.join('<div><i>%02d</i><b>%s</b><small>%s</small></div>' % (n + 1, a, b) for n, (a, b) in enumerate(R))
     return ''
 
 def overview(m, role='ev'):
@@ -146,8 +142,8 @@ def video(m, transcript=False):
 <p class="vl-cap">%s</p><div class="vl-ctl"><button type="button" class="vl-play" aria-label="Pause">%s</button><span class="vl-t">2:10 / 5:00</span><div class="vl-prog"><i style="width: 43%%"></i><b style="left: 43%%"></b></div><span class="vl-cc">CC</span><span class="vl-cc">1×</span><span class="vl-cc">%s</span></div></div>''' % (
         ck(14), av(M1, 'EV', 26), m, M['cap'], PAUSE, ic('layers', 14))
     chap = '<ol class="vo-chap">%s</ol>' % ''.join('<li class="%s"><span>%s</span><b>%s</b></li>' % ('d' if n < 2 else ('n' if n == 2 else ''), t, c) for n, (t, c) in enumerate(M['chap']))
-    side = ('<section class="ds-card vd-card vo-tr"><div class="vd-ch"><h3>Transcript</h3><a class="ds-link sm" href="VO-M%d-2-Video.dc.html">Hide</a></div><div class="vo-trl">%s</div><p class="vo-te">%s<span>Captions and transcript follow the final recorded video.</span></p></section>' % (
-        m, ''.join('<p class="%s"><span>%s</span>%s</p>' % ('n' if n == 2 else '', t, x) for n, (t, x) in enumerate([(M['chap'][0][0], 'Welcome. In the next five minutes we’ll look at %s.' % M['t'].lower()), (M['chap'][1][0], M['body'][0]), (M['chap'][2][0], M['cap']), (M['chap'][3][0], M['rem'][1][1])])), ic('help', 15))) if transcript else (
+    side = ('<section class="ds-card vd-card vo-tr"><div class="vd-ch"><h3>Transcript</h3><a class="ds-link sm" href="VO-M%d-2-Video.dc.html">Hide</a></div><div class="vo-trl">%s</div></section>' % (
+        m, ''.join('<p class="%s"><span>%s</span>%s</p>' % ('n' if n == 2 else '', t, x) for n, (t, x) in enumerate([(M['chap'][0][0], 'Welcome. In the next five minutes we’ll look at “%s”.' % M['t']), (M['chap'][1][0], M['body'][0]), (M['chap'][2][0], M['cap']), (M['chap'][3][0], M['rem'][1][1])])))) if transcript else (
         '<section class="ds-card vd-card"><div class="vd-ch"><h3>Chapters</h3><span class="vd-k">5 parts</span></div>%s</section>' % chap)
     main = '''<div class="vo-vid"><div>%s<div class="vl-vt"><div><b>%s</b><small>%s · about 5 minutes</small></div>%s</div>
 <p class="vl-gate">%sWatched 43%%. The knowledge check opens when the video finishes.</p></div>%s</div>''' % (
@@ -165,18 +161,18 @@ def remember(m, commit=None):
 <small class="vo-cn">This is recorded with your orientation, with the date.</small></section>''' % (' on' if commit else '', chip_ic('valid'), ' on' if commit else '', 'true' if commit else 'false', ck(12))
     nxt = btn('Continue to the knowledge check', 'VO-M%d-4-KCIntro.dc.html' % m, 'sm2') if commit is not False else '<span class="ds-btn sm2 ev-dis" aria-disabled="true"><span>Continue to the knowledge check</span></span>'
     main = '%s<p class="vo-vd">%sVideo completed · 5:00 watched</p>%s' % (cards, ck(12), extra)
-    return mpage(m, 2, '<span class="ds-tag amber">Knowledge check next</span>', main, ghost('Back to the video', 'VO-M%d-2-Video.dc.html' % m, 'sm') + nxt)
+    return mpage(m, 2, '<span class="ds-tag blue"><i class="vd-pul"></i>Knowledge check next</span>', main, ghost('Back to the video', 'VO-M%d-2-Video.dc.html' % m, 'sm') + nxt)
 
 def kcintro(m):
     M = MODS[m - 1]
     main = '''<section class="ds-card vo-kci"><div class="vo-kv" aria-hidden="true"><span class="vo-kb">%s</span><i></i><i></i><i></i><i></i><i></i></div>
-<div><span class="vl-k">Module %d · Knowledge check</span><h2>Let’s check what you’ve learned</h2><p>Five short questions on %s. You’ll see an explanation after each answer.</p>
+<div><span class="vl-k">Module %d · Knowledge check</span><h2>Let’s check what you’ve learned</h2><p>Five short questions on this module. You’ll see an explanation after each answer.</p>
 <ul class="vo-kf"><li><b>5</b><small>questions</small></li><li><b>3 min</b><small>about</small></li><li><b>4 of 5</b><small>to pass</small></li><li><b>Retry</b><small>any time</small></li></ul>
-<p class="vo-te">%s<span>Your results don’t affect your validator score or earnings. Nova pauses during the check.</span></p></div></section>''' % (ic('quiz', 30), m, M['t'].lower(), ic('help', 15))
-    return mpage(m, 3, '<span class="ds-tag amber">Knowledge check</span>', main, ghost('Back to the module', 'VO-M%d-1-Overview.dc.html' % m, 'sm') + btn('Start the check', 'VO-M%d-Q1.dc.html' % m, 'sm2'))
+<p class="vo-kn">Your results don’t affect your score or earnings%s</p></div></section>''' % (ic('quiz', 30), m, tip('Nova pauses during the check, so your answers are your own.'))
+    return mpage(m, 3, '<span class="ds-tag blue"><i class="vd-pul"></i>Knowledge check</span>', main, ghost('Back to the module', 'VO-M%d-1-Overview.dc.html' % m, 'sm') + btn('Start the check', 'VO-M%d-Q1.dc.html' % m, 'sm2'))
 
-def question(m, n, st=''):
-    q = QS['VO-M%d-Q%d' % (m, n)]
+def question(m, n, st='', q=None, nxt=None, fb0=None):
+    q = q or QS['VO-M%d-Q%d' % (m, n)]
     head = [h for h in q['head'] if h not in ('Select one answer.', 'Select all that apply.', 'True or false?')]
     hint = {'single': 'Select one answer', 'multi': 'Select all that apply', 'tf': 'True or false'}[q['kind']]
     if not st:
@@ -187,41 +183,42 @@ def question(m, n, st=''):
     for i, o in enumerate(q['o']):
         cls = ''
         tag = ''
-        if sel and i in picked: cls = ' on'
+        if sel and i in picked: cls = ' on'; tag = '<span class="vl-ya">%sSelected</span>' % ck(11)
         elif st == 'right' and i in q['c']: cls = ' on ok'; tag = '<span class="vl-ya">%sYour answer</span>' % ck(11)
-        elif st == 'wrong' and i in picked: cls = ' bad'; tag = '<span class="vl-ya bad">%sYour answer</span>' % ic('x', 11)
+        elif st == 'wrong' and i in picked: cls = ' bad'; tag = '<span class="vl-ya bad">Your answer</span>'
         elif st == 'wrong' and i in q['c']: cls = ' ok'; tag = '<span class="vl-ya ok">%sCorrect answer</span>' % ck(11)
-        mark = ('<span class="vo-cbx">%s</span>' % ck(11)) if q['kind'] == 'multi' else '<b class="vl-l">%s</b>' % 'ABCD'[i]
+        mark = ('<span class="vo-cbx">%s</span>' % ck(11)) if q['kind'] == 'multi' else ('<b class="vl-l rd"></b>' if q['kind'] == 'tf' else '<b class="vl-l">%s</b>' % 'ABCD'[i])
         opts += '<span class="ds-opt%s" role="%s" aria-checked="%s">%s<span>%s</span>%s</span>' % (cls, 'checkbox' if q['kind'] == 'multi' else 'radio', 'true' if 'on' in cls else 'false', mark, o, tag)
     fbt = [x for x in q['fb'] if not x.startswith('[') and x not in ('Correct!', 'Not quite.')]
-    expl = fbt[0] if fbt else FIRST_FB.get(m, '')
+    expl = fbt[0] if fbt else (fb0 if fb0 else FIRST_FB.get(m, ''))
     fb = '' if sel else ('<div class="vl-fb%s"><span class="vl-fbi">%s</span><div><b>%s</b><p>%s</p></div></div>' % (
-        ' no' if st == 'wrong' else '', ck(16, 3) if st != 'wrong' else ic('x', 16, 2.6), 'Correct' if st != 'wrong' else 'Not quite', expl))
+        ' no' if st == 'wrong' else '', ck(16, 3) if st != 'wrong' else ic('help', 16, 2.2), 'Correct' if st != 'wrong' else 'Not quite', expl))
     dots = ''.join('<i class="%s"></i>' % ('d' if k < n - 1 else ('n' if k == n - 1 else '')) for k in range(5))
-    main = '''<section class="ds-card vl-sec kc vo-qs"><div><div class="vo-qh"><span class="vl-k">Question %d of 5</span><span class="vl-lp q">%s</span></div><p class="vo-hint">%s</p>
-<p class="vl-q">%s</p><div class="vl-opts" role="%s">%s</div>%s</div></section>''' % (n, dots, hint, ' '.join(head), 'group' if q['kind'] == 'multi' else 'radiogroup', opts, fb)
-    nxt = ('VO-M%d-Q%d.dc.html' % (m, n + 1)) if n < 5 else ('VO-M%d-Passed.dc.html' % m)
+    mt = ('Module %d · %s' % (m, MODS[m - 1]['t'])) if m else ''
+    main = '''<section class="ds-card vl-sec kc vo-qs"><div><span class="vo-qm">%s</span><div class="vo-qh"><span class="vl-k">Question %d of 5</span><span class="vl-lp q">%s</span><span class="vl-pzc">%s<span>Nova paused</span></span></div><p class="vo-hint">%s</p>
+<p class="vl-q">%s</p><div class="vl-opts" role="%s">%s</div>%s</div></section>''' % (mt, n, dots, nova_av('xs'), hint, ' '.join(head), 'group' if q['kind'] == 'multi' else 'radiogroup', opts, fb)
+    nxt = nxt or (('VO-M%d-Q%d.dc.html' % (m, n + 1)) if n < 5 else ('VO-M%d-Passed.dc.html' % m))
     btxt = 'Check answer' if sel else ('Next question' if n < 5 else 'See my result')
-    return '<div class="vo-qwrap">%s<div class="vl-foot">%s%s</div></div>' % (main, ghost('Back', '#', 'sm'), btn(btxt, nxt, 'sm2'))
+    return '<div class="vo-qwrap">%s<div class="vl-foot">%s%s</div></div>' % (main, ghost('Previous question', '#', 'sm') if n > 1 else '<span></span>', btn(btxt, nxt, 'sm2'))
 
 def result(m, ok):
     emb = '<div class="ko-emb ko-v%s" aria-hidden="true">%s<span class="ko-halo"></span><span class="ko-disc">%s</span></div>' % ('' if ok else ' am', kit.conf() if ok else '', TICK if ok else ic('quiz', 28))
     score = '5 / 5' if ok else '3 / 5'
-    ring_ = ring(100 if ok else 60, score.replace(' ', ''), 'correct', 'vor%d%s' % (m, ok), 120, ok)
+    ring_ = ring(100 if ok else 60, score.replace(' ', ''), 'correct', 'vor%d%s' % (m, ok), 120, ok).replace('#5C86FF', '#F2B44B').replace('#1652F0', '#D68C14') if not ok else ring(100, '5/5', 'correct', 'vor%d%s' % (m, ok), 120, True)
     if m == 6 and ok:
         return '''<div class="id-out ob-in">%s<span class="ds-tag green lg">%sAll six modules done</span><h1 class="vd-h1">You’ve completed orientation</h1><p class="vd-sub">Next: training for your validator role, then the workspace assessment.</p>
-<div class="id-oc"><div class="vo-six">%s</div><p class="vo-te">%s<span>Live validation stays locked until role training, the workspace assessment and final authorization are complete.</span></p></div>
+<div class="id-oc"><div class="vo-six">%s<span class="cm">%s<small>Commitment</small></span></div><p class="vo-nxl">Next · role training%s</p></div>
 <div class="id-cta">%s</div><p class="id-links"><a href="VO-05-OverviewProgress.dc.html">Back to orientation</a></p></div>''' % (
-            emb, ck(12), ''.join('<span class="d">%s<small>M%d</small></span>' % (ck(11), k + 1) for k in range(6)), ic('lock', 15), btn('Continue to role training', '#'))
+            emb, ck(12), ''.join('<span class="d">%s<small>Module %d</small></span>' % (ck(11), k + 1) for k in range(6)), ck(11), tip('Live validation stays locked until role training, the workspace assessment and final authorization are complete.'), btn('Continue to role training', 'RT-01-Pathways.dc.html'))
     nxt = MODS[m]['t'] if m < 6 else ''
     return '''<div class="id-out ob-in">%s%s<h1 class="vd-h1">%s</h1><p class="vd-sub">%s</p>
 <div class="id-oc vo-res">%s<div><b>%s</b><small>4 correct answers needed to pass</small>%s</div></div>
 <div class="id-cta">%s</div><p class="id-links">%s</p></div>''' % (
         emb, ('<span class="ds-tag green lg">%sModule %d complete</span>' % (ck(12), m)) if ok else '<span class="ds-tag amber lg">Retry needed</span>',
-        'Well done, Ada' if ok else 'You’re nearly there', ('You’ve shown you understand %s.' % MODS[m - 1]['t'].lower()) if ok else 'Read the explanations, then try again. There’s no limit on attempts.',
-        ring_, score + ' correct', ('<span class="vo-nxt">Next · Module %d: %s</span>' % (m + 1, nxt)) if ok and m < 6 else '',
+        'Well done, Ada' if ok else 'You’re nearly there', ('You’ve shown you understand “%s”.' % MODS[m - 1]['t']) if ok else 'You need 4 of 5. Review the two you missed, then try again. There’s no limit on attempts.',
+        ring_, 'Passed' if ok else '3 of 5 correct', ('<span class="vo-nxt">Next · Module %d: %s</span>' % (m + 1, nxt)) if ok and m < 6 else '',
         btn('Continue to Module %d' % (m + 1), 'VO-M%d-1-Overview.dc.html' % (m + 1)) if ok else btn('Try again', 'VO-M%d-Q1.dc.html' % m),
-        '<a href="VO-05-OverviewProgress.dc.html">Back to orientation</a>' if ok else '<a href="VO-M%d-1-Overview.dc.html">Review Module %d</a>' % (m, m))
+        '<a href="VO-05-OverviewProgress.dc.html">Back to orientation</a>' if ok else '<a href="VO-M%d-Q2.dc.html">See the questions you missed</a><a href="VO-M%d-1-Overview.dc.html">Review Module %d</a>' % (m, m, m))
 
 # ---------------------------------------------------------------- module board list
 MSTATES = []
@@ -239,22 +236,27 @@ class Component extends DCLogic {
     var m = s.split('-')[0];
     v.tone = /retry/.test(s) ? 'am' : (/pass/.test(s) ? 'ok' : 'cb'); v.rootCls = 'v-app';
     v.mTitle = 'Validator orientation'; v.mSub = 'Module '.concat(m, ' of 6');
+    v.askOn = !/q[0-9]|pass|retry/.test(s);
+    var mm = parseInt(m, 10), done = /pass/.test(s) ? mm : mm - 1;
+    [1, 2, 3, 4, 5, 6].forEach(function (k) { v['b'.concat(k)] = k <= done ? 'd' : (k === mm ? 'n' : ''); });
     shellVals(this, v);
     return v;
   }
 }''' % json.dumps([k for k, _ in MSTATES])
 MBODY = ''.join('<sc-if value="{{s_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k.replace('-', '_'), 'true' if k == '1-ov' else 'false', h) for k, h in MSTATES)
 MPROG = '<span class="vo-bp">%s</span>' % ''.join('<i></i>' for _ in range(6))
-write('Module.dc.html', doc('Validator · orientation module · shared source', BASE, focus('{{mTitle}}', '{{mSub}}', ghost('Save &amp; exit', 'VO-05-OverviewProgress.dc.html', 'sm'), MBODY, '', 'VO-05-OverviewProgress.dc.html'), MJS, (1440, 1100)))
+MPROG = '<span class="vo-bp" aria-label="Orientation progress">%s</span>' % ''.join('<i class="{{b%d}}"></i>' % k for k in range(1, 7))
+ASKB = '<sc-if value="{{askOn}}" hint-placeholder-val="{{ true }}"><button type="button" class="vl-ask">%s<span>Ask Nova</span></button></sc-if>' % SPARK
+write('Module.dc.html', doc('Validator · orientation module · shared source', BASE, focus('{{mTitle}}', '{{mSub}}', ASKB, MBODY, MPROG, 'VO-05-OverviewProgress.dc.html'), MJS, (1440, 1100)))
 
 # ================================================================ orientation hub (shell)
-JOURNEY = [('Learn', 'Understand the standards', 'quiz'), ('Practise', 'Try a sample validation', 'layers'), ('Qualify', 'Show you’re ready', 'badge')]
+JOURNEY = [('Orientation', '6 modules · about 45 min', 'play'), ('Role training', 'Lessons for your approved role', 'path'), ('Workspace assessment', 'Practice, then the timed test', 'layers')]
 def mlist(done):
     h = ''
     for i, M in enumerate(MODS):
         st = 'done' if i < done else ('now' if i == done else 'lock')
-        act = ghost('Review', 'VO-M%d-1-Overview.dc.html' % (i + 1), 'xs') if st == 'done' else (btn('Begin' if done == 0 else 'Continue', 'VO-M%d-1-Overview.dc.html' % (i + 1), 'xs2') if st == 'now' else '<span class="vo-lk">%sAfter Module %d</span>' % (ic('lock', 13), i))
-        h += '<li class="vo-ml %s"><span class="vo-mi">%s</span><div class="vo-mb"><span class="vd-k">Module %d · %s</span><b>%s</b><small>%s · video and 5-question check</small></div>%s</li>' % (
+        act = ghost('Review', 'VO-M%d-1-Overview.dc.html' % (i + 1), 'xs') if st == 'done' else (ghost('Open', 'VO-M%d-1-Overview.dc.html' % (i + 1), 'xs') if st == 'now' else '<span class="vo-lk" title="Opens after Module %d">%s</span>' % (i, ic('lock', 15)))
+        h += '<li class="vo-ml %s"><span class="vo-mi">%s</span><div class="vo-mb"><span class="vd-k">Module %d · %s</span><b>%s</b><small>%s</small></div>%s</li>' % (
             st, ck(14) if st == 'done' else '%02d' % (i + 1), i + 1, M['d'].split('–')[0] + ' min', M['t'], M['s'], act)
     return h
 def hub(done):
@@ -278,9 +280,9 @@ def welcome(back):
         'blue' if back else 'green', ('<i class="vd-pul"></i>Orientation in progress · 2 of 6') if back else ('%sApplication approved' % ck(12)),
         'Welcome back, Ada.' if back else 'Your expertise helps build trust in learning.',
         'You’re making good progress. Pick up where you left off: Module 3, How Course Validation Works.' if back else 'Before your first case, you’ll learn how validation works and practise on a sample course in a safe training workspace.',
-        ('<div class="vo-wp"><div class="vd-bar"><i style="width: 33%%"></i></div><small>2 of 6 modules · saved 18 Nov</small></div>') if back else '',
+        ('<div class="vo-wp"><div class="vd-bar"><i style="width: 33%"></i></div><small>2 of 6 modules · saved 18 Nov</small></div>') if back else '',
         btn('Continue orientation' if back else 'Start orientation', 'VO-M3-1-Overview.dc.html' if back else 'VO-M1-1-Overview.dc.html', 'sm2'), ghost('See all modules', 'VO-05-OverviewProgress.dc.html' if back else 'VO-04-Overview.dc.html', 'sm'),
-        ck(13), nova_av('lg'), ''.join('<div class="vo-js">%s<div><span class="vd-k">Step %d</span><b>%s</b><small>%s</small></div></div>' % (chip_ic(i), n + 1, a, b) for n, (a, b, i) in enumerate(JOURNEY)))
+        ck(13), nova_av('lg'), ''.join('<div class="vo-js%s">%s<div><span class="vd-k">Step %d</span><b>%s</b><small>%s</small></div>%s</div>' % (' now' if n == 0 else '', chip_ic(i, 'cb' if n == 0 else 'gy'), n + 1, a, b, ('<span class="ds-tag blue"><i class="vd-pul"></i>%s</span>' % ('2 of 6' if back else 'Start here')) if n == 0 else '<span class="vo-lk">%s</span>' % ic('lock', 15)) for n, (a, b, i) in enumerate(JOURNEY)))
 
 LOCKED = '''<div class="id-out vo-lockd ob-in"><div class="ko-emb ko-v gy" aria-hidden="true"><span class="ko-halo"></span><span class="ko-disc">%s</span></div><span class="ds-tag"><i class="vd-pul gy"></i>Application in review</span>
 <h1 class="vd-h1">Training opens once you’re approved</h1><p class="vd-sub">We’ll send a notification and an email, then orientation, role training and the workspace assessment open.</p>

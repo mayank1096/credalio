@@ -1,0 +1,386 @@
+{
+ "RT-AV-L1": {
+  "title": "Assessment Alignment",
+  "q": "Does the assessment measure what learners are expected to achieve?",
+  "know": [
+   "Every assessment should serve a clear purpose. A course may ask learners to remember information, explain a concept, solve a problem or demonstrate a practical skill — the assessment must suit the outcome it measures.",
+   "If a course promises that learners will create a monthly budget, asking them to define budgeting terms is not enough to demonstrate that ability.",
+   "Also consider whether important outcomes are assessed at all, and whether questions test knowledge the course didn’t cover."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "LEARNING OUTCOME",
+   "Create a monthly personal budget.",
+   "SUBMITTED FINAL ASSESSMENT",
+   "1. What is a budget?",
+   "2. What is income?",
+   "3. What is an expense?",
+   "Observation:",
+   "the questions test knowledge of basic terms but do not demonstrate whether learners can create a budget."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The final assessment measures learners’ recall of budgeting terminology but does not include a task demonstrating the stated outcome of creating a monthly budget. Suggested improvement: include a practical budgeting task where learners organize sample income and expenses into a complete monthly plan.",
+  "do": "Identify the intended learning outcome, examine the corresponding questions and tasks, and determine whether they measure the required knowledge or skill. The Educational Validator separately reviews whether the teaching supports the outcome.",
+  "rem": "Assessments must measure the intended learning outcomes.",
+  "rq": "A course promises that learners will prepare a budget, but the final assessment only asks for definitions. What is the main concern?",
+  "ro": [
+   "The assessment does not demonstrate the promised practical skill",
+   "The creator needs more promotional videos",
+   "The course should be more expensive"
+  ],
+  "rc": 0,
+  "rfb": "Assessment alignment requires the assessment to measure the knowledge or skills promised by the learning outcome."
+ },
+ "RT-AV-L2": {
+  "title": "Question & Task Quality",
+  "q": "Are assessment questions clear, fair and appropriate?",
+  "know": [
+   "Good assessment questions should be understandable, relevant and capable of producing meaningful evidence of learning. Check whether questions are clearly written, whether the intended answer is defensible and whether practical tasks give enough information to respond.",
+   "Ambiguous wording can make an assessment unfair — for example, a multiple-choice question that accidentally has several correct answers when learners must select one."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "THE CREATOR INCLUDES THIS QUESTION",
+   "Which of the following is a household expense?",
+   "A. Rent",
+   "B. Electricity",
+   "C. Food",
+   "D. All of the above",
+   "Creator’s answer key: A — Rent",
+   "Rent, electricity and food are all household expenses. The answer key is incorrect, and the question needs to be reviewed."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The assessment identifies Rent as the only correct answer, although electricity and food are also household expenses. The answer key should be corrected to “All of the above” or the question revised.",
+  "do": "Check question wording, answer keys, task instructions, ambiguity and suitability for the declared level. For specialized factual questions, coordinate with the Subject Matter Validator.",
+  "rem": "Clear questions and reliable answer keys support fair assessment.",
+  "rq": "A multiple-choice question has an incorrect answer key. What should the Assessment Validator do?",
+  "ro": [
+   "Ignore it if the course content is accurate",
+   "Identify the issue and request correction with supporting evidence",
+   "Automatically approve the assessment because it contains four options"
+  ],
+  "rc": 1,
+  "rfb": "Assessment Validators review question quality and answer keys to help ensure learners are evaluated fairly."
+ },
+ "RT-AV-L3": {
+  "title": "Scoring & Feedback",
+  "q": "Can learner performance be evaluated fairly and consistently?",
+  "know": [
+   "A good assessment needs more than well-written questions. Learners should be evaluated using clear criteria that reflect the intended knowledge or skill.",
+   "For practical tasks or projects, a scoring guide or rubric helps explain what successful performance looks like.",
+   "Examine whether the scoring criteria are understandable, appropriately weighted and suitable for the task — and, where feedback is part of the design, whether it helps learners understand their performance."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "The creator asks learners to prepare a monthly budget but provides no scoring instructions. One reviewer might award full marks for listing expenses; another might expect the budget to balance.",
+   "Illustrative scoring rubric — 10 points",
+   "Correctly identifies income",
+   "2 points",
+   "Organizes expense categories",
+   "3 points",
+   "Allocates amounts within income",
+   "3 points",
+   "Explains the budget choices",
+   "2 points",
+   "Total",
+   "10 points",
+   "Training example only. This is a learner-assessment rubric, not Credalio’s course-level CEI scoring framework."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The practical budgeting assessment does not define how learner submissions will be scored. Clear criteria are needed to support consistent evaluation of the submitted budgets.",
+  "do": "Review the scoring instructions, point allocations, marking criteria and expected feedback. Confirm that the scoring criteria reflect the assessment’s intended purpose.",
+  "rem": "Clear scoring criteria support fair and consistent evaluation.",
+  "rq": "A practical budgeting task has no marking criteria. What is the main risk?",
+  "ro": [
+   "The course will have too many learners",
+   "The creator will need to record another video",
+   "Learner submissions may be evaluated inconsistently"
+  ],
+  "rc": 2,
+  "rfb": "Clear scoring criteria help different assessors evaluate the same task consistently."
+ },
+ "RT-AV-L4": {
+  "title": "Evidence of Competence",
+  "q": "Does the assessment demonstrate what learners can actually do?",
+  "know": [
+   "Some learning outcomes require more than remembering information — learners must demonstrate a skill, solve a problem, produce something or apply knowledge in a realistic situation.",
+   "A learner who can define a budget may not be able to create one. The assessment should match the level of competence the course promises."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "LEARNING OUTCOME",
+   "Create a balanced monthly personal budget.",
+   "PRACTICAL ASSESSMENT TASK",
+   "Learners receive a sample monthly income of $3,000 and a list of expenses. They must:",
+   "• Organize the expenses into categories",
+   "• Allocate the available income",
+   "• Identify an amount for savings",
+   "• Explain how their budget meets the financial constraints",
+   "Evidence produced:",
+   "a completed monthly budget and a short explanation of the learner’s decisions — more direct evidence than a definitions quiz. Instructions, criteria and expected output must still be clear."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The practical budgeting task provides an opportunity to demonstrate the intended skill. However, the assessment instructions should specify the required budget components and evaluation criteria to ensure consistent scoring.",
+  "do": "Determine whether the learner’s required output demonstrates the intended skill, whether the task suits the learning level and whether the evidence can be evaluated reliably.",
+  "rem": "Assessment quality depends on what learners can demonstrate, not only what they can recall.",
+  "rq": "Which assessment provides the strongest evidence that a learner can create a monthly budget?",
+  "ro": [
+   "A quiz asking learners to define income and expenses",
+   "A practical task requiring a completed budget with income and expense allocations",
+   "A survey asking whether learners enjoyed the course"
+  ],
+  "rc": 1,
+  "rfb": "A practical task provides direct evidence that learners can apply budgeting knowledge to produce the intended result."
+ },
+ "RT-EV-L1": {
+  "title": "Learning Outcomes & Alignment",
+  "q": "Does the course teach what it promises?",
+  "know": [
+   "Every course should have a clear purpose. Learning outcomes describe what learners should know or be able to do after completing the learning experience.",
+   "As an Educational Validator, your responsibility is to check whether the course content and learning activities support those outcomes. If a course promises that learners will be able to create a monthly budget, it should do more than explain what a budget means — it should teach the steps involved and give learners chances to practise.",
+   "You are not deciding whether the creator’s subject knowledge is correct or independently grading every assessment question. Your focus is on whether the learning experience is designed to support the promised outcomes."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "STATED LEARNING OUTCOME",
+   "“By the end of this course, learners will be able to create a monthly personal budget.”",
+   "What the course provides",
+   "Lesson on identifying income",
+   "Lesson on categorizing expenses",
+   "Explanation of savings goals",
+   "No guided budget-building activity"
+  ],
+  "findLabel": "EDUCATIONAL FINDING",
+  "finding": "The course introduces the concepts needed to create a monthly budget but does not provide a learning activity where learners practise putting those concepts together.",
+  "do": "Identify the learning outcome, review the lessons and activities intended to support it, and document any gaps. A useful recommendation: include a guided activity where learners prepare a simple budget using a sample income and expense list. The Assessment Validator separately examines whether the formal assessment measures the outcome.",
+  "rem": "Every stated learning outcome should be supported by meaningful learning content and activities.",
+  "rq": "What should the Educational Validator focus on?",
+  "ro": [
+   "Whether the creator has a large audience",
+   "Whether the course activities support the stated outcome",
+   "Whether the course has the lowest marketplace price"
+  ],
+  "rc": 1,
+  "rfb": "Educational Validators examine whether the learning experience supports the intended outcomes, not the creator’s popularity or marketplace pricing."
+ },
+ "RT-EV-L2": {
+  "title": "Instructional Structure & Clarity",
+  "q": "Can learners follow the learning journey?",
+  "know": [
+   "A well-designed course helps learners move from what they already know toward what they are expected to achieve. Lessons should be organized in a logical order, explanations should be understandable and the difficulty should suit the intended learners.",
+   "Consider whether foundational concepts are introduced before more complex ideas, whether lessons build on one another and whether learners receive enough explanation to follow the material.",
+   "Different creators may use different teaching styles. That is acceptable. Your responsibility is to evaluate whether the structure supports learning, not whether the creator teaches exactly as you would."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "SUBMITTED LESSON ORDER",
+   "1. Advanced Cash-Flow Forecasting",
+   "2. Understanding Income and Expenses",
+   "3. Creating a Monthly Budget",
+   "4. Setting Savings Goals",
+   "What the validator notices:",
+   "the course introduces advanced forecasting before explaining the basic concepts of income and expenses. For beginner learners, this may make the opening lesson unnecessarily difficult."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The course introduces advanced cash-flow forecasting in Lesson 1 before explaining the foundational income and expense concepts needed to understand it. Suggested improvement: introduce foundational budgeting concepts first, then progress to budget preparation and more advanced planning techniques.",
+  "do": "Review the lesson sequence, check whether explanations suit the declared difficulty and identify gaps that may prevent learners from following the course. Course difficulty is declared by the creator — evaluate whether the structure supports that level and flag mismatches through the approved process.",
+  "rem": "Learning should progress in an order that supports understanding.",
+  "rq": "What is the main instructional concern in the example?",
+  "ro": [
+   "The creator should use a different accent",
+   "The course has too many financial examples",
+   "Advanced material appears before prerequisite concepts"
+  ],
+  "rc": 2,
+  "rfb": "Introducing complex material before foundational concepts can create unnecessary learning barriers, especially in beginner courses."
+ },
+ "RT-EV-L3": {
+  "title": "Learning Activities & Engagement",
+  "q": "Can learners practise what they learn?",
+  "know": [
+   "Effective learning involves more than presenting information. Learners should have opportunities to engage with the material, practise new skills and apply what they have learned.",
+   "Learning activities can take different forms — guided exercises, practical examples, reflection activities, demonstrations or projects. Not every lesson requires the same type of activity.",
+   "Your responsibility is to determine whether the activities provided are meaningful, appropriate and sufficient to support the intended learning experience."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "The creator explains how to divide monthly income into expense categories but does not provide an activity where learners apply the process. A simple exercise could strengthen the course:",
+   "Suggested practice activity · sample monthly income $3,000",
+   "Housing",
+   "$900",
+   "Food",
+   "$600",
+   "Transport",
+   "$300",
+   "Utilities",
+   "$200",
+   "Savings",
+   "$500",
+   "Other expenses",
+   "$500",
+   "Total",
+   "$3,000",
+   "Illustrative amounts for training purposes, not recommended household spending percentages."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The course explains how to categorize expenses but does not provide a practical activity that allows learners to apply the process.",
+  "do": "Examine whether activities are relevant to the learning outcomes, appropriate for the declared difficulty and clear enough for learners to complete. You may recommend an improvement without prescribing the creator’s exact teaching style.",
+  "rem": "Learning activities should help learners apply what is taught.",
+  "rq": "Which addition would best support the learning outcome?",
+  "ro": [
+   "A guided activity where learners prepare a monthly budget",
+   "A longer introduction about the creator",
+   "More decorative graphics without practice"
+  ],
+  "rc": 0,
+  "rfb": "A practical budgeting activity allows learners to apply the knowledge taught in the course."
+ },
+ "RT-EV-L4": {
+  "title": "Evidence-Based Educational Findings",
+  "q": "Can you explain and support your observations?",
+  "know": [
+   "A validator’s findings should help the creator understand what needs attention and why. Good findings are specific, evidence-based and connected to the relevant educational standard. Avoid vague statements, personal criticism or unsupported conclusions.",
+   "A useful educational finding contains three elements:",
+   "Observation",
+   "— what did you identify?",
+   "Evidence",
+   "— where did you observe it?",
+   "Learning impact",
+   "— why does it matter for the learner?"
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "The Educational Validator notices that Lesson 3 introduces a complex budgeting calculation before explaining how expenses should be categorized."
+  ],
+  "findLabel": "WEAK FINDING",
+  "finding": "“The course is poorly structured.” Doesn’t identify the specific problem or its effect on learning. BETTER FINDING “Lesson 3 introduces a complex budgeting calculation before explaining how to categorize expenses. This may make the calculation difficult for beginner learners to follow.” Identifies the location, issue and potential learning impact.",
+  "do": "In the Secure Validation Environment: 1. Select the relevant educational criterion. 2. Identify the affected lesson, activity or learning outcome. 3. Record the observation and supporting evidence. 4. Explain the potential effect on learning. 5. Recommend an improvement where required. Then apply the relevant scoring criteria using the approved rubric. Never invent evidence, alter scores to please a creator or make findings outside your authority.",
+  "rem": "A clear finding connects an observation to evidence and its effect on learning.",
+  "rq": "Which finding is most useful?",
+  "ro": [
+   "The course is boring",
+   "The creator needs to teach better",
+   "Lesson 3 introduces a calculation before explaining its prerequisite concepts"
+  ],
+  "rc": 2,
+  "rfb": "A useful finding identifies a specific, verifiable issue instead of making a general or personal judgment."
+ },
+ "RT-SMV-L1": {
+  "title": "Accuracy & Reliability",
+  "q": "Can learners trust what is being taught?",
+  "know": [
+   "Learners depend on course content to build knowledge and develop skills. Your first responsibility is to examine whether the information being taught is factually correct and professionally reliable — explanations, calculations, demonstrations, terminology, examples and important claims.",
+   "A course can be well presented and still contain incorrect information. Identify those errors using relevant evidence and your approved subject expertise.",
+   "Not every difference in professional opinion is a factual error. Where credible approaches differ, consider whether the creator’s explanation is defensible and appropriate for the course."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "Lesson 2 — Calculating Monthly Savings",
+   "Monthly take-home income",
+   "$3,000",
+   "Total monthly expenses",
+   "$2,300",
+   "Creator’s stated savings",
+   "$900",
+   "Check the calculation:",
+   "$3,000 − $2,300 =",
+   "$700",
+   "The stated savings amount is overstated by $200."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "Lesson 2 states that a monthly income of $3,000 minus expenses of $2,300 produces savings of $900. The correct result is $700. The calculation should be corrected to avoid misleading learners.",
+  "do": "Check the calculation, record the exact location of the error and explain the correction using verifiable evidence. For more complex or specialized claims, use appropriate authoritative references where required.",
+  "rem": "Accuracy must be supported by verifiable evidence.",
+  "rq": "What is the Subject Matter Validator’s primary concern in this example?",
+  "ro": [
+   "Whether the lesson video is entertaining",
+   "Whether the savings calculation is correct",
+   "Whether the course has enough promotional images"
+  ],
+  "rc": 1,
+  "rfb": "Subject Matter Validators examine factual accuracy, including calculations and explanations that learners rely upon."
+ },
+ "RT-SMV-L2": {
+  "title": "Depth & Difficulty",
+  "q": "Does the content match its declared learning level?",
+  "know": [
+   "Different learning levels require different amounts of explanation, complexity and practical depth. A beginner course should provide sufficient foundational knowledge; an advanced course should go beyond introductory explanations.",
+   "At Credalio, creators initially declare their course difficulty. Your responsibility is to examine whether the actual subject content supports that declaration.",
+   "Don’t judge difficulty simply by the number of lessons or the length of the videos."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "CREATOR-DECLARED LEVEL",
+   "Advanced",
+   "SUBMITTED CONTENT",
+   "• What is a budget?",
+   "• Understanding income",
+   "• Identifying expenses",
+   "• Introduction to saving",
+   "Observation:",
+   "the course covers foundational budgeting concepts but does not demonstrate the advanced subject depth implied by its declared difficulty."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "The course is declared Advanced, but the submitted lessons primarily introduce basic budgeting concepts. The content does not currently demonstrate sufficient advanced subject depth for the selected difficulty. Suggested improvement: expand the content to meet the declared difficulty or follow the approved process for reclassifying the course level.",
+  "do": "Compare the course’s declared difficulty, intended outcomes and actual subject content against the applicable Credalio standards. Where a mismatch exists, record the supporting evidence and recommend the appropriate correction or reclassification.",
+  "rem": "Difficulty should reflect the knowledge and skills actually taught.",
+  "rq": "An Advanced course only covers introductory concepts. What should the Subject Matter Validator do?",
+  "ro": [
+   "Approve it because advanced courses can be short",
+   "Change the difficulty without documenting the reason",
+   "Record the mismatch and apply the relevant difficulty standards"
+  ],
+  "rc": 2,
+  "rfb": "Subject depth must support the declared difficulty. Any mismatch should be documented and handled through the approved validation process."
+ },
+ "RT-SMV-L3": {
+  "title": "Relevance & Currency",
+  "q": "Is the subject knowledge appropriate and up to date?",
+  "know": [
+   "Course content should be relevant to the intended learners and reliable for the context in which it will be used. Some subjects change quickly; others rely on principles that stay useful for many years.",
+   "Pay particular attention to information that depends on current regulations, industry standards, professional practices or changing technologies.",
+   "Older material is not automatically incorrect. The important question is whether it remains accurate and suitable for the learning outcome."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [
+   "A BUDGETING LESSON TELLS LEARNERS",
+   "“Everyone should use the same fixed spending percentages, regardless of their income, location or financial circumstances.”",
+   "Observation:",
+   "the statement is overly absolute. Budget allocations can depend on individual circumstances, financial obligations and local conditions."
+  ],
+  "findLabel": "EXAMPLE VALIDATOR FINDING",
+  "finding": "Lesson 3 presents a fixed spending allocation as universally applicable without explaining that budgeting proportions may need to be adapted to individual circumstances. Suggested improvement: present the allocation as an illustrative budgeting method and explain when adjustments may be appropriate.",
+  "do": "Review whether the content is relevant to the target audience, whether important claims are properly qualified and whether time-sensitive information is sufficiently current.",
+  "rem": "Reliable subject knowledge must be accurate and appropriate to its context.",
+  "rq": "A course presents a budgeting guideline as a rule that applies to everyone. What should the validator examine?",
+  "ro": [
+   "Whether the claim is appropriately supported and qualified",
+   "Whether the creator speaks confidently",
+   "Whether the lesson uses attractive graphics"
+  ],
+  "rc": 0,
+  "rfb": "Subject Matter Validators examine whether claims are accurate, supported and appropriate for the intended learners."
+ },
+ "RT-SMV-L4": {
+  "title": "Evidence-Based Subject Findings",
+  "q": "Can you support your professional judgment?",
+  "know": [
+   "A Subject Matter Validator’s findings should be clear enough for the creator to understand the issue and take corrective action. Avoid vague conclusions such as “This is inaccurate” or “The course lacks depth.”",
+   "Four elements of a useful subject finding: 1. Identify the specific claim or subject issue. 2. Reference its location in the course. 3. Explain the supporting evidence or correct principle. 4. Describe its importance and required correction."
+  ],
+  "exTitle": "Introduction to Personal Budgeting",
+  "ex": [],
+  "findLabel": "WEAK FINDING",
+  "finding": "“The budgeting lesson contains errors.” The creator cannot easily identify what is wrong. BETTER FINDING “Lesson 2 incorrectly calculates the remaining balance as $900. Based on the stated income of $3,000 and expenses of $2,300, the correct balance is $700.” Specific, verifiable and actionable.",
+  "do": "In the Secure Validation Environment, select the relevant subject criterion, record the issue, attach or reference supporting evidence and apply the approved scoring rubric. If the issue exceeds your competence, request specialist support. Don’t invent references or accept AI-generated claims without verifying them.",
+  "rem": "Every subject finding should be specific, accurate and supported by evidence.",
+  "rq": "Which is the strongest subject finding?",
+  "ro": [
+   "“The creator should improve the course.”",
+   "“The course is not technically impressive.”",
+   "“Lesson 2 states an incorrect savings balance; the correct calculation is $700.”"
+  ],
+  "rc": 2,
+  "rfb": "Strong findings identify the precise issue and provide evidence that supports the correction."
+ }
+}

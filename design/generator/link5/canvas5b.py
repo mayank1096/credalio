@@ -17,7 +17,11 @@ GROUPS = [('vb7', ['WS-01-Video', 'WS-02-Reading', 'WS-31-ReadingPage2', 'WS-03-
           ('vb8a', ['ASG-004-Accepted', 'ASG-004b-TeamReady', 'ASG-004c-Withdrawn', 'ASG-005-Team'], 'Batch 8 · Accepted and team'),
           ('vb8b', ['PC-01-Intro', 'PC-02-Video', 'PC-03-Reading', 'PC-18-ReadingPage2', 'PC-04-Assessment', 'PC-16-MarkedReviewed'], 'Batch 8 · Practice test · reviewing'),
           ('vb8b', ['PC-05-Nova', 'PC-06-NovaAnswer', 'PC-07-ScoreLow', 'PC-08-Capture', 'PC-09-FindingDone', 'PC-17-LastQuestion'], 'Batch 8 · Practice test · scoring with Nova'),
-          ('vb8b', ['PC-10-Summary', 'PC-11-SummaryBlocked', 'PC-12-Submitted', 'PC-13-Feedback', 'PC-14-FeedbackDifferences'], 'Batch 8 · Practice test · submit and feedback')]
+          ('vb8b', ['PC-10-Summary', 'PC-11-SummaryBlocked', 'PC-12-Submitted', 'PC-13-Feedback', 'PC-14-FeedbackDifferences'], 'Batch 8 · Practice test · submit and feedback'),
+          ('vb9', ['MV-001-Active', 'MV-001b-Submitted', 'MV-001c-Completed', 'MV-001d-Empty', 'MV-001e-Paused', 'MV-002-Completed', 'MV-002b-Submitted'], 'Batch 9 · My Validations'),
+          ('vb9', ['DSC-001-Inbox', 'DSC-001b-Creator', 'DSC-001c-Team', 'DSC-001d-CoValidator', 'DSC-002-New', 'DSC-002b-Sent', 'DSC-003-Empty', 'DSC-004-Closed', 'DSC-005-Search'], 'Batch 9 · Discussions'),
+          ('vb9', ['CAL-001-Week', 'CAL-001b-Month', 'CAL-002-Availability', 'CAL-002b-Saved', 'CAL-003-Connect', 'CAL-003b-Google', 'CAL-003c-SyncError', 'CAL-007-Empty'], 'Batch 9 · Calendar'),
+          ('vb9', ['CAL-004-Schedule', 'CAL-004b-Sent', 'CAL-004c-CoValidators', 'CAL-004d-NoZoom', 'CAL-005-Detail', 'CAL-005b-Pending', 'CAL-005c-Declined', 'CAL-006-Reschedule', 'CAL-006b-Cancel'], 'Batch 9 · Meetings')]
 c = {'v': 3, 'title': 'Credalio · Link 5B · Validator work', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-12-01T11:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Validator work'}]}
 y = 0

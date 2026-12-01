@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator · meetings · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-tag .tip{margin-left:0}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-tag.amber{background:#FFF4E0;color:#8A5A00}
+.ds-tag.line{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6EAF3}
+.ds-tag.lg{height:30px;padding:0 12px;font-size:13px}
+.ds-opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-opt:hover{border-color:#9DB8F7}
+.ds-opt.on{background:#EAF0FF;border-color:#1652F0}
+.ds-in{height:48px;width:100%;box-sizing:border-box;padding:0 14px;border-radius:12px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:15px;color:#0B1433;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.ds-in.lg{height:56px;padding:0 18px;border-radius:14px;font-size:17px}
+.ds-in::placeholder{color:#8A93AD}
+.ds-in:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.ds-x{width:44px;height:44px;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:border-color .2s ease}
+.ds-x:hover{border-color:#1652F0}
+.ko-v.am{--k:#B97A10;--kb:#FFF4E0}
+.ko-v.cb{--k:#1652F0;--kb:#EAF0FF}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.ds-opt:focus-visible,.ds-x:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.ko-v{--k:#0F6B45;--kb:#E7F5EE}
+.ko-emb{position:relative;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.ko-halo{position:absolute;inset:0;border-radius:50%;background:var(--kb);z-index:1}
+.ko-disc{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--k);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(11,20,51,.16)}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
+.ds-x{width:40px;height:40px}
+.ko-emb{width:72px;height:72px}
+.ko-disc{width:48px;height:48px}
+.ko-disc svg{width:24px;height:24px}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-in{animation:obIn .5s ease both}.ob-in2{animation:obIn .5s ease .08s both}.ob-in3{animation:obIn .5s ease .16s both}
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-opt:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ob-in,.ob-in2,.ob-in3{animation:none}}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;resize:vertical}
+.vf-root{min-height:100vh;background:#F7F9FD;position:relative;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.vf-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;height:68px;padding:0 28px;box-sizing:border-box;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid #E6EAF3}
+.vf-t{display:flex;flex-direction:column;min-width:0}
+.vf-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-t small{font-size:12.5px;color:#8A93AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-main{position:relative;isolation:isolate;max-width:1240px;width:100%;box-sizing:border-box;padding:28px 40px 40px 40px;margin:0 auto}
+.vf-main::before{content:'';position:absolute;z-index:-1;left:-40px;right:-40px;top:-60px;height:320px;pointer-events:none;background:radial-gradient(60% 100% at 30% 0,rgba(22,82,240,.07),transparent 70%)}
+@media (max-width: 960px){
+.vf-bar{height:60px;padding:0 14px;gap:10px}
+.vf-main{padding:20px 16px 32px 16px}
+}
+.ds-btn.sm2{height:44px;font-size:14.5px;padding-left:20px;gap:12px}
+.ds-btn.sm2 .ob-arrow{width:34px;height:34px}
+.ds-btn.xs{height:36px;padding:0 16px;font-size:13.5px;gap:0;box-shadow:0 6px 14px rgba(22,82,240,.22)}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-ghost.xs{height:36px;padding:0 14px;font-size:13.5px;border-width:1.5px}
+.ds-link.sm{font-size:13.5px}
+.vd-pul{position:relative;width:8px;height:8px;border-radius:50%;background:#1652F0}
+.vd-pul::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:vdPing 1.8s ease-out infinite}
+.vd-pul.am{background:#D68C14}
+@keyframes vdPing{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
+.vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
+.vd-card{padding:24px 26px 24px 26px;margin-bottom:20px}
+.vd-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.vd-ch h3{margin:0;display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+@media (max-width: 960px){
+.vd-h1{font-size:26px}
+.vd-sub{font-size:14.5px;margin-top:8px}
+.vd-card{padding:20px 18px}
+}
+@media (prefers-reduced-motion: reduce){
+.vd-pul::after{animation:none}
+}
+.vd-pul.gy{background:#8A93AD}
+.vx-danger{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;background:#D92D20;color:#FFFFFF;font-size:14.5px;font-weight:600;text-decoration:none;box-shadow:0 8px 18px -8px rgba(217,45,32,.6)}
+.vx-danger:hover{background:#B42318}
+@media (max-width: 960px){
+.vx-danger{justify-content:center}
+}
+.vl-opts{display:flex;flex-direction:column;gap:10px}
+.vl-opts .ds-opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;box-sizing:border-box;border-radius:14px;cursor:pointer}
+.vl-opts .ds-opt > span{flex:1;font-size:15px}
+@media (max-width: 960px){
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+.vl-opts .ds-opt{flex-wrap:wrap}
+}
+@media (max-width: 960px){
+.vf-bar .ds-ghost.sm{height:40px;padding:0 14px}
+}
+.vf-main:has(.id-out){min-height:calc(100vh - 68px);box-sizing:border-box}
+.id-out{position:relative;z-index:2;max-width:620px;margin:20px auto 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.id-out .vd-h1{font-size:34px}
+.id-out .vd-sub{margin:0}
+.ko-v.cb .ko-disc{background:#1652F0}
+.ko-v.am .ko-disc{background:#FFF1D6;color:#B0730A}
+.id-oc{width:100%;margin-top:10px;text-align:left}
+.id-cta{margin-top:12px}
+.id-links{display:flex;gap:22px;margin:4px 0 0 0;font-size:13.5px}
+.id-links a{color:#5B6582;font-weight:500;text-decoration:none}
+.id-links a:hover{color:#1652F0}
+.vf-root:has(.id-out) .vf-main{position:static}
+@media (max-width: 960px){
+.id-out{align-items:flex-start;text-align:left;margin-top:8px}
+.id-out .vd-h1{font-size:26px}
+.id-cta{width:100%}
+.id-cta .ds-btn{width:100%;justify-content:space-between}
+}
+.ko-v.gy .ko-disc{background:#EEF0F5;color:#5B6582}
+.ds-opt.ok{border-color:#0F6B45;background:#F4FBF7}
+.vo-cbx{width:24px;height:24px;border-radius:7px;border:1.5px solid #CBD3E6;display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex-shrink:0;box-sizing:border-box}
+.vo-cbx svg{display:none}
+.ds-opt.on .vo-cbx,.ds-opt.ok .vo-cbx{background:#0F6B45;border-color:#0F6B45}
+.ds-opt.on .vo-cbx{background:#1652F0;border-color:#1652F0}
+.ds-opt.on .vo-cbx svg,.ds-opt.ok .vo-cbx svg{display:block}
+.vl-opts .ds-opt > .vo-cbx{flex:none !important}
+.ev-dis{background:#EAF0FF !important;color:#8A93AD !important;cursor:not-allowed;box-shadow:none}
+.id-out > :not(.ko-emb){position:relative;z-index:3}
+.ra-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #1652F0;background:#F5F8FF;font-size:14px;font-weight:500;color:#0B1433;cursor:pointer}
+.ra-sel svg{transform:rotate(90deg);color:#5B6582;flex-shrink:0}
+.ra-bi{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:#FFFFFF;color:#B0730A;display:flex;align-items:center;justify-content:center}
+.ra-dlg{position:fixed;left:50%;top:50%;z-index:41;width:460px;max-width:calc(100vw - 32px);box-sizing:border-box;transform:translate(-50%,-50%);padding:28px 28px 24px 28px;border-radius:24px;background:#FFFFFF;box-shadow:0 40px 80px -30px rgba(11,20,51,.55);text-align:center;display:flex;flex-direction:column;align-items:center;animation:raDlg .4s cubic-bezier(.2,.9,.3,1.1) both}
+.ra-di{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ra-di.cb{background:#EAF0FF;color:#1652F0}
+.ra-di.am{background:#FFF1D6;color:#B0730A}
+.ra-di.gy{background:#F1F3F8;color:#3A4566}
+.ra-dlg h2{margin:0 0 8px 0;font-size:22px;font-weight:600;letter-spacing:-0.01em}
+.ra-dlg p{margin:0;font-size:15px;line-height:1.55;color:#4A5578}
+.ra-da{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px;width:100%}
+.ra-da .ds-ghost.sm{height:44px}
+.ra-out{max-width:640px}
+.ra-out .id-oc{display:flex;flex-direction:column;gap:14px}
+.ra-kv{margin:0;padding:4px 18px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.ra-kv > div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:14px}
+.ra-kv > div + div{border-top:1px solid #F0F2F8}
+.ra-kv dt{color:#5B6582}
+.ra-kv dd{margin:0;font-weight:500;text-align:right;color:#0B1433}
+.ra-hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ra-hrow .vd-sub{margin:4px 0 0 0}
+@media (max-width: 960px){
+.ra-dlg{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;transform:none;border-radius:24px 24px 0 0;padding:26px 18px 20px 18px;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1) both}
+.ra-da{flex-direction:column-reverse}
+.ra-da > *{width:100%;box-sizing:border-box;justify-content:center}
+.ra-da .ds-btn{justify-content:space-between}
+.ra-hrow{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){.ra-dlg{animation:none}}
+.ra-scrim{position:fixed;inset:0;z-index:40;background:rgba(11,20,51,.42);backdrop-filter:blur(2px);animation:raFd .3s ease both}
+@keyframes raFd{from{opacity:0}}
+@keyframes raDlg{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}
+@media (prefers-reduced-motion: reduce){.ra-scrim{animation:none}}
+.ko-v.gy{--k:#5B6582;--kb:#F1F3F8}
+.ws-fd{width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;font-size:14px;line-height:1.5;padding:10px 12px;border-radius:12px;height:auto}
+.ws-av{width:30px;height:30px;flex-shrink:0;border-radius:50%;object-fit:cover}
+span.ws-av{display:flex;align-items:center;justify-content:center;background:#FFF1D6;color:#8A5A08;font-size:11px;font-weight:600}
+.ws-ban{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:10px 20px;font-size:13.5px;line-height:1.45}
+.ws-ban > span:not(.ra-bi){flex:1}
+.ws-ban.am{background:#FFF6E3;border-bottom:1.5px solid #F4D98E;color:#5C3D06}
+.ws-ban.cb{background:#F5F8FF;border-bottom:1.5px solid #E1E8FA;color:#0B1433}
+.ws-ban.cb .ra-bi{color:#1652F0}
+.ws-ban b{font-weight:600}
+.ws-dlg{position:fixed;left:50%;top:50%;z-index:41;width:560px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;transform:translate(-50%,-50%);padding:22px 24px;border-radius:24px;background:#FFFFFF;box-shadow:0 40px 80px -30px rgba(11,20,51,.55);display:flex;flex-direction:column;gap:12px;animation:raDlg .4s cubic-bezier(.2,.9,.3,1.1) both}
+.ws-dh{display:flex;align-items:center;justify-content:space-between}
+.ws-dh h2{margin:0;font-size:20px;font-weight:600}
+.ws-fl2{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500}
+.ws-fl2 small{font-weight:400;color:#8A93AD}
+.ws-fl2 .ds-in{height:44px;padding:0 14px;border-radius:12px;font-family:inherit;font-size:14px}
+.ws-da{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.ws-t3{list-style:none;margin:0;padding:6px 18px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3;text-align:left}
+.ws-t3 li{display:flex;align-items:center;gap:12px;padding:10px 0}
+.ws-t3 li + li{border-top:1px solid #F0F2F8}
+.ws-t3 li div{flex:1;display:flex;flex-direction:column}
+.ws-t3 .ws-av{width:36px;height:36px}
+.ws-t3 b{font-size:14px;font-weight:600}
+.ws-t3 small{font-size:12.5px;color:#5B6582}
+.ws-rep{max-width:1040px;margin:0 auto}
+.ws-rep .vd-card{margin:0 0 20px 0}
+.ws-acts{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+@media (max-width: 960px){
+.ws-ban{padding:10px 14px;font-size:13px;flex-wrap:wrap}
+.ws-dlg{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:90vh;transform:none;border-radius:24px 24px 0 0;padding:18px 16px 20px 16px;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1) both}
+.ws-da{flex-direction:column-reverse}
+.ws-da > *{width:100%;box-sizing:border-box;justify-content:center}
+.ws-da .ds-btn{justify-content:space-between}
+.ws-acts{flex-direction:column-reverse;align-items:stretch}
+.ws-acts .ds-btn,.ws-acts .ev-dis{justify-content:space-between}
+.ws-acts .ds-ghost{justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){.ws-dlg{animation:none}}
+.ws-ban.gy{background:#F7F9FD;border-bottom:1.5px solid #E6EAF3;color:#3A4566}
+.ws-ban.gy .ra-bi{color:#5B6582}
+.vf-main:has(.ra-scrim){isolation:auto}
+@media (max-width: 960px){
+.ws-dlg .ws-da{position:sticky;bottom:-20px;margin:6px -16px -20px -16px;padding:12px 16px 16px 16px;background:#FFFFFF;border-top:1.5px solid #E6EAF3}
+.ws-ban .ds-ghost{flex-basis:100%;justify-content:center}
+}
+.as-fn{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0 0;font-size:13px;line-height:1.5;color:#5B6582}
+.as-fn svg{flex-shrink:0;margin-top:2px}
+.as-p{margin:0;font-size:15px;line-height:1.65;color:#3A4566}
+.as-dc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;max-width:1120px;margin:0 auto}
+.as-dm{display:flex;flex-direction:column;gap:18px}
+.as-dm .vd-card{margin:0}
+.as-dm .vd-h1{margin:6px 0 4px 0}
+.as-sh{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.as-sh i{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#1652F0;color:#FFFFFF;font-style:normal;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.as-sh h3{margin:2px 0 2px 0;font-size:17px;font-weight:600}
+.as-sh small{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.45;color:#5B6582}
+.as-sum{position:sticky;top:92px;display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px}
+.as-ct{font-size:16px;font-weight:600;line-height:1.35}
+.as-sum .ra-kv{padding:0 14px}
+.as-nb{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#F7F9FD;font-size:13.5px;color:#4A5578}
+.as-nb b{color:#0B1433;font-weight:600}
+.as-nb.ok{background:#E7F5EE;color:#0F6B45}
+.as-nb.am{background:#FFF6E3;color:#5C3D06;align-items:flex-start;line-height:1.45}
+.as-nb.am svg{flex-shrink:0;margin-top:2px}
+.as-sum > .ds-btn,.as-sum > .ev-dis{justify-content:space-between;width:100%;box-sizing:border-box}
+.as-sum > .ds-ghost{justify-content:center}
+.as-sum .as-fn{margin:0}
+@media (max-width: 960px){
+.as-dc{grid-template-columns:minmax(0,1fr)}
+.as-sum{position:static}
+}
+.as-mb{display:none}
+@media (max-width: 960px){
+.as-mb{display:flex;align-items:center;gap:10px;position:sticky;bottom:0;z-index:6;margin:0 -16px -32px -16px;padding:12px 16px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1.5px solid #E6EAF3;order:5}
+.as-mb .as-mn{flex:1;padding:0;background:none;font-size:12.5px;line-height:1.35}
+.as-mb .ds-btn,.as-mb .ev-dis{flex:1.4;justify-content:space-between}
+.as-sum > .ds-btn,.as-sum > .ev-dis,.as-sum > .as-nb{display:none}
+.as-dc{display:flex;flex-direction:column}
+.as-dm{order:1}.as-sum{order:2;margin-top:4px}
+}
+.mv-dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.mv-dg .vd-card{margin:0}
+i.dl{background:#FFF1D6}
+.cal-ab{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;margin-bottom:12px}
+.cal-ab .ws-fl2 .ds-in,.ws-fl2 > input.ds-in{height:44px}
+.cal-sl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cal-st{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;border:1.5px solid #E6EAF3;background:#FFFFFF;font-size:13.5px;font-weight:500;cursor:pointer}
+.cal-st.on{border-color:#1652F0;background:#F5F8FF;color:#0E3BB8}
+.cal-st svg{color:#1652F0}
+.cal-nz{margin-bottom:10px}
+.cal-dm{display:flex;flex-direction:column;gap:16px}
+.cal-pb{border-radius:16px;margin-bottom:16px}
+.cal-sv{display:flex;justify-content:flex-end;margin-top:10px}
+.cal-at{border:0;padding:0;margin-bottom:12px}
+.cal-cr{width:100%;margin-top:14px;text-align:left}
+@media (max-width: 960px){
+.mv-dg{grid-template-columns:minmax(0,1fr)}
+.cal-ab{grid-template-columns:minmax(0,1fr)}
+}
+.ra-sel.nt{border-color:#D6DDEE;background:#FFFFFF;color:#0B1433}
+.vd-card .ra-kv,.as-sum .ra-kv{border:0;border-radius:0;padding:0;background:none}
+</style>
+</helmet>
+<div class="vf-root {{rootCls}}">
+<header class="vf-bar"><a class="ds-x sm" href="CAL-001-Week.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div class="vf-t"><b>Calendar</b><small>{{gSub}}</small></div><span style="flex-grow: 1"></span></header>
+
+<main class="vf-main tn-{{tone}}">
+<sc-if value="{{s_schedule}}" hint-placeholder-val="{{ true }}"><div class="as-dc"><div class="as-dm"><div class="ob-in"><span class="vd-k">Calendar</span><h1 class="vd-h1">Schedule a meeting</h1><p class="vd-sub">Meetings always belong to a case you’re validating. Only validators can schedule. <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Creators can’t request meetings. They accept one of your proposed times or decline with a note.</span></span></p></div>
+<section class="ds-card vd-card ob-in2"><div class="as-sh"><i>1</i><div><h3>Case</h3></div></div><span class="ra-sel nt">VAL-2026-0084 · Financial Management for Small Business Owners<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></section>
+<section class="ds-card vd-card ob-in2"><div class="as-sh"><i>2</i><div><h3>Who</h3></div></div><div class="vl-opts" role="radiogroup"><span class="ds-opt on" role="radio" aria-checked="true" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><b>Creator</b> <small>Musa Okoro · picks one of your times</small></span></span><span class="ds-opt" role="radio" aria-checked="false" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><b>Co-validators on this case</b> <small>Grace Bello (Case Lead) · Femi Adeyemi</small></span></span></div></section>
+<section class="ds-card vd-card ob-in3"><div class="as-sh"><i>3</i><div><h3>About</h3></div></div><div class="cal-ab"><label class="ws-fl2"><span>Title</span><input class="ds-in" value="Lesson 1.2 cost categories · corrections"></label><label class="ws-fl2"><span>Length</span><span class="ra-sel nt">1 hour<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></div>
+<label class="ws-fl2"><span>Agenda</span><textarea class="ds-in ws-fd" rows="2">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</textarea></label><label class="ws-fl2"><span>Link to <small>Optional</small></span><span class="ra-sel nt">Chapter 1 → Lesson 1.2<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></section>
+<section class="ds-card vd-card ob-in3"><div class="as-sh"><i>4</i><div><h3>When</h3><small>Propose up to 3 times · the creator picks one</small></div></div><div class="cal-sl"><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Thu 26 · 09:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Fri 27 · 10:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Fri 27 · 11:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Mon 30 · 14:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Mon 30 · 15:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Tue 1 · 10:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Tue 1 · 15:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Wed 2 · 14:00</span></div><p class="as-fn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg>The Zoom link is created automatically when the meeting is confirmed.</p></section></div>
+<div class="as-mb"><span class="as-nb as-mn">3 times proposed</span><a class="ds-btn" href="CAL-004b-Sent.dc.html"><span>Send invitation</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><aside class="ds-card as-sum ob-in2"><span class="vd-k">Invitation <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Meeting notes you add afterwards are saved to the case record. Don’t share protected course content in the meeting chat.</span></span></span><b class="as-ct">Lesson 1.2 cost categories · corrections</b><dl class="ra-kv"><div><dt>With</dt><dd>Musa Okoro · creator</dd></div><div><dt>Times</dt><dd>3 proposed</dd></div><div><dt>Video</dt><dd>Zoom · automatic</dd></div></dl><a class="ds-btn" href="CAL-004b-Sent.dc.html"><span>Send invitation</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></aside></div></sc-if><sc-if value="{{s_sent}}" hint-placeholder-val="{{ false }}"><div class="id-out ra-out ob-in"><div class="ko-emb ko-v cb" aria-hidden="true"><span class="ko-halo"></span><span class="ko-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></div><span class="ds-tag line lg"><i class="vd-pul gy"></i>Awaiting the creator</span><h1 class="vd-h1">Invitation sent</h1><p class="vd-sub">The creator can pick one of your 3 times or decline. We’ll notify you and add it to your calendar.</p><div class="id-oc"><dl class="ra-kv"><div><dt>With</dt><dd>Musa Okoro · creator</dd></div><div><dt>Proposed</dt><dd>Fri 27 · 10:00 · Mon 30 · 14:00 · Tue 1 · 10:00</dd></div><div><dt>Zoom link</dt><dd>Created on confirmation</dd></div></dl></div><div class="id-cta"><a class="ds-btn" href="CAL-005b-Pending.dc.html"><span>View meeting</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="CAL-001-Week.dc.html">Back to calendar</a></p></div></sc-if><sc-if value="{{s_cov}}" hint-placeholder-val="{{ false }}"><div class="as-dc"><div class="as-dm"><div class="ob-in"><span class="vd-k">Calendar</span><h1 class="vd-h1">Schedule a meeting</h1><p class="vd-sub">Meetings always belong to a case you’re validating. Only validators can schedule. <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Creators can’t request meetings. They accept one of your proposed times or decline with a note.</span></span></p></div>
+<section class="ds-card vd-card ob-in2"><div class="as-sh"><i>1</i><div><h3>Case</h3></div></div><span class="ra-sel nt">VAL-2026-0084 · Financial Management for Small Business Owners<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></section>
+<section class="ds-card vd-card ob-in2"><div class="as-sh"><i>2</i><div><h3>Who</h3></div></div><div class="vl-opts" role="radiogroup"><span class="ds-opt" role="radio" aria-checked="false" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><b>Creator</b> <small>Musa Okoro · picks one of your times</small></span></span><span class="ds-opt on" role="radio" aria-checked="true" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><b>Co-validators on this case</b> <small>Grace Bello (Case Lead) · Femi Adeyemi</small></span></span></div></section>
+<section class="ds-card vd-card ob-in3"><div class="as-sh"><i>3</i><div><h3>About</h3></div></div><div class="cal-ab"><label class="ws-fl2"><span>Title</span><input class="ds-in" value="Team sync · question 4 answer key"></label><label class="ws-fl2"><span>Length</span><span class="ra-sel nt">30 minutes<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></div>
+<label class="ws-fl2"><span>Agenda</span><textarea class="ds-in ws-fd" rows="2">Agree the correct answer for Quiz 1 question 4 and who records the finding.</textarea></label><label class="ws-fl2"><span>Link to <small>Optional</small></span><span class="ra-sel nt">Chapter 1 → Quiz 1 → question 4<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></section>
+<section class="ds-card vd-card ob-in3"><div class="as-sh"><i>4</i><div><h3>When</h3><small>Times when everyone is free · from Credalio availability and synced calendars</small></div></div><div class="cal-sl"><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Thu 26 · 09:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Thu 26 · 10:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Fri 27 · 09:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Mon 30 · 13:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Mon 30 · 16:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Tue 1 · 09:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Tue 1 · 14:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Wed 2 · 13:00</span></div><p class="as-fn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg>The Zoom link is created automatically when the meeting is confirmed.</p></section></div>
+<div class="as-mb"><span class="as-nb as-mn">1 time chosen</span><a class="ds-btn" href="CAL-004b-Sent.dc.html"><span>Send invitation</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><aside class="ds-card as-sum ob-in2"><span class="vd-k">Invitation <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Meeting notes you add afterwards are saved to the case record. Don’t share protected course content in the meeting chat.</span></span></span><b class="as-ct">Team sync · question 4 answer key</b><dl class="ra-kv"><div><dt>With</dt><dd>Grace Bello, Femi Adeyemi</dd></div><div><dt>Times</dt><dd>1 chosen</dd></div><div><dt>Video</dt><dd>Zoom · automatic</dd></div></dl><a class="ds-btn" href="CAL-004b-Sent.dc.html"><span>Send invitation</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></aside></div></sc-if><sc-if value="{{s_nozoom}}" hint-placeholder-val="{{ false }}"><div class="as-dc"><div class="as-dm"><div class="ob-in"><span class="vd-k">Calendar</span><h1 class="vd-h1">Schedule a meeting</h1><p class="vd-sub">Meetings always belong to a case you’re validating. Only validators can schedule. <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Creators can’t request meetings. They accept one of your proposed times or decline with a note.</span></span></p></div>
+<section class="ds-card vd-card ob-in2"><div class="as-sh"><i>1</i><div><h3>Case</h3></div></div><span class="ra-sel nt">VAL-2026-0084 · Financial Management for Small Business Owners<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></section>
+<section class="ds-card vd-card ob-in2"><div class="as-sh"><i>2</i><div><h3>Who</h3></div></div><div class="vl-opts" role="radiogroup"><span class="ds-opt on" role="radio" aria-checked="true" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><b>Creator</b> <small>Musa Okoro · picks one of your times</small></span></span><span class="ds-opt" role="radio" aria-checked="false" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><b>Co-validators on this case</b> <small>Grace Bello (Case Lead) · Femi Adeyemi</small></span></span></div></section>
+<section class="ds-card vd-card ob-in3"><div class="as-sh"><i>3</i><div><h3>About</h3></div></div><div class="cal-ab"><label class="ws-fl2"><span>Title</span><input class="ds-in" value="Lesson 1.2 cost categories · corrections"></label><label class="ws-fl2"><span>Length</span><span class="ra-sel nt">1 hour<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></div>
+<label class="ws-fl2"><span>Agenda</span><textarea class="ds-in ws-fd" rows="2">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</textarea></label><label class="ws-fl2"><span>Link to <small>Optional</small></span><span class="ra-sel nt">Chapter 1 → Lesson 1.2<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></section>
+<section class="ds-card vd-card ob-in3"><div class="as-sh"><i>4</i><div><h3>When</h3><small>Propose up to 3 times · the creator picks one</small></div></div><div class="cal-sl"><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Thu 26 · 09:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Fri 27 · 10:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Fri 27 · 11:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Mon 30 · 14:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Mon 30 · 15:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Tue 1 · 10:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Tue 1 · 15:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Wed 2 · 14:00</span></div><div class="as-nb am cal-nz"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg><span><b>Zoom isn’t connected.</b> Paste a link, or <a class="ds-link sm" href="CAL-003-Connect.dc.html">connect Zoom</a> to create links automatically.</span></div><label class="ws-fl2"><span>Zoom link</span><input class="ds-in" placeholder="https://zoom.us/j/…"></label></section></div>
+<div class="as-mb"><span class="as-nb as-mn">3 times proposed</span><span class="ds-btn ev-dis" aria-disabled="true"><span>Send invitation</span></span></div><aside class="ds-card as-sum ob-in2"><span class="vd-k">Invitation <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Meeting notes you add afterwards are saved to the case record. Don’t share protected course content in the meeting chat.</span></span></span><b class="as-ct">Lesson 1.2 cost categories · corrections</b><dl class="ra-kv"><div><dt>With</dt><dd>Musa Okoro · creator</dd></div><div><dt>Times</dt><dd>3 proposed</dd></div><div><dt>Video</dt><dd>Paste a link</dd></div></dl><span class="ds-btn ev-dis" aria-disabled="true"><span>Send invitation</span></span></aside></div></sc-if><sc-if value="{{s_detail}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><span class="vd-k">Meeting · VAL-2026-0084</span><h1 class="vd-h1">Creator call · Lesson 1.2 fixes</h1></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Confirmed</span></div>
+<div class="mv-dg ob-in2"><div class="cal-dm"><section class="ds-card vd-card"><div class="vd-ch"><h3>Details</h3></div><dl class="ra-kv"><div><dt>When</dt><dd>Friday 27 November 2026 · 10:00–11:00 WAT</dd></div><div><dt>Organiser</dt><dd>You · Subject Matter Validator</dd></div><div><dt>Linked to</dt><dd>Chapter 1 → Lesson 1.2</dd></div><div><dt>Zoom</dt><dd>zoom.us/j/84213 · created</dd></div></dl></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Agenda</h3></div><p class="as-p">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</p></section><section class="ds-card vd-card"><div class="vd-ch"><h3>Meeting notes</h3><span class="vd-k">Saved to the case record</span></div><textarea class="ds-in ws-fd" rows="3" placeholder="Add notes after the meeting"></textarea><div class="cal-sv"><a class="ds-ghost xs" href="#">Save notes</a></div></section></div>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Attendees</h3></div><ul class="ws-t3 cal-at"><li><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Ada Ononuju</b><small>You · organiser</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Going</span></li><li><span class="ws-av cr">MO</span><div><b>Musa Okoro</b><small>Course creator</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted</span></li></ul><a class="ds-link sm" href="DSC-001b-Creator.dc.html">Open case discussion</a></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="CAL-006-Reschedule.dc.html">Reschedule</a><a class="ds-ghost sm" href="CAL-006b-Cancel.dc.html">Cancel meeting</a><a class="ds-btn" href="#"><span>Join Zoom</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{s_pending}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><span class="vd-k">Meeting · VAL-2026-0084</span><h1 class="vd-h1">Creator call · Lesson 1.2 fixes</h1></div><span class="ds-tag line lg"><i class="vd-pul gy"></i>Waiting for the creator</span></div><div class="ws-ban gy cal-pb"><span class="ra-bi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span><b>No reply yet.</b> The creator picks one of your times. Invitations expire after 48 hours.</span></div>
+<div class="mv-dg ob-in2"><div class="cal-dm"><section class="ds-card vd-card"><div class="vd-ch"><h3>Details</h3></div><dl class="ra-kv"><div><dt>When</dt><dd>Proposed: Fri 27 · 10:00 · Mon 30 · 14:00 · Tue 1 · 10:00</dd></div><div><dt>Organiser</dt><dd>You · Subject Matter Validator</dd></div><div><dt>Linked to</dt><dd>Chapter 1 → Lesson 1.2</dd></div><div><dt>Zoom</dt><dd>Created on confirmation</dd></div></dl></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Agenda</h3></div><p class="as-p">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</p></section></div>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Attendees</h3></div><ul class="ws-t3 cal-at"><li><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Ada Ononuju</b><small>You · organiser</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Going</span></li><li><span class="ws-av cr">MO</span><div><b>Musa Okoro</b><small>Course creator</small></div><span class="ds-tag line">No reply</span></li></ul><a class="ds-link sm" href="DSC-001b-Creator.dc.html">Open case discussion</a></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="#">Withdraw invitation</a><a class="ds-btn" href="CAL-004-Schedule.dc.html"><span>Edit proposed times</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{s_declined}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><span class="vd-k">Meeting · VAL-2026-0084</span><h1 class="vd-h1">Creator call · Lesson 1.2 fixes</h1></div><span class="ds-tag amber lg">Declined · new times needed</span></div><div class="ws-ban am cal-pb"><span class="ra-bi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><b>The creator declined:</b> “None of these times work for me. I’m free Tuesday 1 Dec after 13:00.”</span></div>
+<div class="mv-dg ob-in2"><div class="cal-dm"><section class="ds-card vd-card"><div class="vd-ch"><h3>Details</h3></div><dl class="ra-kv"><div><dt>When</dt><dd>Proposed: Fri 27 · 10:00 · Mon 30 · 14:00 · Tue 1 · 10:00</dd></div><div><dt>Organiser</dt><dd>You · Subject Matter Validator</dd></div><div><dt>Linked to</dt><dd>Chapter 1 → Lesson 1.2</dd></div><div><dt>Zoom</dt><dd>Created on confirmation</dd></div></dl></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Agenda</h3></div><p class="as-p">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</p></section></div>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Attendees</h3></div><ul class="ws-t3 cal-at"><li><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Ada Ononuju</b><small>You · organiser</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Going</span></li><li><span class="ws-av cr">MO</span><div><b>Musa Okoro</b><small>Course creator</small></div><span class="ds-tag line">Declined</span></li></ul><a class="ds-link sm" href="DSC-001b-Creator.dc.html">Open case discussion</a></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="DSC-001b-Creator.dc.html">Reply in discussion</a><a class="ds-btn" href="CAL-004-Schedule.dc.html"><span>Propose new times</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{s_resched}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><span class="vd-k">Meeting · VAL-2026-0084</span><h1 class="vd-h1">Creator call · Lesson 1.2 fixes</h1></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Confirmed</span></div>
+<div class="mv-dg ob-in2"><div class="cal-dm"><section class="ds-card vd-card"><div class="vd-ch"><h3>Details</h3></div><dl class="ra-kv"><div><dt>When</dt><dd>Friday 27 November 2026 · 10:00–11:00 WAT</dd></div><div><dt>Organiser</dt><dd>You · Subject Matter Validator</dd></div><div><dt>Linked to</dt><dd>Chapter 1 → Lesson 1.2</dd></div><div><dt>Zoom</dt><dd>zoom.us/j/84213 · created</dd></div></dl></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Agenda</h3></div><p class="as-p">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</p></section><section class="ds-card vd-card"><div class="vd-ch"><h3>Meeting notes</h3><span class="vd-k">Saved to the case record</span></div><textarea class="ds-in ws-fd" rows="3" placeholder="Add notes after the meeting"></textarea><div class="cal-sv"><a class="ds-ghost xs" href="#">Save notes</a></div></section></div>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Attendees</h3></div><ul class="ws-t3 cal-at"><li><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Ada Ononuju</b><small>You · organiser</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Going</span></li><li><span class="ws-av cr">MO</span><div><b>Musa Okoro</b><small>Course creator</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted</span></li></ul><a class="ds-link sm" href="DSC-001b-Creator.dc.html">Open case discussion</a></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="CAL-006-Reschedule.dc.html">Reschedule</a><a class="ds-ghost sm" href="CAL-006b-Cancel.dc.html">Cancel meeting</a><a class="ds-btn" href="#"><span>Join Zoom</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div><a class="ra-scrim" href="CAL-005-Detail.dc.html" aria-label="Close"></a><div class="ws-dlg" role="dialog" aria-modal="true" aria-label="Reschedule meeting"><div class="ws-dh"><h2>Reschedule meeting</h2><a class="ds-x sm" href="CAL-005-Detail.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+<p class="as-p">The creator will be asked to pick one of your new times. The current time stays until they reply.</p><div class="cal-sl"><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Mon 30 · 13:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Mon 30 · 15:00</span><span class="cal-st on" role="checkbox" aria-checked="true" tabindex="0"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Tue 1 · 14:00</span><span class="cal-st" role="checkbox" aria-checked="false" tabindex="0">Tue 1 · 16:00</span></div>
+<label class="ws-fl2"><span>Reason <small>Shared with attendees</small></span><textarea class="ds-in ws-fd" rows="2">A deadline moved. Could we meet a day later?</textarea></label><div class="ws-da"><a class="ds-ghost sm" href="CAL-005-Detail.dc.html">Keep current time</a><a class="ds-btn sm2" href="CAL-005b-Pending.dc.html"><span>Send new times</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{s_cancel}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><span class="vd-k">Meeting · VAL-2026-0084</span><h1 class="vd-h1">Creator call · Lesson 1.2 fixes</h1></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Confirmed</span></div>
+<div class="mv-dg ob-in2"><div class="cal-dm"><section class="ds-card vd-card"><div class="vd-ch"><h3>Details</h3></div><dl class="ra-kv"><div><dt>When</dt><dd>Friday 27 November 2026 · 10:00–11:00 WAT</dd></div><div><dt>Organiser</dt><dd>You · Subject Matter Validator</dd></div><div><dt>Linked to</dt><dd>Chapter 1 → Lesson 1.2</dd></div><div><dt>Zoom</dt><dd>zoom.us/j/84213 · created</dd></div></dl></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Agenda</h3></div><p class="as-p">Walk through the fixed vs variable cost corrections for Lesson 1.2 and agree what the corrected reading needs to cover.</p></section><section class="ds-card vd-card"><div class="vd-ch"><h3>Meeting notes</h3><span class="vd-k">Saved to the case record</span></div><textarea class="ds-in ws-fd" rows="3" placeholder="Add notes after the meeting"></textarea><div class="cal-sv"><a class="ds-ghost xs" href="#">Save notes</a></div></section></div>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Attendees</h3></div><ul class="ws-t3 cal-at"><li><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Ada Ononuju</b><small>You · organiser</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Going</span></li><li><span class="ws-av cr">MO</span><div><b>Musa Okoro</b><small>Course creator</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted</span></li></ul><a class="ds-link sm" href="DSC-001b-Creator.dc.html">Open case discussion</a></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="CAL-006-Reschedule.dc.html">Reschedule</a><a class="ds-ghost sm" href="CAL-006b-Cancel.dc.html">Cancel meeting</a><a class="ds-btn" href="#"><span>Join Zoom</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div><a class="ra-scrim" href="CAL-005-Detail.dc.html" aria-label="Close"></a><div class="ra-dlg" role="dialog" aria-modal="true" aria-label="Cancel meeting"><span class="ra-di am"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><h2>Cancel this meeting?</h2><p>Attendees are notified and it’s removed from synced calendars. The Zoom link stops working.</p>
+<label class="ws-fl2 cal-cr"><span>Reason <small>Optional</small></span><textarea class="ds-in ws-fd" rows="2">We resolved the question in the case discussion.</textarea></label><div class="ra-da"><a class="ds-ghost sm" href="CAL-005-Detail.dc.html">Keep meeting</a><a class="vx-danger" href="CAL-001-Week.dc.html">Cancel meeting</a></div></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+function shellVals(self, v) {
+  var ov = self.state.ov !== undefined ? self.state.ov : (self.props.ov || '');
+  ['bell', 'me', 'cop', 'ask'].forEach(function (k) { v['o_'.concat(k)] = ov === k; });
+  v.bellOn = ov === 'bell' ? 'on' : ''; v.meOn = ov === 'me' ? 'on' : ''; v.copOn = ov === 'cop' || ov === 'ask' ? 'on' : '';
+  var flip = function (k) { return function () { self.setState({ ov: ov === k ? '' : k }); }; };
+  v.tBell = flip('bell'); v.tMe = flip('me'); v.tCop = flip('cop'); v.tAsk = flip('ask');
+  v.close = function () { self.setState({ ov: '' }); };
+  v.navCls = self.state.nav ? 'ds-open' : '';
+  v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
+  if (!v.tone) v.tone = 'cb';
+  if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
+  return v;
+}
+var KS = ["schedule", "sent", "cov", "nozoom", "detail", "pending", "declined", "resched", "cancel"];
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.props.g || 'schedule', v = {};
+    KS.forEach(function (k) { v['s_'.concat(k)] = k === s; });
+    v.tone = {"sent": "ok", "declined": "am", "pending": "gy"}[s] || 'cb'; v.rootCls = ''; v.gSub = /schedule|cov|nozoom/.test(s) ? 'Schedule a meeting' : 'Meeting · VAL-2026-0084';
+    shellVals(this, v);
+    return v;
+  }
+}
+</script>
+</body>
+</html>

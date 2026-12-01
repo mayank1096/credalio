@@ -45,7 +45,7 @@ INV = [('VAL-2026-0084', COURSE, '', 'Subject Matter', '10 ch · 50 lessons', 'i
        ('VAL-2026-0071', 'Retail Inventory Basics', '', 'Subject Matter', '6 ch · 24 lessons', 'Expired 14 Nov', 'x')]
 LIST = head('Work', 'Assignment Requests', 'Invitations to validate. Review each one and respond before it expires.', '') + '''
 <div class="ws-chips as-tabs ob-in2">%s</div>
-<section class="ds-card ob-in3 as-lt"><table class="ra-tb"><thead><tr><th>Case</th><th>Learning experience</th><th>Your role</th><th>Size</th><th>Respond by</th><th>Status</th><th><span class="ra-sr">Open</span></th></tr></thead><tbody>%s</tbody></table></section>
+<section class="ds-card ob-in3 as-lt as-il"><table class="ra-tb"><thead><tr><th>Case</th><th>Learning experience</th><th>Your role</th><th>Size</th><th>Respond by</th><th>Status</th><th><span class="ra-sr">Open</span></th></tr></thead><tbody>%s</tbody></table></section>
 <p class="as-fn">%sExpired invitations stay here, read-only, for 30 days. Accepted assignments move to My Validations.</p>''' % (
     ''.join('<a class="ds-chip%s" href="#">%s</a>' % (' on' if i == 0 else '', t) for i, t in enumerate(['Awaiting response · 2', 'Accepted', 'Declined', 'Expired · 1'])),
     ''.join('<tr class="%s"><th scope="row">%s</th><td><b>%s</b>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><a class="as-go" href="%s" aria-label="Open %s">%s</a></td></tr>' % (

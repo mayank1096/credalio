@@ -496,6 +496,158 @@
    "title": "Knowledge check · Nova paused · Mobile",
    "page": "main",
    "is_interactive": true
+  },
+  "OB-01-Start.dc.html": {
+   "x": 0,
+   "y": 49539,
+   "w": 1440,
+   "h": 900,
+   "title": "Become a validator · start · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-01-Start-Mobile.dc.html": {
+   "x": 1520,
+   "y": 49539,
+   "w": 390,
+   "h": 844,
+   "title": "Become a validator · start · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-07-Expertise.dc.html": {
+   "x": 0,
+   "y": 50599,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · your expertise · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-07-Expertise-Mobile.dc.html": {
+   "x": 1520,
+   "y": 50599,
+   "w": 390,
+   "h": 882,
+   "title": "Sign-up · your expertise · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-08-Roles.dc.html": {
+   "x": 0,
+   "y": 51659,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · choose roles · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-08-Roles-Mobile.dc.html": {
+   "x": 1520,
+   "y": 51659,
+   "w": 390,
+   "h": 925,
+   "title": "Sign-up · choose roles · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-08b-RoleDetailsSMV.dc.html": {
+   "x": 0,
+   "y": 52744,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · Subject Matter role details · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-08b-RoleDetailsSMV-Mobile.dc.html": {
+   "x": 1520,
+   "y": 52744,
+   "w": 390,
+   "h": 844,
+   "title": "Sign-up · Subject Matter role details · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-08b-RoleDetailsEV.dc.html": {
+   "x": 0,
+   "y": 53804,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · Educational role details · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-08b-RoleDetailsEV-Mobile.dc.html": {
+   "x": 1520,
+   "y": 53804,
+   "w": 390,
+   "h": 844,
+   "title": "Sign-up · Educational role details · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-08b-RoleDetailsAV.dc.html": {
+   "x": 0,
+   "y": 54864,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · Assessment role details · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-08b-RoleDetailsAV-Mobile.dc.html": {
+   "x": 1520,
+   "y": 54864,
+   "w": 390,
+   "h": 844,
+   "title": "Sign-up · Assessment role details · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-09-RoleAreas.dc.html": {
+   "x": 0,
+   "y": 55924,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · areas for each role · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-09-RoleAreas-Mobile.dc.html": {
+   "x": 1520,
+   "y": 55924,
+   "w": 390,
+   "h": 958,
+   "title": "Sign-up · areas for each role · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "OB-10-Copilot.dc.html": {
+   "x": 0,
+   "y": 57042,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign-up · choose your Copilot · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OB-10-Copilot-Mobile.dc.html": {
+   "x": 1520,
+   "y": 57042,
+   "w": 390,
+   "h": 926,
+   "title": "Sign-up · choose your Copilot · Mobile",
+   "page": "main",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -510,7 +662,8 @@
   "row-vb1-0",
   "row-vb1-1",
   "row-vb1-2",
-  "row-vb1c-3"
+  "row-vb1c-3",
+  "row-vb2-4"
  ],
  "notes": {
   "row-vb1-0": {
@@ -541,6 +694,14 @@
    "x": 0,
    "y": 40464,
    "text": "Batch 1 · Course updates and learning with Nova",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb2-4": {
+   "x": 0,
+   "y": 49399,
+   "text": "Batch 2 · Becoming a validator: sign-up",
    "kind": "title1",
    "maxW": 1910,
    "page": "main"
@@ -598,7 +759,23 @@
   "NOVA-016-RoleTraining.dc.html",
   "NOVA-016-RoleTraining-Mobile.dc.html",
   "NOVA-017-KCPaused.dc.html",
-  "NOVA-017-KCPaused-Mobile.dc.html"
+  "NOVA-017-KCPaused-Mobile.dc.html",
+  "OB-01-Start.dc.html",
+  "OB-01-Start-Mobile.dc.html",
+  "OB-07-Expertise.dc.html",
+  "OB-07-Expertise-Mobile.dc.html",
+  "OB-08-Roles.dc.html",
+  "OB-08-Roles-Mobile.dc.html",
+  "OB-08b-RoleDetailsSMV.dc.html",
+  "OB-08b-RoleDetailsSMV-Mobile.dc.html",
+  "OB-08b-RoleDetailsEV.dc.html",
+  "OB-08b-RoleDetailsEV-Mobile.dc.html",
+  "OB-08b-RoleDetailsAV.dc.html",
+  "OB-08b-RoleDetailsAV-Mobile.dc.html",
+  "OB-09-RoleAreas.dc.html",
+  "OB-09-RoleAreas-Mobile.dc.html",
+  "OB-10-Copilot.dc.html",
+  "OB-10-Copilot-Mobile.dc.html"
  ],
  "pages": [
   {

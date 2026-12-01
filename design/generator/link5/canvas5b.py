@@ -9,7 +9,15 @@ GROUPS = [('vb7', ['WS-01-Video', 'WS-02-Reading', 'WS-31-ReadingPage2', 'WS-03-
           ('vb7', ['WS-11-Summary', 'WS-12-SummaryBlocked', 'WS-13-Submitted', 'WS-16-ReportWaiting', 'WS-17-Report'], 'Batch 7 · Submit and the validation report'),
           ('vb7', ['WS-18-LeadSummary', 'WS-19-ReleaseConfirm'], 'Batch 7 · Case Lead'),
           ('vb7', ['WS-20-ReReview', 'WS-21-ReReviewCompare', 'WS-22-ReSubmit', 'WS-23-Final', 'WS-24-Update'], 'Batch 7 · Re-review, final result and course updates'),
-          ('vb7', ['WS-28-EvidenceVault', 'WS-28b-EvidenceEmpty'], 'Batch 7 · Evidence vault')]
+          ('vb7', ['WS-28-EvidenceVault', 'WS-28b-EvidenceEmpty'], 'Batch 7 · Evidence vault'),
+          ('vb8a', ['ASG-001-NewAssignment', 'ASG-001b-Invitations'], 'Batch 8 · New assignments'),
+          ('vb8a', ['ASG-002-Overview', 'ASG-002b-Outline', 'ASG-002c-RoleSMV', 'ASG-002d-RoleEV', 'ASG-002e-RoleAV'], 'Batch 8 · Assignment preview'),
+          ('vb8a', ['ASG-002f-DeclineDialog', 'ASG-002g-Declined', 'ASG-002h-Expired'], 'Batch 8 · Decline and expiry'),
+          ('vb8a', ['ASG-003-NotStarted', 'ASG-003b-Incomplete', 'ASG-003c-Ready', 'ASG-003d-Agreement', 'ASG-003e-ConflictYes', 'ASG-003f-ConflictReview'], 'Batch 8 · Declaration before accepting'),
+          ('vb8a', ['ASG-004-Accepted', 'ASG-004b-TeamReady', 'ASG-004c-Withdrawn', 'ASG-005-Team'], 'Batch 8 · Accepted and team'),
+          ('vb8b', ['PC-01-Intro', 'PC-02-Video', 'PC-03-Reading', 'PC-18-ReadingPage2', 'PC-04-Assessment', 'PC-16-MarkedReviewed'], 'Batch 8 · Practice test · reviewing'),
+          ('vb8b', ['PC-05-Nova', 'PC-06-NovaAnswer', 'PC-07-ScoreLow', 'PC-08-Capture', 'PC-09-FindingDone', 'PC-17-LastQuestion'], 'Batch 8 · Practice test · scoring with Nova'),
+          ('vb8b', ['PC-10-Summary', 'PC-11-SummaryBlocked', 'PC-12-Submitted', 'PC-13-Feedback', 'PC-14-FeedbackDifferences'], 'Batch 8 · Practice test · submit and feedback')]
 c = {'v': 3, 'title': 'Credalio · Link 5B · Validator work', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-12-01T11:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Validator work'}]}
 y = 0

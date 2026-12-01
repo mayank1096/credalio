@@ -48,6 +48,8 @@ def fix(s):
     if CANVAS == '5b':
         for a, b in L5A_TO_L5B.items():
             s = s.replace('/_blob/' + a, '/_blob/' + b)
+        # boards that live in canvas 5A: point to the 5B equivalent, or leave unwired
+        s = s.replace('href="D-06-ActiveWork.dc.html"', 'href="ASG-001-NewAssignment.dc.html"').replace('href="UPD-001-Updates.dc.html"', 'href="#"').replace('href="D-02-Qualifying.dc.html"', 'href="#"')
     return s
 
 def write(name, s):

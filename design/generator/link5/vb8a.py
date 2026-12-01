@@ -17,7 +17,7 @@ from v5kit import *
 import v5kit
 
 BASE = (vb4.BASE + open(os.path.join(HERE, 'vb5.css')).read() + open(os.path.join(HERE, 'vb6.css')).read() + open(os.path.join(HERE, 'vb7.css')).read() + open(os.path.join(HERE, 'vb8a.css')).read()
-        ).replace('.vf-root:has(.vo-wrap) .vf-main,.vf-root:has(.vo-qwrap) .vf-main{max-width:1240px}', '').replace('.ds-opt.on:not(.ok) .vo-cbx', '.ds-opt.on .vo-cbx')
+        ).replace('.vf-root:has(.vo-wrap) .vf-main,.vf-root:has(.vo-qwrap) .vf-main{max-width:1240px}', '').replace('.ds-opt.on:not(.ok) .vo-cbx', '.ds-opt.on .vo-cbx').replace('.vl-opts .ds-opt > span:not(.vl-ya)', '.vl-opts .ds-opt > span')
 TICK, tagv = vb4.TICK, vb4.tagv
 COURSE = 'Financial Management for Small Business Owners'
 def emb(tone, icon, conf=False):
@@ -32,8 +32,8 @@ def noask(title, *a):
 # ================================================================ dashboard + Assignment Requests (shell)
 def facts(rows):
     return '<div class="as-f">%s</div>' % ''.join('<div><small>%s</small><b>%s</b></div>' % r for r in rows)
-DASH = head('Dashboard', 'Good evening, Ada', 'You have a new validation invitation waiting for your response.', '<span class="ds-tag amber"><i class="vd-pul am"></i>1 invitation</span>') + '''
-<section class="ds-card vd-focus as-inv ob-in2"><div class="as-ih">%s<div><span class="vd-k">New validation assignment</span><h2>%s</h2><small>Business &amp; Finance · Intermediate · Invitation VAL-2026-0084</small></div><span class="ds-tag amber">Action required</span></div>
+DASH = head('Dashboard', 'Good evening, Ada', 'You have 2 validation invitations waiting for your response.', '<span class="ds-tag amber"><i class="vd-pul am"></i>2 invitations</span>') + '''
+<section class="ds-card vd-focus as-inv ob-in2"><div class="as-ih">%s<div><span class="vd-k">New validation assignment</span><h2>%s</h2><small>Business &amp; Finance · Intermediate · case <span class="ws-nw">VAL-2026-0084</span></small></div><span class="ds-tag amber">Action required</span></div>
 %s<div class="as-ia"><span class="as-cd">%s<span>Respond within <b>23 hours</b></span>%s</span>%s</div></section>
 <div class="vd-two ob-in3"><section class="ds-card vd-card"><div class="vd-ch"><h3>Your validations</h3><a class="ds-link sm" href="#">My Validations</a></div><div class="as-emp">%s<div><b>No active cases yet</b><small>Accepted assignments appear in My Validations.</small></div></div></section>
 <section class="ds-card vd-card"><div class="vd-ch"><h3>Readiness</h3>%s</div><ul class="as-rd"><li>%s<span>Identity verified</span></li><li>%s<span>Orientation complete</span></li><li>%s<span>Subject Matter · approved</span></li></ul></section></div>''' % (
@@ -68,15 +68,15 @@ ROLE = {'smv': ('SMV', 'Subject Matter Validator', 'target', 'Verify the accurac
                ['Check that learning outcomes are clear and measurable', 'Review chapter sequencing, pacing and cognitive load', 'Confirm activities and practice support the stated outcomes', 'Assess learner guidance, accessibility and support', 'Record evidence-linked instructional findings']),
         'av': ('AV', 'Assessment Validator', 'quiz', 'Evaluate assessment design, fairness and alignment with what learners were taught.', '10 chapter assessments · 10 practice activities · answer keys and rubrics',
                ['Review every question, answer key and rubric', 'Check alignment between assessments and learning outcomes', 'Evaluate difficulty, clarity and fairness', 'Verify scoring rules and practice evaluation criteria', 'Record evidence-linked assessment findings'])}
-CH = ['Introduction to Financial Management', 'Understanding Business Budgets', 'Income and Expense Tracking', 'Cash Flow Fundamentals', 'Financial Statements', 'Managing Business Costs',
+CH = ['Understanding Business Costs', 'Cash-flow Basics', 'Income and Expense Tracking', 'Cash Flow Fundamentals', 'Financial Statements', 'Managing Business Costs',
       'Pricing and Profitability', 'Working Capital Management', 'Financial Forecasting', 'Practical Financial Planning']
-L1 = ['What is financial management?', 'Understanding business expenses', 'Identifying income sources', 'The basics of budgeting', 'Financial decision-making']
+L1 = ['What is a business cost?', 'Fixed vs variable costs', 'Tracking expenses', 'Recording costs consistently', 'Reading an expense log']
 
-def phead(expired=False):
+def phead(expired=False, role='smv'):
     return '''<div class="as-ph ob-in"><span class="vd-k">Assignment preview</span><h1 class="vd-h1">%s</h1><p class="vd-sub">Business &amp; Finance · Intermediate · case VAL-2026-%s · submission v1.0</p>
-<div class="as-st">%s</div><div class="as-meta"><span class="ws-rc">%s<span>Your role · Subject Matter</span></span><span class="as-m">%s<span>%s</span></span><span class="ws-creio">%s<span>Nova allowance · 300 Creio</span></span><span class="as-m">%s<span>Protected preview</span>%s</span></div></div>''' % (
-        'Retail Inventory Basics' if expired else COURSE, '0071' if expired else '0084', ''.join('<div><b>%s</b><small>%s</small></div>' % r for r in [('10', 'chapters'), ('50', 'videos'), ('10', 'tests'), ('10', 'practices')]),
-        chip_ic('target'), ic('clock', 14), 'Expired 14 Nov · 18:00' if expired else 'Respond within 23 hours', COIN('asp', 16), ic('lock', 13),
+<div class="as-st">%s</div><div class="as-meta"><span class="as-m as-role">%s<span>Your role · %s</span></span><span class="as-m">%s<span>%s</span></span><span class="ws-creio">%s<span>Nova allowance · 300 Creio</span></span><span class="as-m">%s<span>Protected preview</span>%s</span></div></div>''' % (
+        'Retail Inventory Basics' if expired else COURSE, '0071' if expired else '0084', ''.join('<div><b>%s</b><small>%s</small></div>' % r for r in ([('6', 'chapters'), ('24', 'videos'), ('6', 'tests'), ('6', 'practices')] if expired else [('10', 'chapters'), ('50', 'videos'), ('10', 'tests'), ('10', 'practices')])),
+        ic(ROLE[role][2], 14), ROLE[role][1].replace(' Validator', ''), ic('clock', 14), 'Expired 14 Nov · 18:00' if expired else 'Review due 28 Nov', COIN('asp', 16), ic('lock', 13),
         tip('This preview shows assignment information only. Video lessons, questions, answer keys and resources open after you accept and are cleared.'))
 
 def ptabs(on):
@@ -87,6 +87,8 @@ OVERVIEW = '''<div class="as-two ob-in3"><section class="ds-card vd-card"><div c
 <span class="vd-k as-sk">Learning format</span><p class="as-p">Video lessons, practice activities and chapter assessments</p></section>
 <section class="ds-card vd-card"><div class="vd-ch"><h3>What learners should achieve</h3></div><ul class="vo-learn as-ul">%s</ul></section></div>''' % ''.join('<li>%s<span>%s</span></li>' % (ck(12), t) for t in ['Prepare and monitor a basic business budget', 'Identify and manage business cash inflows and outflows', 'Interpret essential financial information', 'Apply financial planning techniques to business decisions'])
 
+OV_RETAIL = '''<div class="as-two ob-in3"><section class="ds-card vd-card"><div class="vd-ch"><h3>About this learning experience</h3></div><p class="as-p">A practical course for small retailers on counting, valuing and reordering stock, so cash isn’t tied up on the shelf.</p></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>What learners should achieve</h3></div><ul class="vo-learn as-ul">%s</ul></section></div>''' % ''.join('<li>%s<span>%s</span></li>' % (ck(12), t) for t in ['Run a simple stock count', 'Value inventory consistently', 'Set reorder points'])
 OUTLINE = '<section class="ds-card vd-card ob-in3 as-ol"><div class="vd-ch"><h3>Course structure</h3><span class="vd-k">Titles only %s</span></div><ol>%s</ol></section>' % (
     tip('Full instructional content stays protected until you accept and are cleared.'),
     ''.join('<li class="%s"><div class="as-oh"><i>%02d</i><div><b>%s</b><small>5 videos · 1 assessment · 1 practice</small></div>%s</div>%s</li>' % (
@@ -106,16 +108,17 @@ def pbar(disabled=False):
     return '<div class="as-bar"><span class="as-bn">%sRespond within 23 hours</span>%s%s</div>' % (ic('clock', 14), ghost('Decline', 'ASG-002f-DeclineDialog.dc.html', 'sm'), btn('Continue to acceptance', 'ASG-003-NotStarted.dc.html', 'sm2'))
 
 def preview(tab, role='smv', expired=False):
-    body = {'ov': OVERVIEW, 'ol': OUTLINE, 'rs': resp(role)}[tab]
-    ban = '<div class="ws-ban am as-xb"><span class="ra-bi">%s</span><span><b>This invitation expired on 14 Nov 2026 at 18:00.</b> It’s read-only now. A replacement validator may have been invited.</span></div>' % ic('clock', 16) if expired else ''
-    return '<div class="as-pv">%s%s%s%s%s</div>' % (ban, phead(expired), ptabs(tab), body, pbar(expired))
+    body = {'ov': OV_RETAIL if expired else OVERVIEW, 'ol': OUTLINE, 'rs': resp(role)}[tab]
+    ban = '<div class="ws-ban gy as-xb"><span class="ra-bi">%s</span><span><b>This invitation expired on 14 Nov 2026 at 18:00.</b> It’s read-only now. A replacement validator may have been invited.</span></div>' % ic('clock', 16) if expired else ''
+    return '<div class="as-pv">%s%s%s%s%s</div>' % (ban, phead(expired, role), ptabs(tab), body, pbar(expired))
+
 
 DECLINE = '''<a class="ra-scrim" href="ASG-002-Overview.dc.html" aria-label="Close"></a><div class="ws-dlg as-dd" role="dialog" aria-modal="true" aria-label="Decline invitation"><div class="ws-dh"><h2>Decline this invitation?</h2><a class="ds-x sm" href="ASG-002-Overview.dc.html" aria-label="Close">%s</a></div>
 <p class="as-p">Tell us why so we can match future assignments better. We’ll invite another validator.</p><div class="vl-opts" role="radiogroup">%s</div>
 <label class="ws-fl2"><span>Anything else? <small>Optional</small></span><textarea class="ds-in ws-fd" rows="2" placeholder="Add details for the matching team"></textarea></label>
-<p class="as-fn">%sDeclining doesn’t affect your standing. A conflict you mention is recorded for future matching.</p><div class="ws-da">%s<a class="vx-danger" href="ASG-002g-Declined.dc.html">Decline invitation</a></div></div>''' % (
-    ic('x', 16), ''.join('<span class="ds-opt%s" role="radio" aria-checked="%s" tabindex="0"><b class="vl-l rd"></b><span>%s</span></span>' % (' on' if i == 0 else '', 'true' if i == 0 else 'false', t) for i, t in enumerate(['I’m not available in this period', 'It’s outside my expertise', 'I have a conflict of interest', 'Other'])),
-    ic('help', 14), ghost('Cancel', 'ASG-002-Overview.dc.html', 'sm'))
+<p class="as-fn">%sDeclining doesn’t affect your standing. A conflict you mention is recorded for future matching.</p><div class="ws-da">%s%s</div></div>''' % (
+    ic('x', 16), ''.join('<span class="ds-opt%s" role="radio" aria-checked="%s" tabindex="0"><span class="vo-cbx">%s</span><span>%s</span></span>' % (' on' if i == 0 else '', 'true' if i == 0 else 'false', ck(11), t) for i, t in enumerate(['I’m not available in this period', 'It’s outside my expertise', 'I have a conflict of interest', 'Other'])),
+    ic('help', 14), ghost('Cancel', 'ASG-002-Overview.dc.html', 'sm'), btn('Decline invitation', 'ASG-002g-Declined.dc.html', 'sm2'))
 
 DECLINED = out(emb('gy', ic('x', 28)), '<span class="ds-tag line lg">Declined</span>', 'Invitation declined', 'Thanks for letting us know. We’ll invite another validator for this case.',
                kv([('Case', 'VAL-2026-0084'), ('Reason recorded', 'Not available in this period')]), btn('Back to Assignment Requests', 'ASG-001b-Invitations.dc.html'), '')
@@ -149,16 +152,17 @@ def declaration(state):
         foot = '<div class="as-nb ok">%s<span>All declarations complete.</span></div>%s' % (ck(12), btn('Accept assignment', 'ASG-004-Accepted.dc.html'))
     else:
         foot = '<div class="as-nb">%s<span><b>%d items</b> left to complete</span></div><span class="ds-btn ev-dis" aria-disabled="true"><span>Accept assignment</span></span>' % (ic('lock', 14), left)
+    mbar = foot.replace('as-nb', 'as-nb as-mn')
     return '''<div class="as-dc"><div class="as-dm"><div class="ob-in"><span class="vd-k">Before you accept</span><h1 class="vd-h1">Your declaration</h1><p class="vd-sub">Confirm your independence, confidentiality and availability for this assignment.</p></div>%s
 <section class="ds-card vd-card ob-in2"><div class="as-sh"><i>1</i><div><h3>Professional independence</h3><small>Disclose any relationship or interest that could affect your impartiality. %s</small></div></div><ol class="as-qs">%s</ol></section>
 <section class="ds-card vd-card ob-in3"><div class="as-sh"><i>2</i><div><h3>Confidentiality and creator protection</h3><small>The creator keeps ownership of their work. Your access is strictly for authorized validation.</small></div></div>
 <a class="as-ag" href="ASG-003d-Agreement.dc.html">%s<div><b>Validator Confidentiality &amp; IP Agreement</b><small>Version 1.2 · 6 sections · about 4 min read</small></div><span class="ds-link sm">Read agreement</span></a><div class="as-cbs">%s</div>%s</section>
 <section class="ds-card vd-card ob-in3"><div class="as-sh"><i>3</i><div><h3>Professional commitment</h3><small>Confirm you can carry out this review independently and on time.</small></div></div><div class="as-cbs">%s</div>%s</section></div>
-<aside class="ds-card as-sum ob-in2"><span class="vd-k">Your assignment</span><b class="as-ct">%s</b>%s%s<p class="as-fn">%sNothing protected opens until your declaration is cleared.</p>%s</aside></div>''' % (
+<div class="as-mb">%s</div><aside class="ds-card as-sum ob-in2"><span class="vd-k">Your assignment</span><b class="as-ct">%s</b>%s%s<p class="as-fn">%sNothing protected opens until your declaration is cleared.</p>%s</aside></div>''' % (
         errh, tip('Teaching in the same subject area doesn’t automatically disqualify you.'), ''.join(yn(i, q[i], state == 'err' and q[i] is None, state == 'conflict' and i == 0) for i in range(3)), chip_ic('file'),
         ''.join(cb(t, ag[i], state == 'err' and not ag[i]) for i, t in enumerate(AG)), '<small class="as-er">%sAgree to both statements to continue</small>' % ic('warn', 12) if state == 'err' else '',
         ''.join(cb(t, pc[i], state == 'err' and not pc[i]) for i, t in enumerate(PC)), '<small class="as-er">%sConfirm all three statements to continue</small>' % ic('warn', 12) if state == 'err' else '',
-        COURSE, kv([('Role', 'Subject Matter Validator'), ('Case', 'VAL-2026-0084'), ('Respond within', '23 hours')]), foot, ic('lock', 13), ghost('Back to preview', 'ASG-002-Overview.dc.html', 'sm'))
+        mbar, COURSE, kv([('Role', 'Subject Matter Validator'), ('Case', 'VAL-2026-0084'), ('Respond within', '23 hours')]), foot, ic('lock', 13), ghost('Back to preview', 'ASG-002-Overview.dc.html', 'sm'))
 
 AGREE = [('Purpose', 'You are given access to the creator’s submitted learning experience only to carry out the validation you were assigned on Credalio.'), ('Ownership', 'The creator keeps all rights in their content. Nothing in this agreement transfers or licenses any of those rights to you.'),
          ('What you must not do', 'Copy, record, screenshot, download, share, summarise for others, or reuse any part of the content outside Credalio’s authorized systems, including sending it to AI tools Credalio hasn’t approved.'),
@@ -174,23 +178,23 @@ CREVIEW = out(emb('gy', ic('clock', 28)), '<span class="ds-tag line lg"><i class
               btn('Back to dashboard', 'ASG-001-NewAssignment.dc.html'), '<a href="ASG-001b-Invitations.dc.html">Assignment Requests</a>')
 
 TL = [('Acceptance recorded', '21:52', 'd'), ('Security and eligibility checks', 'Done', 'd'), ('Educational Validator cleared', 'Done', 'd'), ('Assessment Validator cleared', 'Pending', 'n'), ('Secure workspace ready', 'Next', '')]
-ACCEPTED = out(emb('', TICK, True), '<span class="ds-tag blue lg"><i class="vd-pul"></i>Awaiting team readiness</span>', 'Assignment accepted',
+ACCEPTED = out(emb('cb', ic('clock', 28)), '<span class="ds-tag blue lg"><i class="vd-pul"></i>Awaiting team readiness</span>', 'Assignment accepted',
                'Your acceptance is recorded. We’ll notify you when your validation team and secure workspace are ready.',
                '<ol class="as-tl">%s</ol><p class="as-fn as-c">No action is needed unless a declaration or qualification check needs your attention.</p>' % ''.join(
                    '<li class="%s"><i>%s</i><span>%s</span><small>%s</small></li>' % (s, ck(10) if s == 'd' else '', t, d) for t, d, s in TL),
-               btn('Back to dashboard', 'ASG-001-NewAssignment.dc.html'), '<a href="ASG-004b-TeamReady.dc.html">Preview: team ready</a>')
+               btn('Back to dashboard', 'ASG-001-NewAssignment.dc.html'), '<a href="ASG-001b-Invitations.dc.html">Assignment Requests</a>')
 TEAMREADY = out(emb('', TICK, True), '<span class="ds-tag green lg">%sTeam ready</span>' % ck(12), 'Your team is ready',
                 'All three validators are cleared and your secure workspace is open.',
-                kv([('Your role', 'Subject Matter Validator'), ('Case Lead', 'Grace Bello · Educational'), ('Review due', '12 Dec 2026 · in 10 days')]), btn('Meet your team', 'ASG-005-Team.dc.html'), '<a href="WS-01-Video.dc.html">Go straight to the workspace</a>')
+                kv([('Your role', 'Subject Matter Validator'), ('Case Lead', 'Grace Bello · Educational'), ('Review due', '28 Nov 2026 · in 8 days')]), btn('Meet your team', 'ASG-005-Team.dc.html'), '<a href="WS-01-Video.dc.html">Go straight to the workspace</a>')
 WITHDRAWN = out(emb('gy', ic('x', 28)), '<span class="ds-tag line lg">Withdrawn</span>', 'This assignment was withdrawn',
-                'Your authorization for this case changed, or the invitation was revoked. No protected content was opened.',
-                kv([('Case', 'VAL-2026-0084'), ('Reason', 'The creator withdrew the submission')]) + '<p class="as-fn as-c">%sThis doesn’t affect your standing unless we contact you separately.</p>' % ic('help', 14),
+                'The creator withdrew the submission, so this assignment has ended. No protected content was opened.',
+                kv([('Case', 'VAL-2026-0084'), ('Reason', 'The creator withdrew the submission')]) + '<p class="as-fn as-c">%sThis doesn’t affect your standing or your record.</p>' % ic('help', 14),
                 btn('Back to dashboard', 'ASG-001-NewAssignment.dc.html'), '<a href="#">Contact Help &amp; Support</a>')
 
 PEOPLE = [('Grace Bello', F1, 'Senior Validator', 'Educational', 'Learning structure, outcomes and instructional quality', 'path', True, False),
           ('Ada Ononuju', ME, 'Principal Validator', 'Subject Matter', 'Subject accuracy, completeness and expertise', 'target', False, True),
           ('Femi Adeyemi', M1, 'Senior Validator', 'Assessment', 'Assessment design, fairness and learning alignment', 'quiz', False, False)]
-TEAMPG = '''<div class="as-tm"><div class="ob-in as-tmh"><span class="vd-k">Step 4 of 5 · your team</span><h1 class="vd-h1">Meet your validation team</h1><p class="vd-sub">Three specialists. One trusted learning experience.</p></div>
+TEAMPG = '''<div class="as-tm"><div class="ob-in as-tmh"><h1 class="vd-h1">Meet your validation team</h1><p class="vd-sub">Three specialists. One trusted learning experience.</p></div>
 <div class="as-pp ob-in2">%s</div>
 <section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>How you’ll talk</h3></div><div class="as-ch3"><div>%s<b>Team</b><small>The three of you only. Never visible to the creator.</small></div><div>%s<b>Clarification</b><small>Formal questions to the creator, kept with the case record.</small></div><div>%s<b>Case chat</b><small>General updates with the creator and the team.</small></div></div>
 <p class="as-fn">%sThe Case Lead coordinates coverage. They don’t get access to other roles’ restricted material.</p></section><div class="ws-acts ob-in4">%s</div></div>''' % (
@@ -209,13 +213,14 @@ class Component extends DCLogic {
     AS.forEach(function (k) { v['a_'.concat(k)] = k === a; });
     var s = ST[a];
     for (var k = 1; k <= 5; k++) { v['b'.concat(k)] = k < s ? 'd' : (k === s ? 'n' : ''); }
-    v.aSub = ['', 'Invitation', 'Step 2 of 5 · preview', 'Step 3 of 5 · accept', 'Step 4 of 5 · team', 'Step 5 of 5 · workspace'][s];
+    v.aSub = ['', 'Invitation', 'Step 2 of 5 · preview', 'Step 3 of 5 · declaration', 'Step 4 of 5 · team', 'Step 5 of 5 · workspace'][s];
+    if (/declined|expired|withdrawn|creview/.test(a)) { v.aSub = 'Assignment invitation'; v.bpCls = 'vo-bp hid'; } else { v.bpCls = 'vo-bp'; }
     v.tone = {accepted: 'ok', teamready: 'ok', declined: 'gy', withdrawn: 'gy', creview: 'gy', expired: 'gy', err: 'am', conflict: 'am'}[a] || 'cb'; v.rootCls = '';
     shellVals(this, v);
     return v;
   }
 }''' % (json.dumps([k for k, _ in AS]), json.dumps(STEP))
-APROG = '<span class="vo-bp" aria-label="Assignment steps">%s</span>' % ''.join('<i class="{{b%d}}"></i>' % k for k in range(1, 6))
+APROG = '<span class="{{bpCls}}" aria-label="Assignment steps: invitation, preview, declaration, team, workspace">%s</span>' % ''.join('<i class="{{b%d}}"></i>' % k for k in range(1, 6))
 write('Assignment.dc.html', doc('Validator · assignment invitation flow · shared source', BASE, noask('Validation assignment', '{{aSub}}', '', ''.join(
     '<sc-if value="{{a_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k, 'true' if k == 'ov' else 'false', h) for k, h in AS), APROG, 'ASG-001b-Invitations.dc.html'), AJS, (1440, 1000)))
 

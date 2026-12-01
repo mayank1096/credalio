@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator · practice test pages · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-tag .tip{margin-left:0}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-tag.amber{background:#FFF4E0;color:#8A5A00}
+.ds-tag.line{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6EAF3}
+.ds-tag.lg{height:30px;padding:0 12px;font-size:13px}
+.ds-opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-opt:hover{border-color:#9DB8F7}
+.ds-opt.on{background:#EAF0FF;border-color:#1652F0}
+.ds-x{width:44px;height:44px;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:border-color .2s ease}
+.ds-x:hover{border-color:#1652F0}
+.ko-v.am{--k:#B97A10;--kb:#FFF4E0}
+.ko-v.cb{--k:#1652F0;--kb:#EAF0FF}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.ds-opt:focus-visible,.ds-x:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.ko-v{--k:#0F6B45;--kb:#E7F5EE}
+.ko-emb{position:relative;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.ko-halo{position:absolute;inset:0;border-radius:50%;background:var(--kb);z-index:1}
+.ko-disc{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--k);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(11,20,51,.16)}
+.ko-tick path{stroke-dasharray:1;stroke-dashoffset:1;animation:koDraw .6s ease .3s forwards}
+@keyframes koDraw{to{stroke-dashoffset:0}}
+.cf{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:0;--k:1}
+.cf i{position:absolute;left:0;top:0;display:block;opacity:0;animation:cfPath var(--d) var(--dl) both}
+.cf b{display:block;animation:cfSway var(--sd) ease-in-out infinite alternate}
+.cf s{display:block;transform:rotate(var(--r));animation:cfFlip var(--fd) linear infinite}
+@keyframes cfPath{0%{opacity:0;transform:translate(-50%,-50%);animation-timing-function:cubic-bezier(.1,.7,.25,1)}5%{opacity:1}24%{transform:translate(calc(var(--x) * var(--k) * 1px - 50%),calc(var(--y) * 1px - 50%));animation-timing-function:cubic-bezier(.42,.08,.7,.92)}86%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * var(--k) * 1.22px - 50%),calc((var(--y) + var(--f)) * 1px))}}
+@keyframes cfSway{from{transform:translateX(calc(var(--sw) * -1)) rotate(-12deg)}to{transform:translateX(var(--sw)) rotate(12deg)}}
+@keyframes cfFlip{from{transform:rotate(var(--r)) rotate3d(var(--rx),1,0,0deg)}to{transform:rotate(var(--r)) rotate3d(var(--rx),1,0,360deg)}}
+.nova-card{background:#FFFFFF url(/_blob/3b6fdfd7d3bf9202cd5d8d38d36df66a) center / cover no-repeat}
+.nv-av{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#EAF0FF;display:block}
+.nv-av img{position:absolute;left:-87.5%;top:-57.81%;width:294.06%;max-width:none;height:auto;mix-blend-mode:multiply}
+.nv-av.lg{width:56px;height:56px;box-shadow:0 0 0 3px #FFFFFF,0 0 0 4.5px #D6DDEE}
+.nv-av.sm{width:28px;height:28px}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+.cf{--k:.56}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
+.ds-x{width:40px;height:40px}
+.ko-emb{width:72px;height:72px}
+.ko-disc{width:48px;height:48px}
+.ko-disc svg{width:24px;height:24px}
+}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.ko-tick path{animation:none;stroke-dashoffset:0}}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-in{animation:obIn .5s ease both}.ob-in2{animation:obIn .5s ease .08s both}.ob-in3{animation:obIn .5s ease .16s both}.ob-in4{animation:obIn .5s ease .24s both}
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-opt:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ob-in,.ob-in2,.ob-in3,.ob-in4{animation:none}}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.ds-card.nova-card{background:#FFFFFF url(/_blob/3b6fdfd7d3bf9202cd5d8d38d36df66a) center / cover no-repeat}
+.vf-root{min-height:100vh;background:#F7F9FD;position:relative;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.vf-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;height:68px;padding:0 28px;box-sizing:border-box;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid #E6EAF3}
+.vf-t{display:flex;flex-direction:column;min-width:0}
+.vf-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-t small{font-size:12.5px;color:#8A93AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-p{display:flex;align-items:center;gap:10px;margin-left:24px;font-size:13px;font-weight:500;color:#5B6582}
+.vf-main{position:relative;isolation:isolate;max-width:1240px;width:100%;box-sizing:border-box;padding:28px 40px 40px 40px;margin:0 auto}
+.vf-main::before{content:'';position:absolute;z-index:-1;left:-40px;right:-40px;top:-60px;height:320px;pointer-events:none;background:radial-gradient(60% 100% at 30% 0,rgba(22,82,240,.07),transparent 70%)}
+@media (max-width: 960px){
+.vf-bar{height:60px;padding:0 14px;gap:10px}
+.vf-p{display:none}
+.vf-main{padding:20px 16px 32px 16px}
+}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-link.sm{font-size:13.5px}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;color:#1652F0}
+.vd-ic.ok{background:#E7F5EE;color:#0F6B45}
+.vd-ic.am{background:#FFF4E0;color:#B0730A}
+.vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
+.vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
+.vd-card{padding:24px 26px 24px 26px;margin-bottom:20px}
+.vd-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.vd-ch h3{margin:0;display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.vd-ring{position:relative;flex-shrink:0}
+.vd-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vd-ring-t{fill:none;stroke:#EEF2FB;stroke-width:10}
+.vd-ring-f{fill:none;stroke-width:10;stroke-linecap:round;stroke-dashoffset:var(--off);animation:ringIn 1.4s cubic-bezier(.3,.8,.3,1) .2s both}
+@keyframes ringIn{from{stroke-dashoffset:326.7}}
+.vd-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vd-ring-c b{font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.vd-ring-c small{font-size:12.5px;color:#8A93AD;margin-top:4px}
+@media (max-width: 960px){
+.vd-h1{font-size:26px}
+.vd-sub{font-size:14.5px;margin-top:8px}
+.vd-card{padding:20px 18px}
+.vd-ring{width:104px !important;height:104px !important}
+.vd-ring-c b{font-size:22px}
+}
+@media (prefers-reduced-motion: reduce){
+.vd-ring-f{animation:none}
+}
+@media (max-width: 960px){
+.vf-bar .ds-ghost.sm{height:40px;padding:0 14px}
+}
+.vf-main:has(.id-out){min-height:calc(100vh - 68px);box-sizing:border-box}
+.id-out{position:relative;z-index:2;max-width:620px;margin:20px auto 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.id-out .vd-h1{font-size:34px}
+.id-out .vd-sub{margin:0}
+.ko-v.cb .ko-disc{background:#1652F0}
+.ko-v.am .ko-disc{background:#FFF1D6;color:#B0730A}
+.id-oc{width:100%;margin-top:10px;text-align:left}
+.id-cta{margin-top:12px}
+.id-links{display:flex;gap:22px;margin:4px 0 0 0;font-size:13.5px}
+.id-links a{color:#5B6582;font-weight:500;text-decoration:none}
+.id-links a:hover{color:#1652F0}
+.vf-root:has(.id-out) .vf-main{position:static}
+@media (max-width: 960px){
+.id-out{align-items:flex-start;text-align:left;margin-top:8px}
+.id-out .vd-h1{font-size:26px}
+.id-cta{width:100%}
+.id-cta .ds-btn{width:100%;justify-content:space-between}
+}
+.ds-opt.ok{border-color:#0F6B45;background:#F4FBF7}
+.vo-cbx{width:24px;height:24px;border-radius:7px;border:1.5px solid #CBD3E6;display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex-shrink:0;box-sizing:border-box}
+.vo-cbx svg{display:none}
+.ds-opt.on .vo-cbx,.ds-opt.ok .vo-cbx{background:#0F6B45;border-color:#0F6B45}
+.ds-opt.on .vo-cbx{background:#1652F0;border-color:#1652F0}
+.ds-opt.on .vo-cbx svg,.ds-opt.ok .vo-cbx svg{display:block}
+.ev-dis{background:#EAF0FF !important;color:#8A93AD !important;cursor:not-allowed;box-shadow:none}
+.vo-bp{display:flex;gap:4px}
+.vo-bp i{width:28px;height:5px;border-radius:4px;background:#E6EAF3}
+.vo-bp i.d{background:#0F6B45}
+.vo-bp i.n{background:linear-gradient(90deg,#1652F0 50%,#E6EAF3 50%)}
+.wt-st{list-style:none;margin:0 0 22px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wt-st li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.wt-st li.now{border-color:#C8D6FA;background:#F5F8FF}
+.wt-st li.done{border-color:#CDEBDA;background:#F6FBF8}
+.wt-st i{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:#F1F3F8;color:#8A93AD;font-style:normal;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.wt-st li.now i{background:#1652F0;color:#FFFFFF}
+.wt-st li.done i{background:#0F6B45;color:#FFFFFF}
+.wt-st div{display:flex;flex-direction:column}
+.wt-st b{font-size:14.5px;font-weight:600}
+.wt-st small{font-size:12px;color:#5B6582}
+@media (max-width: 960px){
+.wt-st{grid-template-columns:minmax(0,1fr)}
+}
+.id-out > :not(.ko-emb){position:relative;z-index:3}
+@media (max-width: 960px){
+.wt-st{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px;margin-bottom:16px}
+.wt-st li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}
+.wt-st small{display:none}
+.wt-st b{font-size:12.5px;line-height:1.3}
+.wt-st i{width:24px;height:24px;font-size:12px}
+}
+.ra-in{max-width:1160px;margin:0 auto}
+.ra-3{margin-bottom:24px}
+.ra-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ra-facts > div{display:flex;flex-direction:column;padding:16px 18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.ra-facts b{font-size:26px;font-weight:600;letter-spacing:-0.01em;line-height:1.1}
+.ra-facts span{font-size:14px;font-weight:500;color:#0B1433}
+.ra-facts small{font-size:12.5px;color:#8A93AD;margin-top:4px}
+.ra-out{max-width:640px}
+.ra-out .id-oc{display:flex;flex-direction:column;gap:14px}
+.ra-sc2{display:flex;align-items:center;gap:24px;padding:18px 22px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.ra-sci{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ra-sci > div{display:flex;flex-direction:column;gap:2px}
+.ra-sci small{font-size:12.5px;color:#5B6582}
+.ra-sci b{font-size:18px;font-weight:600}
+.ra-hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ra-hrow .vd-sub{margin:4px 0 0 0}
+.ra-tb{width:100%;border-collapse:collapse;font-size:14px}
+.ra-tb th,.ra-tb td{padding:12px 10px;text-align:left;border-bottom:1px solid #F0F2F8}
+.ra-tb thead th{font-size:12px;font-weight:500;color:#8A93AD;border-bottom:1.5px solid #E6EAF3}
+.ra-tb tbody th{font-weight:600}
+.ra-tb tbody tr:last-child > *{border-bottom:0}
+.ra-tb td:last-child{text-align:right}
+@media (max-width: 960px){
+.ra-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ra-facts b{font-size:22px}
+.ra-sc2{flex-direction:column;gap:14px;padding:18px}
+.ra-sci{width:100%}
+.ra-hrow{flex-direction:column;align-items:flex-start}
+.ra-tb thead{display:none}
+.ra-tb tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #F0F2F8}
+.ra-tb tbody tr:last-child{border-bottom:0}
+.ra-tb th,.ra-tb td{padding:0;border:0}
+.ra-tb td:last-child{grid-column:1 / -1;text-align:left;margin-top:6px}
+}
+@media (max-width: 960px){
+.ra-facts{order:2}
+}
+.ws-sum{max-width:1120px;margin:0 auto}
+.ws-sum.sm{max-width:760px}
+.ws-sg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.ws-sg .vd-card{margin:0}
+.ws-sl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ws-sl > li{padding:14px 0}
+.ws-sl > li + li{border-top:1.5px solid #F0F2F8}
+.ws-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ws-sh .vd-k{width:78px}
+.ws-sh b{flex:1;font-size:15px;font-weight:600}
+.ws-scr{display:inline-flex;align-items:baseline;gap:2px;height:28px;padding:0 10px;border-radius:999px;background:#EAF0FF;color:#0E3BB8;font-size:12px;font-weight:500;align-items:center}
+.ws-scr b{font-size:14px;font-weight:600}
+.ws-scr.lo{background:#FFF1D6;color:#8A5A08}
+.ws-scr svg{margin-right:3px}
+.ws-sf{margin:8px 0 0 88px;font-size:14px;line-height:1.5;color:#24304F}
+.ws-sf .vd-k{display:block;margin-bottom:2px}
+.ws-sf.none{color:#8A93AD;font-size:13px}
+.ws-sf.miss{display:flex;align-items:center;gap:6px;color:#8A5A08;font-size:13px}
+.ws-sa{position:sticky;top:92px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:22px}
+.ws-sst{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.ws-sst div{display:flex;flex-direction:column;padding:10px 6px;border-radius:12px;background:#F7F9FD}
+.ws-sst small{font-size:11.5px;color:#5B6582}
+.ws-sst b{font-size:16px;font-weight:600}
+.ws-ck{width:100%;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ws-ck li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.4;color:#0F6B45}
+.ws-ck li svg{flex-shrink:0;width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#E7F5EE}
+.ws-ck li.x{color:#8A5A08}
+.ws-ck li.x svg{background:#FFF1D6}
+.ws-ck li span{color:#0B1433}
+.ws-conf{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:14px;font-size:13.5px;line-height:1.4;text-align:left;width:100%;box-sizing:border-box}
+.ws-sa > .ds-btn,.ws-sa > .ds-ghost{width:100%;box-sizing:border-box;justify-content:space-between}
+.ws-sa > .ds-ghost{justify-content:center}
+.ws-sn{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:#8A93AD}
+.ws-rep{max-width:1040px;margin:0 auto}
+.ws-rep .vd-card{margin:0 0 20px 0}
+.ws-acts{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.ws-sum .ws-acts{margin-top:16px;justify-content:space-between}
+.ws-sum .ws-acts .ws-conf{width:auto;flex:1}
+.ws-nx{list-style:none;margin:14px 0 0 0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ws-nx li{display:flex;align-items:center;gap:10px;font-size:14px;color:#3A4566}
+.ws-nx svg{flex-shrink:0;width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#E7F5EE;color:#0F6B45}
+@media (max-width: 960px){
+.ws-sg{grid-template-columns:minmax(0,1fr)}
+.ws-sa{position:static}
+.ws-sf{margin-left:0}
+.ws-sh .vd-k{width:auto;flex-basis:100%}
+.ws-acts{flex-direction:column-reverse;align-items:stretch}
+.ws-acts .ds-btn,.ws-acts .ev-dis{justify-content:space-between}
+.ws-acts .ds-ghost{justify-content:center}
+}
+.ws-nw{white-space:nowrap}
+.pc-in .ra-3{margin-bottom:20px}
+.pc-ih{margin-bottom:20px}
+.pc-ih .vd-h1{margin:6px 0 4px 0}
+.pc-g{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:stretch;margin-bottom:20px}
+.pc-nv{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;margin:0}
+.pc-nv div{display:flex;flex-direction:column;gap:2px}
+.pc-nv b{font-size:15px;font-weight:600}
+.pc-nv small{font-size:13px;line-height:1.45;color:#3A4566}
+.pc-fg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start;margin-bottom:16px}
+.pc-fg .vd-card{margin:0}
+.pc-tb th[scope="row"]{font-weight:500}
+.pc-tb th[scope="row"] .vd-k{display:inline-block;width:30px}
+.pc-st ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pc-st li{display:flex;flex-direction:column;gap:4px;padding:12px 0}
+.pc-st li + li{border-top:1px solid #F0F2F8}
+.pc-st small{font-size:12.5px;color:#5B6582}
+.pc-st b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.pc-st b svg{width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#E7F5EE;color:#0F6B45}
+.pc-st li.x b svg{background:#FFF1D6;color:#B0730A}
+.pc-wk{margin:0 0 16px 0}
+.pc-wk .ws-nx svg{background:#FFF1D6;color:#B0730A}
+.pc-next{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;margin-bottom:16px;background:linear-gradient(90deg,#F5F8FF,#FFFFFF);border-color:#C8D6FA}
+.pc-next div{display:flex;flex-direction:column;gap:2px}
+.pc-next b{font-size:16px;font-weight:600}
+.pc-next small{font-size:13.5px;line-height:1.45;color:#4A5578}
+@media (max-width: 960px){
+.pc-g,.pc-fg{grid-template-columns:minmax(0,1fr)}
+.pc-tb thead{display:table-header-group}
+.pc-tb tr{display:table-row}
+.pc-tb th,.pc-tb td{padding:10px 6px;border-bottom:1px solid #F0F2F8}
+.pc-tb th[scope="row"]{font-size:13px}
+.pc-tb th[scope="row"] .vd-k{display:block}
+}
+.pc-vd{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:22px;margin-bottom:16px}
+.pc-vd > b{font-size:34px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+.pc-vd.ok > b{color:#0F6B45}
+.pc-vd.am > b{color:#B0730A}
+.pc-vd.ok{background:linear-gradient(90deg,#F2FAF5,#FFFFFF);border-color:#CDEBDA}
+.pc-vd.am{background:linear-gradient(90deg,#FFF8E8,#FFFFFF);border-color:#F4D98E}
+.pc-vd div{display:flex;flex-direction:column;gap:2px}
+.pc-vd span{font-size:16px;font-weight:600}
+.pc-vd small{font-size:13.5px;color:#4A5578}
+.pc-ex{margin-top:12px;padding:12px 14px;border-radius:14px;background:#F5F8FF;border:1.5px solid #E1E8FA}
+.pc-ex summary{font-size:14px;font-weight:600;cursor:pointer}
+.pc-ex p{margin:8px 0 0 0;font-size:14px;line-height:1.55;color:#24304F}
+@media (max-width: 960px){
+.pc-vd{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+</helmet>
+<div class="vf-root {{rootCls}}">
+<header class="vf-bar"><a class="ds-x sm" href="#" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div class="vf-t"><b>Workspace assessment</b><small>Step 2 of 3 · practice test</small></div><div class="vf-p"><span class="vo-bp" aria-label="Workspace assessment"><i class="d"></i><i class="n"></i><i class=""></i></span></div><span style="flex-grow: 1"></span></header>
+
+<main class="vf-main tn-{{tone}}">
+<sc-if value="{{c_intro}}" hint-placeholder-val="{{ true }}"><div class="ra-in pc-in"><ol class="wt-st ra-3"><li class="done"><i><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><div><b>Workspace walkthrough</b><small>5 short videos · done</small></div></li><li class="now"><i>2</i><div><b>Practice test</b><small>You are here · untimed</small></div></li><li class=""><i>3</i><div><b>Role Assessment</b><small>Timed · 60 min · counts</small></div></li></ol>
+<div class="pc-ih ob-in"><h1 class="vd-h1">Practise on a real-looking case</h1><p class="vd-sub">Review a short practice course in the real workspace. It isn’t timed and doesn’t count, and you’ll see how your review compares with an expert’s straight away.</p></div>
+<div class="pc-g ob-in2"><div class="ra-facts"><div><b>Subject</b><span>your role</span><small>Subject Matter Validator</small></div><div><b>No timer</b><span>save and return</span><small>Come back any time</small></div><div><b>No</b><span>it doesn’t count</span><small>Practice only</small></div><div><b>Unlimited</b><span>retries</span><small>Try as often as you like</small></div></div>
+<section class="ds-card nova-card pc-nv"><span class="nv-av lg" aria-hidden="true"><img src="/_blob/5e81aefe1d075233d420bdbaa49c88aa" alt=""></span><div><b>Nova explains the content</b><small>Finding what’s wrong is what the practice test checks, so Nova won’t point issues out.</small></div></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="#">Rewatch the walkthrough</a><a class="ds-btn" href="PC-02-Video.dc.html"><span>Start practice test</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{c_summary}}" hint-placeholder-val="{{ false }}"><div class="ws-sum"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Review your findings</h1><p class="vd-sub">Check your scores and recommendations before you submit.</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready to submit</span></div>
+<div class="ws-sg"><section class="ds-card vd-card ob-in2"><div class="vd-ch"><h3>Subject quality review</h3><span class="vd-k">Practice course</span></div><ol class="ws-sl"><li><div class="ws-sh"><span class="vd-k">Question 1</span><b>Is the content accurate?</b><span class="ds-tag amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Critical</span><span class="ws-scr lo"><b>1</b>/4</span><a class="ds-link sm" href="PC-09-FindingDone.dc.html">Edit</a></div><p class="ws-sf"><span class="vd-k">Chapter 1 · Lesson 1.3 · 06:32</span>At 06:32 the lesson records the full monthly loan repayment as an operating expense. Only the interest is an expense; the principal reduces the loan balance. Re-record the segment and correct the worked example so profit isn’t understated.</p></li><li><div class="ws-sh"><span class="vd-k">Question 2</span><b>Is the subject sufficiently covered?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="PC-04-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 3</span><b>Is the information relevant and current?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="PC-04-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 4</span><b>Are examples and applications correct?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="PC-04-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 5</span><b>Does the content avoid serious subject errors?</b><span class="ws-scr lo"><b>2</b>/4</span><a class="ds-link sm" href="PC-17-LastQuestion.dc.html">Edit</a></div><p class="ws-sf"><span class="vd-k">Chapter 2 · Lesson 2.2 · 04:20</span>Lesson 2.2 needs a worked three-month example before the final assessment asks for one.</p></li></ol></section>
+<aside class="ds-card ws-sa ob-in3"><div class="vd-ring" style="width: 112px; height: 112px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wsr12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#wsr12)" style="stroke-dasharray: 326.7; --off: 130.7"></circle></svg><span class="vd-ring-c"><b>12/20</b><small>course rating</small></span></div><div class="ws-sst"><div><small>Scored</small><b>5 of 5</b></div><div><small>Findings</small><b>2</b></div><div><small>Critical</small><b>1</b></div></div>
+<ul class="ws-ck"><li class=""><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>All five questions scored</span></li><li class=""><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Every score of <span class="ws-nw">0–2</span> has evidence and a correction</span></li><li class=""><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Critical issues justified</span></li></ul><span class="ds-opt on ws-conf" role="checkbox" aria-checked="true" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span>I confirm this is my own review of the practice course.</span></span><a class="ds-btn" href="PC-12-Submitted.dc.html"><span>Submit practice test</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><a class="ds-ghost sm" href="PC-17-LastQuestion.dc.html">Back to review</a>
+<p class="ws-sn"><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Once submitted, you’ll see instant feedback against the expert review.</span></span> Instant feedback after you submit</p></aside></div></div></sc-if><sc-if value="{{c_blocked}}" hint-placeholder-val="{{ false }}"><div class="ws-sum"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Review your findings</h1><p class="vd-sub">Check your scores and recommendations before you submit.</p></div><span class="ds-tag amber lg">Incomplete</span></div>
+<div class="ws-sg"><section class="ds-card vd-card ob-in2"><div class="vd-ch"><h3>Subject quality review</h3><span class="vd-k">Practice course</span></div><ol class="ws-sl"><li><div class="ws-sh"><span class="vd-k">Question 1</span><b>Is the content accurate?</b><span class="ws-scr lo"><b>1</b>/4</span><a class="ds-link sm" href="PC-09-FindingDone.dc.html">Edit</a></div><p class="ws-sf miss"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Scored 1, so it needs a finding and evidence</p></li><li><div class="ws-sh"><span class="vd-k">Question 2</span><b>Is the subject sufficiently covered?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="PC-04-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 3</span><b>Is the information relevant and current?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="PC-04-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 4</span><b>Are examples and applications correct?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="PC-04-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 5</span><b>Does the content avoid serious subject errors?</b><span class="ws-scr"><b>–</b>/4</span><a class="ds-link sm" href="PC-17-LastQuestion.dc.html">Edit</a></div><p class="ws-sf none">Not scored yet</p></li></ol></section>
+<aside class="ds-card ws-sa ob-in3"><div class="vd-ring" style="width: 112px; height: 112px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wsr10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#wsr10)" style="stroke-dasharray: 326.7; --off: 163.4"></circle></svg><span class="vd-ring-c"><b>10/20</b><small>course rating</small></span></div><div class="ws-sst"><div><small>Scored</small><b>4 of 5</b></div><div><small>Findings</small><b>0</b></div><div><small>Critical</small><b>0</b></div></div>
+<ul class="ws-ck"><li class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>All five questions scored</span></li><li class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Every score of <span class="ws-nw">0–2</span> has evidence and a correction</span></li><li class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Critical issues justified</span></li></ul><a class="ds-ghost sm ws-fix" href="PC-17-LastQuestion.dc.html">Fix in review</a><span class="ds-opt ws-conf" role="checkbox" aria-checked="false" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span>I confirm this is my own review of the practice course.</span></span><span class="ds-btn ev-dis" aria-disabled="true"><span>Submit practice test</span></span>
+<p class="ws-sn"><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Once submitted, you’ll see instant feedback against the expert review.</span></span> Instant feedback after you submit</p></aside></div></div></sc-if><sc-if value="{{c_submitted}}" hint-placeholder-val="{{ false }}"><div class="id-out ra-out ob-in"><div class="ko-emb ko-v" aria-hidden="true"><span class="cf" aria-hidden="true"><i style="--x:271;--y:-84;--f:438;--d:2.82s;--dl:0.34s;--sw:12px;--sd:0.81s;--fd:0.62s;--rx:-0.39;--r:-57deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:61;--y:-94;--f:453;--d:3.38s;--dl:0.38s;--sw:14px;--sd:0.48s;--fd:0.58s;--rx:0.76;--r:73deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:177;--y:-104;--f:399;--d:2.88s;--dl:0.27s;--sw:6px;--sd:0.49s;--fd:1.04s;--rx:-0.19;--r:61deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:132;--y:-105;--f:408;--d:2.68s;--dl:0.43s;--sw:10px;--sd:0.83s;--fd:0.84s;--rx:0.92;--r:-80deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-185;--y:-22;--f:478;--d:3.08s;--dl:0.20s;--sw:12px;--sd:0.80s;--fd:0.75s;--rx:-0.83;--r:5deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:297;--y:-43;--f:404;--d:2.72s;--dl:0.20s;--sw:13px;--sd:0.53s;--fd:0.97s;--rx:-0.11;--r:-32deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#AFC1F5"></s></b></i><i style="--x:-67;--y:-11;--f:466;--d:3.77s;--dl:0.37s;--sw:15px;--sd:0.46s;--fd:0.69s;--rx:0.99;--r:74deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-293;--y:-129;--f:380;--d:3.33s;--dl:0.45s;--sw:9px;--sd:0.48s;--fd:0.71s;--rx:0.27;--r:-77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-82;--y:-86;--f:428;--d:3.29s;--dl:0.46s;--sw:7px;--sd:0.52s;--fd:1.23s;--rx:0.64;--r:-17deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-218;--y:-61;--f:448;--d:3.07s;--dl:0.33s;--sw:6px;--sd:0.47s;--fd:0.63s;--rx:0.02;--r:-15deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:153;--y:-95;--f:470;--d:3.19s;--dl:0.35s;--sw:15px;--sd:0.89s;--fd:0.64s;--rx:-0.04;--r:77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-140;--y:-21;--f:381;--d:2.92s;--dl:0.32s;--sw:6px;--sd:0.53s;--fd:0.83s;--rx:0.14;--r:-47deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-88;--y:-25;--f:445;--d:3.43s;--dl:0.37s;--sw:7px;--sd:0.47s;--fd:0.56s;--rx:0.82;--r:-1deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-306;--y:-60;--f:453;--d:2.98s;--dl:0.50s;--sw:6px;--sd:0.70s;--fd:1.10s;--rx:0.80;--r:-47deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-94;--y:-54;--f:467;--d:3.10s;--dl:0.43s;--sw:14px;--sd:0.71s;--fd:1.02s;--rx:-0.24;--r:69deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:69;--y:-138;--f:479;--d:3.66s;--dl:0.41s;--sw:9px;--sd:0.78s;--fd:0.99s;--rx:-0.12;--r:58deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-121;--y:-137;--f:475;--d:2.74s;--dl:0.43s;--sw:12px;--sd:0.67s;--fd:1.22s;--rx:-0.26;--r:-44deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-100;--y:-19;--f:404;--d:3.09s;--dl:0.26s;--sw:12px;--sd:0.81s;--fd:1.12s;--rx:-0.60;--r:-26deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-179;--y:-21;--f:393;--d:3.02s;--dl:0.47s;--sw:6px;--sd:0.48s;--fd:1.29s;--rx:0.64;--r:-52deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:211;--y:-96;--f:447;--d:3.46s;--dl:0.45s;--sw:12px;--sd:0.59s;--fd:1.17s;--rx:-0.44;--r:75deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:114;--y:-110;--f:444;--d:3.28s;--dl:0.39s;--sw:10px;--sd:0.54s;--fd:1.13s;--rx:-0.47;--r:-44deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:309;--y:-133;--f:433;--d:3.37s;--dl:0.30s;--sw:6px;--sd:0.54s;--fd:1.17s;--rx:-0.49;--r:-78deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-175;--y:-40;--f:474;--d:3.20s;--dl:0.50s;--sw:7px;--sd:0.83s;--fd:1.07s;--rx:-0.55;--r:25deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-236;--y:-86;--f:470;--d:3.05s;--dl:0.36s;--sw:14px;--sd:0.81s;--fd:1.26s;--rx:-0.07;--r:-28deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:142;--y:-35;--f:451;--d:2.86s;--dl:0.47s;--sw:15px;--sd:0.89s;--fd:0.95s;--rx:0.58;--r:2deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#0F6B45"></s></b></i><i style="--x:262;--y:-30;--f:388;--d:3.13s;--dl:0.36s;--sw:13px;--sd:0.67s;--fd:0.57s;--rx:0.62;--r:-64deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:191;--y:-125;--f:458;--d:2.77s;--dl:0.23s;--sw:11px;--sd:0.78s;--fd:1.18s;--rx:0.38;--r:46deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:165;--y:-88;--f:463;--d:3.27s;--dl:0.23s;--sw:11px;--sd:0.86s;--fd:0.74s;--rx:0.34;--r:76deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-125;--y:-130;--f:407;--d:3.20s;--dl:0.31s;--sw:7px;--sd:0.45s;--fd:0.83s;--rx:0.08;--r:-69deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-241;--y:-136;--f:473;--d:3.15s;--dl:0.47s;--sw:14px;--sd:0.63s;--fd:0.73s;--rx:-0.01;--r:6deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#1652F0"></s></b></i><i style="--x:256;--y:-19;--f:432;--d:2.73s;--dl:0.31s;--sw:6px;--sd:0.57s;--fd:1.08s;--rx:0.95;--r:-71deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-220;--y:-148;--f:452;--d:2.89s;--dl:0.34s;--sw:10px;--sd:0.71s;--fd:1.19s;--rx:0.25;--r:-30deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-305;--y:-61;--f:441;--d:3.25s;--dl:0.46s;--sw:11px;--sd:0.55s;--fd:0.71s;--rx:0.09;--r:70deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#AFC1F5"></s></b></i><i style="--x:-171;--y:-46;--f:470;--d:2.98s;--dl:0.28s;--sw:15px;--sd:0.55s;--fd:1.30s;--rx:0.78;--r:-46deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i></span><span class="ko-halo"></span><span class="ko-disc"><svg class="ko-tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1"></path></svg></span></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Submitted</span><h1 class="vd-h1">Practice test submitted</h1><p class="vd-sub">Your feedback is ready. See how your scores and findings compare with an expert’s review of the same course.</p><div class="id-oc"><div class="ra-sc2"><div class="vd-ring" style="width: 112px; height: 112px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="pcs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#pcs)" style="stroke-dasharray: 326.7; --off: 130.7"></circle></svg><span class="vd-ring-c"><b>12/20</b><small>course rating</small></span></div><div class="ra-sci"><div><small>Practice course</small><b>Business costs</b></div><div><small>Findings</small><b>2 submitted</b></div><div><small>Counts?</small><b>No</b></div></div></div></div><div class="id-cta"><a class="ds-btn" href="PC-13-Feedback.dc.html"><span>See my feedback</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="PC-01-Intro.dc.html">Back to the practice intro</a></p></div></sc-if><sc-if value="{{c_feedback}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Practice feedback</h1><p class="vd-sub">Practice course · Subject Matter · doesn’t count toward qualification</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Close to the expert</span></div><section class="ds-card pc-vd ob-in2 ok"><b>5 of 5</b><div><span>questions match the expert</span><small>Your scores and findings line up with the expert review.</small></div></section>
+<div class="pc-fg ob-in2"><section class="ds-card vd-card"><table class="ra-tb pc-tb"><thead><tr><th>Question</th><th>You</th><th>Expert</th><th>Result</th></tr></thead><tbody><tr><th scope="row"><span class="vd-k">Q1</span>Is the content accurate?</th><td><span class="ws-scr lo"><b>1</b>/4</span></td><td><span class="ws-scr lo"><b>1</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q2</span>Is the subject sufficiently covered?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q3</span>Is the information relevant and current?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q4</span>Are examples and applications correct?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q5</span>Does the content avoid serious subject errors?</th><td><span class="ws-scr lo"><b>2</b>/4</span></td><td><span class="ws-scr lo"><b>2</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr></tbody></table></section>
+<section class="ds-card vd-card pc-st"><ul><li class=""><small>Critical issue · 06:32 loan repayment</small><b><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Found</b></li><li class=""><small>Findings matched</small><b><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>2 of 2 documented issues</b></li><li class=""><small>Evidence quality</small><b><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Clear reference and correction</b></li></ul></section></div>
+<section class="ds-card pc-next ob-in3"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><div><b>Next: the Role Assessment</b><small>60 minutes, nine question formats. Once you begin, the timer can’t be paused and you can’t leave until you submit.</small></div></section>
+<div class="ws-acts ob-in4"><a class="ds-ghost sm" href="PC-01-Intro.dc.html">Try the practice again</a><a class="ds-btn" href="#"><span>Continue to Role Assessment</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{c_diff}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Practice feedback</h1><p class="vd-sub">Practice course · Subject Matter · doesn’t count toward qualification</p></div><span class="ds-tag amber lg">Some differences</span></div><section class="ds-card pc-vd ob-in2 am"><b>4 of 5</b><div><span>questions match the expert</span><small>You missed the critical issue at 06:32. See the expert’s finding below.</small></div></section>
+<div class="pc-fg ob-in2"><section class="ds-card vd-card"><table class="ra-tb pc-tb"><thead><tr><th>Question</th><th>You</th><th>Expert</th><th>Result</th></tr></thead><tbody><tr><th scope="row"><span class="vd-k">Q1</span>Is the content accurate?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr lo"><b>1</b>/4</span></td><td><span class="ds-tag amber">Off by 2</span></td></tr><tr><th scope="row"><span class="vd-k">Q2</span>Is the subject sufficiently covered?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q3</span>Is the information relevant and current?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q4</span>Are examples and applications correct?</th><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ws-scr"><b>3</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr><tr><th scope="row"><span class="vd-k">Q5</span>Does the content avoid serious subject errors?</th><td><span class="ws-scr lo"><b>2</b>/4</span></td><td><span class="ws-scr lo"><b>2</b>/4</span></td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Match</span></td></tr></tbody></table><details class="pc-ex" open><summary>The expert’s finding for question 1</summary><p>At 06:32 the lesson records the full monthly loan repayment as an operating expense. Only the interest is an expense; the principal reduces the loan balance. Re-record the segment and correct the worked example so profit isn’t understated.</p></details></section>
+<section class="ds-card vd-card pc-st"><ul><li class="x"><small>Critical issue · 06:32 loan repayment</small><b><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Not found</b></li><li class="x"><small>Findings matched</small><b><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>1 of 2 documented issues</b></li><li class=""><small>Evidence quality</small><b><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Clear reference and correction</b></li></ul></section></div><section class="ds-card vd-card pc-wk"><div class="vd-ch"><h3>What to work on</h3></div><ul class="ws-nx"><li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>Check every worked example and number against standard practice. The 06:32 loan treatment was the critical issue.</span></li><li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>A score of 3 means “meets the standard”. Use 0–2 when learners would be taught something wrong.</span></li></ul></section>
+<section class="ds-card pc-next ob-in3"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><div><b>Next: the Role Assessment</b><small>60 minutes, nine question formats. Once you begin, the timer can’t be paused and you can’t leave until you submit.</small></div></section>
+<div class="ws-acts ob-in4"><a class="ds-ghost sm" href="PC-01-Intro.dc.html">Try the practice again</a><a class="ds-btn" href="#"><span>Continue to Role Assessment</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+function shellVals(self, v) {
+  var ov = self.state.ov !== undefined ? self.state.ov : (self.props.ov || '');
+  ['bell', 'me', 'cop', 'ask'].forEach(function (k) { v['o_'.concat(k)] = ov === k; });
+  v.bellOn = ov === 'bell' ? 'on' : ''; v.meOn = ov === 'me' ? 'on' : ''; v.copOn = ov === 'cop' || ov === 'ask' ? 'on' : '';
+  var flip = function (k) { return function () { self.setState({ ov: ov === k ? '' : k }); }; };
+  v.tBell = flip('bell'); v.tMe = flip('me'); v.tCop = flip('cop'); v.tAsk = flip('ask');
+  v.close = function () { self.setState({ ov: '' }); };
+  v.navCls = self.state.nav ? 'ds-open' : '';
+  v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
+  if (!v.tone) v.tone = 'cb';
+  if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
+  return v;
+}
+var CS = ["intro", "summary", "blocked", "submitted", "feedback", "diff"];
+class Component extends DCLogic {
+  renderVals() {
+    var c = this.props.c || 'intro', v = {};
+    CS.forEach(function (k) { v['c_'.concat(k)] = k === c; });
+    v.tone = {submitted: 'ok', feedback: 'ok', diff: 'am', blocked: 'am'}[c] || 'cb'; v.rootCls = 'v-app';
+    shellVals(this, v);
+    return v;
+  }
+}
+</script>
+</body>
+</html>

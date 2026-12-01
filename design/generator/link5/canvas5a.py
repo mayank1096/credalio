@@ -17,7 +17,13 @@ GROUPS = [('vb1', ['S0-Layout', 'S0-Bell', 'S0-Account', 'S0-Copilot', 'S0-AskCo
           ('vb4', ['VO-M3-1-Overview', 'VO-M3-2-Video', 'VO-M3-2b-Transcript', 'VO-M3-3-Remember', 'VO-M3-4-KCIntro', 'VO-M3-Q1', 'VO-M3-Q2', 'VO-M3-Q3', 'VO-M3-Q4', 'VO-M3-Q5', 'VO-M3-Passed', 'VO-M3-Retry'], 'Batch 4 · Orientation · Module 3'),
           ('vb4', ['VO-M4-1-Overview', 'VO-M4-2-Video', 'VO-M4-2b-Transcript', 'VO-M4-3-Remember', 'VO-M4-4-KCIntro', 'VO-M4-Q1', 'VO-M4-Q2', 'VO-M4-Q3', 'VO-M4-Q4', 'VO-M4-Q5', 'VO-M4-Passed', 'VO-M4-Retry'], 'Batch 4 · Orientation · Module 4'),
           ('vb4', ['VO-M5-1-Overview', 'VO-M5-2-Video', 'VO-M5-2b-Transcript', 'VO-M5-3-Remember', 'VO-M5-4-KCIntro', 'VO-M5-Q1', 'VO-M5-Q2', 'VO-M5-Q3', 'VO-M5-Q4', 'VO-M5-Q5', 'VO-M5-Passed', 'VO-M5-Retry'], 'Batch 4 · Orientation · Module 5'),
-          ('vb4', ['VO-M6-1-Overview', 'VO-M6-2-Video', 'VO-M6-2b-Transcript', 'VO-M6-3-Remember', 'VO-M6-3b-RememberTicked', 'VO-M6-4-KCIntro', 'VO-M6-Q1', 'VO-M6-Q2', 'VO-M6-Q3', 'VO-M6-Q4', 'VO-M6-Q5', 'VO-M6-Passed', 'VO-M6-Retry'], 'Batch 4 · Orientation · Module 6')]
+          ('vb4', ['VO-M6-1-Overview', 'VO-M6-2-Video', 'VO-M6-2b-Transcript', 'VO-M6-3-Remember', 'VO-M6-3b-RememberTicked', 'VO-M6-4-KCIntro', 'VO-M6-Q1', 'VO-M6-Q2', 'VO-M6-Q3', 'VO-M6-Q4', 'VO-M6-Q5', 'VO-M6-Passed', 'VO-M6-Retry'], 'Batch 4 · Orientation · Module 6'),
+          ('vb5', ['RT-01-Pathways', 'RT-02-PathwaysMulti', 'RT-12-Complete', 'RT-13-CompletePartial'], 'Batch 5 · Role training · pathway'),
+          ('vb5', ['RT-EV-0-Intro', 'RT-EV-L1', 'RT-EV-L1a-Unanswered', 'RT-EV-L2', 'RT-EV-L3', 'RT-EV-L4', 'RT-EV-Q1', 'RT-EV-Q2', 'RT-EV-Q3', 'RT-EV-Q4', 'RT-EV-Q5', 'RT-EV-Passed', 'RT-EV-Retry'], 'Batch 5 · Role training · Educational Validator'),
+          ('vb5', ['RT-SMV-0-Intro', 'RT-SMV-L1', 'RT-SMV-L2', 'RT-SMV-L3', 'RT-SMV-L4', 'RT-SMV-Q1', 'RT-SMV-Q2', 'RT-SMV-Q3', 'RT-SMV-Q4', 'RT-SMV-Q5', 'RT-SMV-Passed', 'RT-SMV-Retry'], 'Batch 5 · Role training · Subject Matter Validator'),
+          ('vb5', ['RT-AV-0-Intro', 'RT-AV-L1', 'RT-AV-L2', 'RT-AV-L3', 'RT-AV-L4', 'RT-AV-Q1', 'RT-AV-Q2', 'RT-AV-Q3', 'RT-AV-Q4', 'RT-AV-Q5', 'RT-AV-Passed', 'RT-AV-Retry'], 'Batch 5 · Role training · Assessment Validator'),
+          ('vb5', ['WT-01-Overview', 'WT-02-Layout', 'WT-03-Lessons', 'WT-04-Scoring', 'WT-05-NovaDiscuss', 'WT-06-Submit', 'WT-07-Complete'], 'Batch 5 · Workspace walkthrough'),
+          ('vb5', ['VC-14-CentreEstablished', 'VC-13-Guide', 'VC-13b-GuideThanks'], 'Batch 5 · Validation Centre')]
 c = {'v': 3, 'title': 'Credalio · Link 5A · Becoming a validator', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-11-28T09:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Becoming a validator'}]}
 y = 0

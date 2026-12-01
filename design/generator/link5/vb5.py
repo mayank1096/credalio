@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.environ['V5_NOWRITE'] = '1'
 import vb4
+import vb1
 del os.environ['V5_NOWRITE']
 from v5kit import *
 
@@ -34,20 +35,20 @@ def code(r): return ROLES[r][0]
 
 # ---------------------------------------------------------------- lesson rail (left)
 def lrail(r, on):
-    items = [('Introduction', '20–25 min in total')] + [(LS[lkey(r, n)]['title'], '%s-0%d · about %d min' % (code(r), n, 5 if n == 4 else 4)) for n in range(1, 5)] + [('Role knowledge check', '5 questions · 80% to pass')]
+    items = [('Introduction', '20–25 min in total')] + [(LS[lkey(r, n)]['title'], 'About %d min' % (5 if n == 4 else 4)) for n in range(1, 5)] + [('Role knowledge check', '5 questions · 80% to pass')]
     st = lambda i: 'done' if i < on else ('now' if i == on else 'to')
     return '<aside class="vo-rail rt-rail"><span class="vd-k">%s training</span><ol>%s</ol><p class="vo-saved">%sProgress saved</p></aside>' % (
         ROLES[r][1].replace(' Validator', ''), ''.join('<li class="%s"><i>%s</i><div><b>%s</b><small>%s</small></div></li>' % (st(i), ck(11) if st(i) == 'done' else i, a, b) for i, (a, b) in enumerate(items)), ck(11))
 
 def intro(r):
     C, T, H, icn, can, focus_ = ROLES[r]
-    lessons = ''.join('<li><span class="rt-n">%s-0%d</span><div><b>%s</b><small>%s</small></div><span class="ds-tag line">%d min</span></li>' % (C, n, LS[lkey(r, n)]['title'], LQ[r][n - 1], 5 if n == 4 else 4) for n in range(1, 5))
-    main = '''<div class="vo-mh"><div class="vo-mn rt">%s</div><div><span class="vl-k">Role training · %s</span><h1 class="vd-h1">%s</h1><p class="vd-sub">Four short lessons, then a 5-question check. Example course: Introduction to Personal Budgeting.</p>
+    lessons = ''.join('<li><span class="rt-n">%s%d</span><div><b>%s</b><small>%s</small></div><span class="ds-tag line">%d min</span></li>' % ('', n, LS[lkey(r, n)]['title'], LQ[r][n - 1], 5 if n == 4 else 4) for n in range(1, 5))
+    main = '''<div class="vo-mh rt-mh"><div class="vo-mn">%s</div><div><span class="vl-k">Role training · %s</span><h1 class="vd-h1">%s</h1><p class="vd-sub">Four short lessons, then a 5-question check. Example course: Introduction to Personal Budgeting.</p>
 <div class="vl-meta"><span class="ds-tag line">%s20–25 min</span><span class="ds-tag">0 of 4 lessons</span></div></div></div>
 <section class="ds-card vd-card rt-focus"><span class="vd-k">What you’ll focus on</span><p>%s</p></section>
 <div class="rt-two"><section class="ds-card vd-card"><div class="vd-ch"><h3>Lessons</h3><span class="vd-k">No video · read at your pace</span></div><ol class="rt-ls">%s<li class="kc"><span class="rt-n">%s</span><div><b>%s knowledge check</b><small>5 questions · 80%% to pass</small></div>%s</li></ol></section>
 <section class="ds-card vd-card"><div class="vd-ch"><h3>By the end, you’ll be able to</h3></div><ul class="vo-learn rt-can">%s</ul></section></div>''' % (
-        C, T, H, ic('clock', 12), focus_, lessons, ic('quiz', 15), T.replace(' Validator', ''), ic('lock', 14), ''.join('<li>%s<span>%s</span></li>' % (ck(12), x) for x in can))
+        ic(icn, 28), T, H, ic('clock', 12), focus_, lessons, ic('quiz', 15), T.replace(' Validator', ''), ic('lock', 14), ''.join('<li>%s<span>%s</span></li>' % (ck(12), x) for x in can))
     return '<div class="vo-wrap">%s<div class="vo-main">%s<div class="vl-foot">%s%s</div></div></div>' % (lrail(r, 0), main, ghost('Training pathways', 'RT-01-Pathways.dc.html', 'sm'), btn('Start lesson 1', 'RT-%s-L1.dc.html' % C, 'sm2'))
 
 def example(L):
@@ -62,10 +63,24 @@ def example(L):
                 cur = [x, []]; blocks.append(cur)
             elif cur: cur[1].append(x)
             else: blocks.append(['', [x]]); cur = blocks[-1]
-        h = ''.join('<div class="rt-eb"><span class="vd-k">%s</span>%s</div>' % (lab.capitalize(), ''.join('<p>%s</p>' % y.lstrip('• ') for y in items)) for lab, items in blocks)
+        h = ''
+        for lab, items in blocks:
+            sub = [y for y in items if y.startswith('What ')]
+            if sub:
+                k = items.index(sub[0]); pre, lst = items[:k], items[k + 1:]
+                h += '<div class="rt-eb"><span class="vd-k">%s</span>%s<span class="vd-k rt-sl">%s</span><ul class="rt-pv">%s</ul></div>' % (lab.capitalize(), ''.join('<p>%s</p>' % y for y in pre), sub[0],
+                    ''.join(('<li class="gap"><i>%s</i><span>%s</span><em>Gap</em></li>' % (ic('warn', 12), y)) if y.startswith('No ') else ('<li><i>%s</i><span>%s</span></li>' % (ck(11), y)) for y in lst))
+            else:
+                h += '<div class="rt-eb"><span class="vd-k">%s</span>%s</div>' % (lab.capitalize(), ''.join('<p>%s</p>' % y.lstrip('• ') for y in items))
     else:
         lead, rest = ex[0], ex[1:]
-        h = '<div class="rt-eb"><p class="rt-lead">%s</p>%s</div>' % (lead, ('<ul class="rt-tab">%s</ul>' % ''.join('<li>%s</li>' % y for y in rest)) if rest else '')
+        cap = note = ''
+        if rest and len(rest[-1]) > 40:
+            note, rest = rest[-1], rest[:-1]
+        if len(rest) % 2 == 1:
+            cap, rest = rest[0], rest[1:]
+        pairs = ''.join('<li><span>%s</span><b>%s</b></li>' % (rest[i], rest[i + 1]) for i in range(0, len(rest), 2))
+        h = '<div class="rt-eb"><p class="rt-lead">%s</p>%s%s%s</div>' % (lead, ('<span class="vd-k">%s</span>' % cap) if cap else '', ('<ul class="rt-tab">%s</ul>' % pairs) if rest else '', ('<small class="rt-note">%s</small>' % note) if note else '')
     return '<div class="rt-ex">%s</div>' % h
 
 def lesson(r, n, answered=True):
@@ -74,20 +89,20 @@ def lesson(r, n, answered=True):
     opts = ''.join('<span class="ds-opt%s" role="radio" aria-checked="%s"><b class="vl-l">%s</b><span>%s</span>%s</span>' % (
         ' on ok' if (answered and i == L['rc']) else '', 'true' if answered and i == L['rc'] else 'false', 'ABCD'[i], o, ('<span class="vl-ya">%sYour answer</span>' % ck(11)) if answered and i == L['rc'] else '') for i, o in enumerate(L['ro']))
     fb = ('<div class="vl-fb"><span class="vl-fbi">%s</span><div><b>Correct</b><p>%s</p></div></div>' % (ck(16, 3), L['rfb'])) if answered else '<p class="rt-pick">%sPick an answer to finish the lesson.</p>' % ic('help', 14)
-    main = '''<div class="vo-mh"><div class="vo-mn rt">%s-0%d</div><div><span class="vl-k">Lesson %d of 4 · %s</span><h1 class="vd-h1">%s</h1><p class="vd-sub">%s</p>
-<div class="vl-meta"><span class="ds-tag line">%sAbout %d min</span><span class="vl-lp">%s<span>%d of 4 done</span></span></div></div></div>
+    main = '''<div class="vo-mh rt-mh"><div class="vo-mn">%s%d</div><div><span class="vl-k">Lesson %d of 4 · %s</span><h1 class="vd-h1">%s</h1><p class="vd-sub">%s</p>
+<div class="vl-meta"><span class="ds-tag line">%sAbout %d min</span></div></div></div>
 <section class="ds-card vl-sec"><span class="vl-n">01</span><div><h2>What you need to know</h2>%s</div></section>
 <section class="ds-card vl-sec"><span class="vl-n">02</span><div><h2>See it in practice</h2><span class="vd-k">Worked example · %s</span>%s
 <div class="vl-find"><span class="vd-k">%s</span><p>%s</p></div>
 <div class="rt-do"><b>What the validator should do</b><p>%s</p></div></div></section>
 <section class="ds-card vl-sec"><span class="vl-n">03</span><div><h2>What to remember</h2><p class="vl-big">%s</p></div></section>
-<section class="ds-card vl-sec"><span class="vl-n">04</span><div><h2>Quick reflection</h2><p class="vl-q">%s</p><div class="vl-opts" role="radiogroup">%s</div>%s</div></section>''' % (
-        C, n, n, ROLES[r][1], L['title'], L['q'], ic('clock', 12), 5 if n == 4 else 4,
-        ''.join('<i class="%s"></i>' % ('d' if k < n - 1 else ('n' if k == n - 1 else '')) for k in range(4)), n - 1,
+<section class="ds-card vl-sec" id="refl"><span class="vl-n">04</span><div><h2>Quick reflection</h2><p class="vl-q">%s</p><div class="vl-opts" role="radiogroup">%s</div>%s</div></section>''' % (
+        '', n, n, ROLES[r][1], L['title'], L['q'], ic('clock', 12), 5 if n == 4 else 4,
         ''.join('<p>%s</p>' % p for p in L['know']), L['exTitle'], example(L), L['findLabel'].capitalize(), L['finding'], L['do'], L['rem'], L['rq'], opts, fb)
     nxt = 'RT-%s-L%d.dc.html' % (C, n + 1) if n < 4 else 'RT-%s-Q1.dc.html' % C
-    cta = btn('Complete lesson &amp; continue' if n < 4 else 'Go to the knowledge check', nxt, 'sm2') if answered else '<span class="ds-btn sm2 ev-dis" aria-disabled="true"><span>Complete lesson &amp; continue</span></span>'
-    return '<div class="vo-wrap">%s<div class="vo-main">%s<div class="vl-foot">%s%s</div></div></div>' % (lrail(r, n), main, ghost('Previous', '#', 'sm'), cta)
+    cta = btn('Complete lesson &amp; continue' if n < 4 else 'Go to the knowledge check', nxt, 'sm2') if answered else '<a class="rt-hint" href="#refl">%sAnswer the reflection to continue</a><span class="ds-btn sm2 ev-dis" aria-disabled="true"><span>Complete lesson &amp; continue</span></span>' % ic('help', 14)
+    prev = 'RT-%s-0-Intro.dc.html' % C if n == 1 else 'RT-%s-L%d.dc.html' % (C, n - 1)
+    return '<div class="vo-wrap">%s<div class="vo-main">%s<div class="vl-foot">%s%s</div></div></div>' % (lrail(r, n), main, ghost('Previous', prev, 'sm'), cta)
 
 def rquestion(r, n):
     C = code(r)
@@ -103,11 +118,11 @@ def rresult(r, ok):
 <div class="id-oc vo-res">%s<div><b>%s</b><small>4 correct answers needed to pass</small>%s</div></div>
 <div class="id-cta">%s</div><p class="id-links">%s</p></div>''' % (
         emb, ('<span class="ds-tag green lg">%s%s training complete</span>' % (ck(12), T.replace(' Validator', ''))) if ok else '<span class="ds-tag amber lg">Retry needed</span>',
-        'Well done, Ada' if ok else 'You’re nearly there', ('You’re ready to practise %s validation in the workspace.' % T.replace(' Validator', '').lower()) if ok else 'Read the explanations, then try again. There’s no limit on attempts.',
-        ring(100 if ok else 60, '5/5' if ok else '3/5', 'correct', 'rtr%s%s' % (r, ok), 120, ok), 'Passed' if ok else 'Not yet',
-        '<span class="vo-nxt">Next · practise in the workspace</span>' if ok else '',
-        btn('Continue', 'RT-12-Complete.dc.html') if ok else btn('Try again', 'RT-%s-Q1.dc.html' % C),
-        '<a href="RT-01-Pathways.dc.html">Back to training pathways</a>' if ok else '<a href="RT-%s-0-Intro.dc.html">Review the lessons</a>' % C)
+        'Well done, Ada' if ok else 'You’re nearly there', ('You’re ready to practise %s validation in the workspace.' % T.replace(' Validator', '').lower()) if ok else 'Look again at the two you missed, then try again. The questions come in a new order each time.',
+        ring(100, '5/5', 'correct', 'rtr%s%s' % (r, ok), 120, True) if ok else ring(60, '3/5', 'correct', 'rtr%s%s' % (r, ok), 120).replace('#5C86FF', '#F2B44B').replace('#1652F0', '#D68C14'), 'Passed' if ok else 'Not yet',
+        '' if ok else '<ul class="rt-miss">%s</ul>' % ''.join('<li><span class="vd-k">Question %d</span><b>%s</b><a class="ds-link sm" href="RT-%s-L%d.dc.html">Lesson %d</a></li>' % (q, LQ[r][q - 1], C, q, q) for q in (2, 4)),
+        btn('See your next step', 'RT-12-Complete.dc.html') if ok else btn('Try again', 'RT-%s-Q1.dc.html' % C),
+        '<a href="RT-01-Pathways.dc.html">Back to training pathways</a>')
 
 TS = []
 for r in ['ev', 'sm', 'av']:
@@ -122,45 +137,47 @@ class Component extends DCLogic {
     v.tone = /retry/.test(s) ? 'am' : (/pass/.test(s) ? 'ok' : 'cb'); v.rootCls = 'v-app';
     v.tTitle = {ev: 'Educational Validator training', sm: 'Subject Matter Validator training', av: 'Assessment Validator training'}[r];
     v.tSub = /q\\d/.test(s) ? 'Role knowledge check' : 'Role training';
+    v.askOn = !/q[0-9]/.test(s);
+    var st = s.split('-')[1], at = st === 'intro' ? 0 : (/^l/.test(st) ? +st.charAt(1) : (st === 'pass' ? 6 : 5));
+    for (var k = 1; k <= 6; k++) { v['b'.concat(k)] = k - 1 < at ? 'd' : (k - 1 === at ? 'n' : ''); }
     shellVals(this, v);
     return v;
   }
 }''' % json.dumps([k for k, _ in TS])
-ASK = '<button type="button" class="vl-ask">%s<span>Ask Nova</span></button>' % SPARK
-write('Training.dc.html', doc('Validator · role training · shared source', BASE, focus('{{tTitle}}', '{{tSub}}', ASK + ghost('Save &amp; exit', 'RT-01-Pathways.dc.html', 'sm'), ''.join(
-    '<sc-if value="{{t_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k.replace('-', '_'), 'true' if k == 'ev-intro' else 'false', h) for k, h in TS), '', 'RT-01-Pathways.dc.html'), TJS, (1440, 1400)))
+ASK = vb4.ASKB
+TPROG = '<span class="vo-bp" aria-label="Training progress">%s</span>' % ''.join('<i class="{{b%d}}"></i>' % k for k in range(1, 7))
+write('Training.dc.html', doc('Validator · role training · shared source', BASE, focus('{{tTitle}}', '{{tSub}}', ASK, ''.join(
+    '<sc-if value="{{t_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k.replace('-', '_'), 'true' if k == 'ev-intro' else 'false', h) for k, h in TS), TPROG, 'RT-01-Pathways.dc.html'), TJS, (1440, 1400)))
 
 # ================================================================ pathways + training complete (shell)
-def pathcard(r, state, done=0):
+def pathcard(r, state, done=0, second=False):
     C, T, H, icn, can, _ = ROLES[r]
     steps = [LS[lkey(r, n)]['title'] for n in range(1, 5)] + ['Role knowledge check']
     lis = ''.join('<li class="%s"><i>%s</i><span>%s</span></li>' % ('done' if i < done else ('now' if i == done and state != 'to' else ''), ck(11) if i < done else i + 1, s) for i, s in enumerate(steps))
-    tg = {'to': '<span class="ds-tag">Not started</span>', 'now': '<span class="ds-tag blue"><i class="vd-pul"></i>In progress · %d of 4</span>' % done, 'done': tagv('Completed', 'green')}[state]
-    act = {'to': btn('Start', 'RT-%s-0-Intro.dc.html' % C, 'sm2'), 'now': btn('Continue', 'RT-%s-L%d.dc.html' % (C, done + 1), 'sm2'), 'done': ghost('Review lessons', 'RT-%s-0-Intro.dc.html' % C, 'sm')}[state]
-    return '''<article class="rt-path %s">%s<div class="rt-ph"><span class="vd-k">%s</span><b>%s training</b><small>%s</small></div>%s
-<ol class="rt-steps">%s</ol><div class="rt-pf"><small>4 short lessons · about 20–25 min · 80%% to pass</small>%s</div></article>''' % (state, chip_ic(icn, 'ok' if state == 'done' else 'cb'), C, T, can[0], tg, lis, act)
+    tg = {'to': '<span class="ds-tag">Not started</span>', 'now': '<span class="ds-tag blue"><i class="vd-pul"></i>%d of 4 lessons</span>' % done, 'done': tagv('Completed', 'green')}[state]
+    act = {'to': (ghost('Start', 'RT-%s-0-Intro.dc.html' % C, 'sm') if second else btn('Start', 'RT-%s-0-Intro.dc.html' % C, 'sm2')), 'now': btn('Continue', 'RT-%s-L%d.dc.html' % (C, done + 1), 'sm2'), 'done': ghost('Review lessons', 'RT-%s-0-Intro.dc.html' % C, 'sm')}[state]
+    return '''<article class="rt-path %s">%s<div class="rt-ph"><b>%s training</b><small>%s</small></div>%s
+<ol class="rt-steps">%s</ol><div class="rt-pf"><small>4 short lessons · about 20–25 min · 80%% to pass %s</small>%s</div></article>''' % (state, chip_ic(icn), T, can[0], tg, lis, tip('Lessons are short and practical, about 3–5 minutes each, with no video. Progress is saved for each role.'), act)
 
-NEXT3 = '<ol class="rt-n3">%s</ol>' % ''.join('<li><i>%d</i><span>%s</span></li>' % (i + 1, t) for i, t in enumerate(['Finish the lessons and the role knowledge check', 'Practise your role in a guided workspace', 'Pass the practical assessment before live access']))
+RPATH = vb1.J(('done', 'Sent 14 Nov'), ('done', 'Approved 21 Nov'), ('now', 'Orientation done · role lessons'), ('to', 'Walkthrough, practice, Role Assessment'), ('to', 'Your first case'))
 def pathways(two):
-    return head('Stage 3 of 5 · Training', 'Your role. Your responsibility.', 'You’ve finished orientation. Now learn what your role examines, how to apply its standards and how to write clear, evidence-based findings.', tagv('Orientation complete', 'green')) + '''
-<div class="rt-pw ob-in2"><div class="rt-plist">%s</div>
-<aside class="ds-card vd-card rt-nx"><div class="vd-ch"><h3>What happens next</h3></div>%s<p class="vo-te">%s<span>Lessons are short and practical, about 3–5 minutes each with no video. Progress is saved per role.</span></p></aside></div>''' % (
-        (pathcard('ev', 'now', 2) + pathcard('sm', 'to')) if two else pathcard('ev', 'to'), NEXT3, ic('help', 15))
+    return head('Training', 'Your role. Your responsibility.', 'You’ve finished orientation. Now learn what your role examines, how to apply its standards and how to write clear, evidence-based findings.', tagv('Orientation complete', 'green')) + vb1.path_card(vb1.JT, 'Stage 3 of 5', RPATH) + '''
+<div class="rt-plist ob-in3">%s</div>''' % ((pathcard('ev', 'now', 2) + pathcard('sm', 'to', second=True)) if two else pathcard('ev', 'to'))
 
 def complete(partial):
     rows = [('Common orientation', '6 of 6 modules', 'done'), ('Educational Validator training', '4 of 4 lessons · check passed', 'done')]
-    if partial: rows.append(('Subject Matter Validator training', '1 of 4 lessons · continue any time', 'now'))
+    if partial: rows.append(('Subject Matter Validator training', '1 of 4 lessons · continue any time', 'target'))
     rows.append(('Validator commitment', 'Acknowledged', 'done'))
-    return '''<div class="id-out rt-done ob-in"><div class="ko-emb ko-v" aria-hidden="true">%s<span class="ko-halo"></span><span class="ko-disc">%s</span></div><span class="ds-tag green lg">%sTraining complete</span>
-<h1 class="vd-h1">%s</h1><p class="vd-sub">Next, put it into practice: review a sample course in the guided workspace, apply your criteria and submit your findings.</p>
+    return '''<div class="id-out rt-done ob-in"><div class="ko-emb ko-v%s" aria-hidden="true"><span class="ko-halo"></span><span class="ko-disc">%s</span></div>%s
+<h1 class="vd-h1">%s</h1><p class="vd-sub">Next comes the workspace assessment: a short walkthrough, an untimed practice test, then the timed Role Assessment.</p>
 <div class="id-oc"><ul class="rt-prog">%s</ul>
 <div class="rt-nxt"><span class="vd-k">Your next step · workspace assessment</span><div class="rt-3">%s</div></div></div>
-<div class="id-cta">%s</div><p class="id-links"><a href="RT-01-Pathways.dc.html">Back to training</a></p></div>''' % (
-        kit.conf(), TICK, ck(12), 'Your Educational Validator training is complete' if partial else 'Your training is complete',
-        ''.join('<li class="%s">%s<div><b>%s</b><small>%s</small></div>%s</li>' % (st, chip_ic('check' if st == 'done' else 'play', 'ok' if st == 'done' else 'cb'), a, b, tagv('Completed', 'green') if st == 'done' else '<span class="ds-tag blue"><i class="vd-pul"></i>In progress</span>') for a, b, st in rows),
-        ''.join('<div><i>%s</i><b>%s</b><small>%s</small></div>' % (ic(ic_, 18), a, b) for ic_, a, b in [('search', 'Review', 'Examine course evidence'), ('check', 'Evaluate', 'Apply your role’s criteria'), ('send', 'Submit', 'Record your findings')]) if False else
-        ''.join('<div>%s<b>%s</b><small>%s</small></div>' % (chip_ic(i), a, b) for i, a, b in [('file', 'Review', 'Examine course evidence'), ('check', 'Evaluate', 'Apply your role’s criteria'), ('send', 'Submit', 'Record your findings')]),
-        btn('Begin workspace assessment', 'WT-01-Overview.dc.html'))
+<div class="id-cta">%s</div><p class="id-links"><a href="RT-01-Pathways.dc.html">Back to training pathways</a></p></div>''' % (
+        ' cb' if partial else '', ck(30, 2.6) if partial else TICK, '<span class="ds-tag blue lg">1 of 2 roles ready</span>' if partial else '<span class="ds-tag green lg">%sTraining complete</span>' % ck(12),
+        'You’re ready to practise' if partial else 'Your training is complete',
+        ''.join('<li>%s<div><b>%s</b><small>%s</small></div>%s</li>' % (chip_ic('check', 'ok') if st == 'done' else chip_ic(st), a, b, tagv('Completed', 'green') if st == 'done' else '<span class="ds-tag blue"><i class="vd-pul"></i>In progress</span>') for a, b, st in rows),
+        ''.join('<div><i>%d</i><b>%s</b><small>%s</small></div>' % (i + 1, a, b) for i, (a, b) in enumerate([('Workspace walkthrough', '5 short videos'), ('Practice test', 'Untimed · instant feedback'), ('Role Assessment', 'Timed · 60 min · counts')])),
+        btn('Start the walkthrough', 'WT-01-Overview.dc.html'))
 
 PS = [('one', pathways(False)), ('two', pathways(True)), ('done', complete(False)), ('partial', complete(True))]
 PJS = SHELL_JS + '''var PS = %s;
@@ -168,7 +185,7 @@ class Component extends DCLogic {
   renderVals() {
     var p = this.props.p || 'one', v = {};
     PS.forEach(function (k) { v['p_'.concat(k)] = k === p; });
-    v.tone = (p === 'done' || p === 'partial') ? 'ok' : 'cb'; v.rootCls = 'v-app';
+    v.tone = p === 'done' ? 'ok' : 'cb'; v.rootCls = 'v-app';
     shellVals(this, v);
     return v;
   }
@@ -197,10 +214,9 @@ def wstages(on, done0=False):
     return '<ol class="wt-st">%s</ol>' % ''.join('<li class="%s"><i>%s</i><div><b>%s</b><small>%s</small></div></li>' % (
         'done' if (i == 0 and done0) else ('now' if i == on else ''), ck(12) if (i == 0 and done0) else i + 1, a, b) for i, (a, b) in enumerate(WSTAGE))
 def wt_overview():
-    return '''<div class="wt-o">%s<div class="wt-oh"><span class="vl-k">Workspace assessment · step 1 of 3</span><h1 class="vd-h1">Learn the workspace</h1><p class="vd-sub">Five short videos walk you through the workspace you’ll use on every case. Then a practice test, and finally the timed Role Assessment.</p></div>
-<div class="wt-mock" aria-hidden="true"><div class="wm-l"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div><div class="wm-m"><span class="wm-v">%s</span><i></i><i class="s"></i></div><div class="wm-r"><b>My Review</b><span></span><span></span><span class="s"></span><span class="wm-nv">%s</span></div></div>
-<section class="ds-card vd-card"><div class="vd-ch"><h3>Five short videos</h3><span class="vd-k">About 24 minutes · watch in any order</span></div><ol class="wt-ls">%s</ol></section>
-<div class="vl-foot">%s%s</div></div>''' % (wstages(0), vb4.PLAY, nova_av('xs'),
+    return '''<div class="wt-o">%s<div class="wt-oh"><h1 class="vd-h1">Learn the workspace</h1><p class="vd-sub">Five short videos walk you through the workspace you’ll use on every case. Then a practice test, and finally the timed Role Assessment.</p></div>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Five short videos</h3><span class="vd-k">About 24 minutes · watch in order</span></div><ol class="wt-ls">%s</ol></section>
+<div class="vl-foot">%s%s</div></div>''' % (wstages(0),
         ''.join('<li><span class="wt-th">%s<b>%s</b></span><div><span class="vd-k">Video %d</span><b>%s</b><small>%s</small></div></li>' % (vb4.PLAY, d, i + 1, t, a) for i, (t, d, a, _, _) in enumerate(WL)),
         ghost('Back to role training', 'RT-12-Complete.dc.html', 'sm'), btn('Start walkthrough', 'WT-02-Layout.dc.html', 'sm2'))
 def wt_lesson(n):
@@ -211,47 +227,47 @@ def wt_lesson(n):
 <span class="vl-k">Lesson %d of 5 · video · %s</span><h1 class="vd-h1 wt-h">%s</h1>
 <div class="vo-vid"><div><div class="vl-frame wt-f"><div class="wt-mock in" aria-hidden="true"><div class="wm-l"><i class="d"></i><i class="n"></i><i></i><i></i></div><div class="wm-m"><i></i><i class="s"></i><i></i></div><div class="wm-r"><b>My Review</b><span></span><span></span><span class="s"></span></div><span class="wm-hl h%d"></span></div><span class="wt-wm">VAL-2026-0084 · practice · watermarked</span>
 <div class="vl-ctl"><button type="button" class="vl-play" aria-label="Pause">%s</button><span class="vl-t">01:30 / 0%s</span><div class="vl-prog"><i style="width: 36%%"></i><b style="left: 36%%"></b></div><span class="vl-cc">CC</span><span class="vl-cc">1×</span></div></div>
-<p class="vl-gate">%sThe next lesson opens when this video ends.</p>
 <section class="ds-card vd-card wt-ab"><div class="vd-ch"><h3>About this lesson</h3></div><p>%s</p><ul class="vo-learn">%s</ul></section></div>
 <section class="ds-card vd-card vo-tr"><div class="vd-ch"><h3>Transcript</h3><span class="vd-k">Synced</span></div><div class="vo-trl">%s</div></section></div>
 <div class="vl-foot">%s%s</div></div></div>''' % (
-        n, side, n + 1, d, t, n + 1, vb4.PAUSE, d, ic('lock', 14), about, ''.join('<li>%s<span>%s</span></li>' % (ck(12), x) for x in rem),
+        n, side, n + 1, d, t, n + 1, vb4.PAUSE, d, about, ''.join(('<li class="sc">%s</li>' % ''.join('<span><b>%s</b>%s</span>' % (p.split(' ', 1)[0], p.split(' ', 1)[1]) for p in x.split(' · '))) if x.startswith('4 Excellent') else '<li>%s<span>%s</span></li>' % (ck(12), x) for x in rem),
         ''.join('<p class="%s"><span>%s</span>%s</p>' % ('n' if i == 1 else '', a, b) for i, (a, b) in enumerate(tr)),
-        ghost('Previous', '#', 'sm'), btn('Finish walkthrough' if n == 4 else 'Next lesson', nx, 'sm2'))
+        ghost('Previous', 'WT-01-Overview.dc.html' if n == 0 else 'WT-0%d-%s.dc.html' % (n + 1, ['Layout', 'Lessons', 'Scoring', 'NovaDiscuss'][n - 1]), 'sm'), btn('Finish walkthrough' if n == 4 else 'Next lesson', nx, 'sm2'))
 def wt_done():
-    return '''<div class="id-out ob-in">%s<div class="ko-emb ko-v" aria-hidden="true">%s<span class="ko-halo"></span><span class="ko-disc">%s</span></div><span class="ds-tag green lg">%sWalkthrough complete</span>
+    return '''<div class="id-out ob-in"><div class="ko-emb ko-v" aria-hidden="true">%s<span class="ko-halo"></span><span class="ko-disc">%s</span></div><span class="ds-tag green lg">%sWalkthrough complete</span>
 <h1 class="vd-h1">You’ve seen every part of the workspace</h1><p class="vd-sub">Next, try it yourself on a practice course. It isn’t timed and doesn’t count.</p>
-<div class="id-oc"><div class="vo-six wt-5">%s</div></div><div class="id-cta">%s</div><p class="id-links"><a href="WT-02-Layout.dc.html">Rewatch a lesson</a></p></div>''' % (
-        wstages(1, True), kit.conf(), TICK, ck(12), ''.join('<span class="d">%s<small>%s</small></span>' % (ck(11), w[0].split(' ')[0] if i else 'Layout') for i, w in enumerate(WL)), btn('Start practice test', '#'))
+<div class="id-oc wt-oc"><div class="vo-six wt-5">%s</div><p class="vo-nxl">Next · practice test, then the Role Assessment</p></div><div class="id-cta">%s</div><p class="id-links"><a href="WT-02-Layout.dc.html">Rewatch a lesson</a></p></div>''' % (
+        kit.conf(), TICK, ck(12), ''.join('<span class="d">%s<small>%s</small></span>' % (ck(11), l) for l in ['Layout', 'Lessons', 'Scoring', 'Nova', 'Submit']), btn('Start practice test', '#'))
 WS = [('overview', wt_overview())] + [('l%d' % (i + 1), wt_lesson(i)) for i in range(5)] + [('done', wt_done())]
 WJS = SHELL_JS + '''var WS = %s;
 class Component extends DCLogic {
   renderVals() {
     var w = this.props.w || 'overview', v = {};
     WS.forEach(function (k) { v['w_'.concat(k)] = k === w; });
-    v.tone = w === 'done' ? 'ok' : 'cb'; v.rootCls = 'v-app';
+    v.tone = w === 'done' ? 'ok' : 'cb'; v.rootCls = 'v-app'; v.askOn = true;
+    var at = w === 'overview' ? 0 : (w === 'done' ? 6 : +w.charAt(1));
+    for (var k = 1; k <= 5; k++) { v['b'.concat(k)] = k < at ? 'd' : (k === at ? 'n' : ''); }
+    v.wSub = w === 'done' ? 'Step 1 of 3 · walkthrough complete' : 'Step 1 of 3 · walkthrough';
     shellVals(this, v);
     return v;
   }
 }''' % json.dumps([k for k, _ in WS])
-write('Walkthrough.dc.html', doc('Validator · workspace walkthrough · shared source', BASE, focus('Workspace assessment', 'Step 1 of 3 · walkthrough', ghost('Save &amp; exit', 'RT-12-Complete.dc.html', 'sm'), ''.join(
-    '<sc-if value="{{w_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k, 'true' if k == 'overview' else 'false', h) for k, h in WS), '', 'RT-12-Complete.dc.html'), WJS, (1440, 1100)))
+write('Walkthrough.dc.html', doc('Validator · workspace walkthrough · shared source', BASE.replace(',.vf-root:has(.vo-qwrap) .vf-main', ''), focus('Workspace assessment', '{{wSub}}', vb4.ASKB, ''.join(
+    '<sc-if value="{{w_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k, 'true' if k == 'overview' else 'false', h) for k, h in WS), '<span class="vo-bp" aria-label="Walkthrough progress">%s</span>' % ''.join('<i class="{{b%d}}"></i>' % k for k in range(1, 6)), 'RT-12-Complete.dc.html'), WJS, (1440, 1100)))
 
 # ================================================================ Validation Centre (shell)
-GUIDES = [('Basics', '6', 'How validation works', 'valid'), ('Findings', '8', 'What makes a good finding', 'badge'), ('Method', '7', 'Using rubrics and criteria', 'quiz'),
+GUIDES = [('Basics', '6', 'How validation works', 'valid'), ('Findings', '2', 'What makes a good finding', 'badge'), ('Method', '7', 'Using rubrics and criteria', 'quiz'),
           ('Conduct', '4', 'Independence and conflicts', 'lock'), ('Earnings', '5', 'How you earn as a validator', 'earn'), ('AI', '4', 'Working with your Copilot', 'nova')]
 CENTRE = head('Validator', 'Validation Centre', 'Keep your knowledge current, renew approvals and find guides.', '') + '''
-<section class="ds-card vd-focus vc-up ob-in2">%s<div><span class="vd-k">New · Orientation v1.1</span><b>How inspections work</b><small>About 10 minutes · recommended before your next assignment</small></div>%s</section>
-<div class="vc-g ob-in3"><section class="ds-card vd-card"><div class="vd-ch"><h3>Guides</h3><label class="vc-s">%s<input placeholder="Search guides" aria-label="Search guides"></label></div>
+<section class="ds-card vd-focus vc-up ob-in2">%s<div><span class="vd-k">Renewal due in 29 days</span><b>Renew Subject Matter · Data Analytics</b><small>Your approval ends on 30 Dec 2026. Renew to keep receiving Subject Matter assignments.</small></div>%s</section>
+<section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>Your qualifications</h3><a class="ds-link sm" href="QU-06-MultiRole.dc.html">See all</a></div>
+<ul class="vc-q"><li>%s<div><b>Subject Matter · Data Analytics</b><small>Valid to 30 Dec 2026</small></div><span class="ds-tag amber">Renewal due</span></li><li>%s<div><b>Educational · Data Analytics</b><small>Approved 2 Feb 2026</small></div>%s</li>
+<li>%s<div><b>Orientation</b><small>Completed v1.0 · v1.1 adds “How inspections work” (10 min)</small></div>%s</li></ul><div class="vc-qa">%s</div></section>
+<section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>Guides</h3><label class="vc-s">%s<input placeholder="Search guides" aria-label="Search guides"></label></div>
 <div class="vc-gl">%s</div></section>
-<aside class="vc-side"><section class="ds-card vd-card"><div class="vd-ch"><h3>Your qualifications</h3><a class="ds-link sm" href="QU-06-MultiRole.dc.html">All</a></div>
-<ul class="vc-q"><li>%s<div><b>Subject Matter · Data Analytics</b><small>Valid to 30 Dec 2026</small></div><span class="ds-tag amber">Renewal due</span></li><li>%s<div><b>Educational · Data Analytics</b><small>Approved 2 Feb 2026</small></div>%s</li></ul>
-<div class="vc-qa">%s%s</div></section>
-<section class="ds-card vd-card vc-ori">%s<div><b>Orientation</b><small>Completed v1.0 · 18 Nov 2025</small></div>%s</section></aside></div>
-%s''' % (chip_ic('play'), btn('Catch up', '#', 'sm2'), ic('search', 16),
+%s''' % (chip_ic('target', 'am'), btn('Renew Subject Matter', '#', 'sm2'),
+         chip_ic('target'), chip_ic('path'), tagv('Approved', 'green'), chip_ic('play'), ghost('Catch up', 'VO-05-OverviewProgress.dc.html', 'xs'), '<a class="ds-link sm" href="#">Add a role or area</a>', ic('search', 16),
          ''.join('<a class="vc-gd" href="VC-13-Guide.dc.html"><span class="vc-gi">%s</span><span class="vd-k">%s · %s min</span><b>%s</b>%s</a>' % (ic(i, 20), c, m, t, ic('arrowr', 15)) for c, m, t, i in GUIDES),
-         chip_ic('target', 'am'), chip_ic('path', 'ok'), tagv('Approved', 'green'), ghost('Renew Subject Matter', '#', 'sm'), '<a class="ds-link sm" href="#">Add a role or area</a>',
-         chip_ic('check', 'ok'), ghost('Review modules', 'VO-05-OverviewProgress.dc.html', 'xs'),
          '<section class="ds-card nova-card vd-nova ob-in4">%s<div class="vd-nova-b"><span class="vd-k">Your Copilot</span><p><b>Nova</b> explains modules and rules. It never answers assessment questions for you.</p></div><div class="vd-nova-a">%s</div></section>' % (nova_av('lg'), ghost('Ask Nova', '#', 'sm')))
 
 SECS = [('Be specific about where', 'Point to the exact place: lesson, timestamp, slide or paragraph. “Lesson 4 is confusing” gives the creator nothing to fix. “Lesson 4, 03:12–03:40: the example switches from monthly to yearly figures without saying so” can be fixed in minutes.',
@@ -263,7 +279,7 @@ def guide(thanks):
     fb = ('<div class="vc-fb ok">%s<span>Thanks, your feedback helps us improve this guide.</span><a class="ds-link sm" href="VC-13-Guide.dc.html">Undo</a></div>' % ck(13)) if thanks else (
         '<div class="vc-fb"><span>Was this helpful?</span>%s%s</div>' % (ghost('Yes', 'VC-13b-GuideThanks.dc.html', 'xs'), ghost('No', 'VC-13b-GuideThanks.dc.html', 'xs')))
     return '''<nav class="vu-crumb ob-in" aria-label="Breadcrumb"><a href="VC-14-CentreEstablished.dc.html">Validation Centre</a>%s<a href="VC-14-CentreEstablished.dc.html">Guides</a>%s<span aria-current="page">What makes a good finding</span></nav>
-<div class="vc-art ob-in2"><article class="ds-card vc-a"><span class="vd-k">Findings · 8 min read · updated 2 Nov</span><h1 class="vd-h1">What makes a good finding</h1>
+<div class="vc-art ob-in2"><article class="ds-card vc-a"><span class="vd-k">Findings · 2 min read · updated 2 Nov</span><h1 class="vd-h1">What makes a good finding</h1>
 <p class="vc-lead">Creators rely on your findings to improve their courses. A good finding is specific, tied to a criterion and possible to resolve.</p>%s%s</article>
 <aside class="vc-toc"><section class="ds-card vd-card"><span class="vd-k">On this page</span><ol>%s</ol></section>
 <section class="ds-card vd-card"><div class="vd-ch"><h3>Related guides</h3></div><ul class="vd-guides">%s</ul></section>
@@ -277,7 +293,7 @@ class Component extends DCLogic {
   renderVals() {
     var c = this.props.c || 'centre', v = {};
     CS.forEach(function (k) { v['c_'.concat(k)] = k === c; });
-    v.tone = 'cb';
+    v.tone = c === 'centre' ? 'am' : 'cb';
     shellVals(this, v);
     return v;
   }

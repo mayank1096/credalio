@@ -33,7 +33,12 @@ GROUPS = [('vb7', ['WS-01-Video', 'WS-02-Reading', 'WS-31-ReadingPage2', 'WS-03-
           ('vb11', ['PRO-004-Requirements', 'PRO-004b-PrincipalPath', 'PRO-004c-QualifyingCases', 'PRO-004d-ReportRecord'], 'Batch 11 · Requirements and qualifying cases'),
           ('vb11', ['QUAL-001-MyQualifications', 'QUAL-002-Expand', 'QUAL-003-Requirements', 'QUAL-004-Evidence', 'QUAL-004b-AddCertificate', 'QUAL-004c-Updated', 'QUAL-004d-Renew'], 'Batch 11 · My Qualifications · expanding'),
           ('vb11', ['QUAL-005-AssessmentIntro', 'QUAL-005b-Question', 'QUAL-005c-Result', 'QUAL-005d-RetakeVariant', 'QUAL-006-Verification', 'QUAL-006b-MoreEvidence'], 'Batch 11 · Competency assessment and verification'),
-          ('vb11', ['QUAL-007-Approved', 'QUAL-007b-Limited', 'QUAL-007c-NotAuthorized', 'QUAL-008-Details', 'QUAL-009-History'], 'Batch 11 · Decisions and history')]
+          ('vb11', ['QUAL-007-Approved', 'QUAL-007b-Limited', 'QUAL-007c-NotAuthorized', 'QUAL-008-Details', 'QUAL-009-History'], 'Batch 11 · Decisions and history'),
+          ('vb12', ['VP-01-Overview', 'VP-02-PublicPreview', 'VP-03-EditBasics', 'VP-04-Expertise', 'VP-08-Qualifications', 'VP-08b-ExitRole', 'VP-08c-RoleExited', 'VP-09-Saved', 'VP-10-Unsaved'], 'Batch 12 · Validator Profile'),
+          ('vb12', ['SET-001-Account', 'SET-001b-Copied', 'SET-001c-IDCard', 'SET-001d-Saved', 'SET-001e-Suspended', 'SET-002-Security', 'SET-002b-2FA', 'SET-002c-2FAOn'], 'Batch 12 · Settings · account and security'),
+          ('vb12', ['SET-003-Notifications', 'SET-003b-Saved', 'SET-004-Availability', 'SET-004b-Pause', 'SET-004c-Paused', 'SET-005-Privacy', 'SET-005b-Deactivate'], 'Batch 12 · Settings · notifications, availability, privacy'),
+          ('vb12', ['YA-01-Home', 'YA-02-History', 'YA-03-UsageDetail', 'YA-04-AllowanceDetail', 'YA-09-RunningLow', 'YA-10-AllowanceUsed', 'YA-11-Consent', 'YA-12-NewValidator'], 'Batch 12 · Your Assistant · Creio'),
+          ('vb12', ['YA-05-ChoosePack', 'YA-06-Review', 'YA-07-Complete', 'YA-08-NotEnoughCredits', 'HLP-001-HelpSupport', 'EAR-001-Earnings', 'LEG-001-Terms'], 'Batch 12 · Optional top-up, help, earnings, terms')]
 c = {'v': 3, 'title': 'Credalio · Link 5B · Validator work', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-12-01T11:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Validator work'}]}
 y = 0

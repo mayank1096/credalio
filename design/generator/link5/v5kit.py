@@ -50,6 +50,12 @@ def fix(s):
             s = s.replace('/_blob/' + a, '/_blob/' + b)
         # boards that live in canvas 5A: point to the 5B equivalent, or leave unwired
         s = s.replace('href="D-06-ActiveWork.dc.html"', 'href="ASG-001-NewAssignment.dc.html"').replace('href="UPD-001-Updates.dc.html"', 'href="#"').replace('href="D-02-Qualifying.dc.html"', 'href="#"')
+        # account menu, footer and Nova quick view: the batch 12 boards live in 5B
+        import re as _re
+        for lbl, h in [('Validator Profile', 'VP-01-Overview'), ('Settings', 'SET-001-Account'), ('Help &amp; Support', 'HLP-001-HelpSupport')]:
+            s = _re.sub(r'<a href="#">(<svg(?:(?!</svg>).)*</svg>)<span>%s</span>' % _re.escape(lbl), r'<a href="%s.dc.html">\1<span>%s</span>' % (h, lbl), s, flags=_re.S)
+        s = s.replace('<a href="#">Help &amp; Support</a><a href="#">Privacy</a><a href="#">Terms</a>', '<a href="HLP-001-HelpSupport.dc.html">Help &amp; Support</a><a href="SET-005-Privacy.dc.html">Privacy</a><a href="LEG-001-Terms.dc.html">Terms</a>')
+        s = s.replace('<a class="v-pf" href="#">Open Your Assistant</a>', '<a class="v-pf" href="YA-01-Home.dc.html">Open Your Assistant</a>')
     return s
 
 def write(name, s):
@@ -69,7 +75,7 @@ if CANVAS == '5b':
             ('Work', [('send', 'Assignment Requests', 'ASG-001b-Invitations.dc.html'), ('valid', 'Appeals & Revalidation', '#'), ('assigned', 'My Validations', 'MV-001-Active.dc.html')]),
             ('Coordination', [('disc', 'Discussions', 'DSC-001-Inbox.dc.html'), ('cal', 'Calendar', 'CAL-001-Week.dc.html')]),
             ('Insight', [('analytics', 'Performance & Feedback', 'PER-001-Overview.dc.html'), ('path', 'Career Progression', 'PRO-003-Overview.dc.html')]),
-            ('Economy', [('earn', 'Earnings & Payout', '#'), ('wallet', 'Credit Wallet', '#')]),
+            ('Economy', [('earn', 'Earnings & Payout', 'EAR-001-Earnings.dc.html'), ('wallet', 'Credit Wallet', '#')]),
             ('Validator', [('nova', 'Your Assistant', 'YA-01-Home.dc.html'), ('centre', 'Validation Centre', '#'), ('profile', 'Validator Profile', 'VP-01-Overview.dc.html'), ('ready', 'Readiness', 'QUAL-001-MyQualifications.dc.html')])]
 GATED = {'Assignment Requests', 'Appeals & Revalidation', 'My Validations', 'Discussions', 'Calendar', 'Performance & Feedback', 'Career Progression', 'Earnings & Payout'}
 

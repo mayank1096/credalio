@@ -23,7 +23,12 @@ GROUPS = [('vb1', ['S0-Layout', 'S0-Bell', 'S0-Account', 'S0-Copilot', 'S0-AskCo
           ('vb5', ['RT-SMV-0-Intro', 'RT-SMV-L1', 'RT-SMV-L2', 'RT-SMV-L3', 'RT-SMV-L4', 'RT-SMV-Q1', 'RT-SMV-Q2', 'RT-SMV-Q3', 'RT-SMV-Q4', 'RT-SMV-Q5', 'RT-SMV-Passed', 'RT-SMV-Retry'], 'Batch 5 · Role training · Subject Matter Validator'),
           ('vb5', ['RT-AV-0-Intro', 'RT-AV-L1', 'RT-AV-L2', 'RT-AV-L3', 'RT-AV-L4', 'RT-AV-Q1', 'RT-AV-Q2', 'RT-AV-Q3', 'RT-AV-Q4', 'RT-AV-Q5', 'RT-AV-Passed', 'RT-AV-Retry'], 'Batch 5 · Role training · Assessment Validator'),
           ('vb5', ['WT-01-Overview', 'WT-02-Layout', 'WT-03-Lessons', 'WT-04-Scoring', 'WT-05-NovaDiscuss', 'WT-06-Submit', 'WT-07-Complete'], 'Batch 5 · Workspace walkthrough'),
-          ('vb5', ['VC-14-CentreEstablished', 'VC-13-Guide', 'VC-13b-GuideThanks'], 'Batch 5 · Validation Centre')]
+          ('vb5', ['VC-14-CentreEstablished', 'VC-13-Guide', 'VC-13b-GuideThanks'], 'Batch 5 · Validation Centre'),
+          ('vb6', ['RA-01-Intro', 'RA-01b-ReadinessFailed', 'RA-02-BeginConfirm', 'RA-16-Resume', 'RA-17-AttemptsUsed'], 'Batch 6 · Role Assessment · before you begin'),
+          ('vb6', ['RA-Q1-Single', 'RA-Q2-Multiple', 'RA-Q3-BestResponse', 'RA-Q4-Ordering', 'RA-Q5-Matching', 'RA-Q6-Evidence', 'RA-Q7-ScoreJudgement', 'RA-Q8-ShortAnswer', 'RA-Q9-Artefact'], 'Batch 6 · Role Assessment · the nine question formats'),
+          ('vb6', ['RA-S1-Offline', 'RA-S2-TenMinutes', 'RA-S3-LeaveBlocked', 'RA-S4-TimeUp'], 'Batch 6 · Role Assessment · timer and connection states'),
+          ('vb6', ['RA-10-Review', 'RA-11-SubmitConfirm', 'RA-11b-SubmitFailed', 'RA-12-Submitted', 'RA-12b-SubmittedTimeUp'], 'Batch 6 · Role Assessment · review and submit'),
+          ('vb6', ['RA-13-Passed', 'RA-14-NotPassed', 'RA-15-History'], 'Batch 6 · Role Assessment · results')]
 c = {'v': 3, 'title': 'Credalio · Link 5A · Becoming a validator', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-11-28T09:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Becoming a validator'}]}
 y = 0

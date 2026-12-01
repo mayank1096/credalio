@@ -13,9 +13,19 @@ os.environ['V5_NOWRITE'] = '1'
 import vb4
 del os.environ['V5_NOWRITE']
 from v5kit import *
+import v5kit
+def xfocus(title, *a):
+    # Nova is off during the assessment, so the Ask Nova overlay is left out
+    h = focus(title, *a)
+    blk = '<sc-if value="{{o_ask}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-ask">%s</div></sc-if>' % v5kit.ASK.replace('{{ctx}}', title)
+    assert blk in h
+    return h.replace(blk, '')
 
 BASE = vb4.BASE + open(os.path.join(HERE, 'vb5.css')).read() + open(os.path.join(HERE, 'vb6.css')).read()
 TICK, tagv = vb4.TICK, vb4.tagv
+BASE = BASE.replace('.vf-root:has(.vo-wrap) .vf-main,.vf-root:has(.vo-qwrap) .vf-main{max-width:1240px}', '')
+XBASE = (BASE.replace('.vf-main:has(.id-out){min-height:calc(100vh - 68px);box-sizing:border-box}', '').replace('.vf-root:has(.id-out) .vf-main{position:static}', '')
+         .replace('.vl-opts .ds-opt > span:not(.vl-ya)', '.vl-opts .ds-opt > span').replace('.ds-opt.on:not(.ok) .vo-cbx', '.ds-opt.on .vo-cbx'))
 FLAG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"></path><path d="M5 4h12l-2.5 4.5L17 13H5"></path></svg>'
 QF = {1: ('RA-Q1-Single', 'Single choice'), 2: ('RA-Q2-Multiple', 'Multiple choice'), 3: ('RA-Q3-BestResponse', 'Best response'), 4: ('RA-Q4-Ordering', 'Ordering'),
       5: ('RA-Q5-Matching', 'Matching'), 6: ('RA-Q6-Evidence', 'Evidence selection'), 7: ('RA-Q7-ScoreJudgement', 'Score judgement'), 8: ('RA-Q8-ShortAnswer', 'Short answer'), 9: ('RA-Q9-Artefact', 'Artefact review')}
@@ -40,7 +50,7 @@ def body(n):
     if n == 3:
         return '<div class="ra-sc"><span class="vd-k">Scenario · Lesson 1.3</span><p>%s</p></div>' % SCEN + opts(['The video’s colour grading makes the table hard to read.', 'The lesson teaches an incorrect accounting treatment, so learners would understate profit.', 'The lesson should be split into two shorter videos.', 'The quiz should have more questions.'], (1,))
     if n == 4:
-        rows = ['Find the claim and note the lesson and timestamp', 'Check it against a current, authoritative source', 'Capture the moment as evidence', 'Score the question and write the correction']
+        rows = ['Check it against a current, authoritative source', 'Find the claim and note the lesson and timestamp', 'Score the question and write the correction', 'Capture the moment as evidence']
         return '<ol class="ra-ord" aria-label="Steps in order">%s</ol>' % ''.join(
             '<li><span class="ra-grip" aria-hidden="true">%s</span><i>%d</i><span class="ra-ot">%s</span><span class="ra-ar"><button type="button" class="ra-ab up" aria-label="Move up"%s>%s</button><button type="button" class="ra-ab" aria-label="Move down"%s>%s</button></span></li>' % (
                 ic('grip', 16), i + 1, t, ' disabled' if i == 0 else '', ic('down', 16), ' disabled' if i == 3 else '', ic('down', 16)) for i, t in enumerate(rows))
@@ -55,7 +65,7 @@ def body(n):
         return '<div class="ra-evg" role="radiogroup">%s</div>' % ''.join('<span class="ra-ev%s" role="radio" aria-checked="%s" tabindex="0"><span class="ra-evh"><span class="vd-k">%s</span><i class="ra-rd"></i></span><span class="ra-evt">%s</span></span>' % (
             ' on' if i == 0 else '', 'true' if i == 0 else 'false', a, b) for i, (a, b) in enumerate(ev))
     if n == 7:
-        sc = [('4', 'Excellent'), ('3', 'Meets standard'), ('2', 'Needs improvement'), ('1', 'Major issues'), ('0', 'Does not meet standard')]
+        sc = [('4', 'Excellent'), ('3', 'Meets standard'), ('2', 'Needs improvement'), ('1', 'Major issues'), ('0', 'Does not meet')]
         return '''<div class="ra-scale" role="radiogroup" aria-label="Score">%s</div>
 <span class="ds-opt on ra-crit" role="checkbox" aria-checked="true" tabindex="0"><span class="vo-cbx">%s</span><span><b>This is a critical issue</b><small>It must be fixed before approval</small></span></span>
 <label class="ra-why"><span>Why? <small>Optional</small></span><textarea class="ds-in" rows="2">Learners would apply the wrong treatment and understate profit.</textarea></label>''' % (
@@ -65,9 +75,9 @@ def body(n):
 <span class="ra-saf"><span>1–2 sentences</span><b>212 / 300</b></span></label>'''
     if n == 9:
         tabs = ['Overview', 'Lesson 1.3 transcript', 'Worked example', 'Sources']
-        return '''<div class="ra-art"><div class="ra-tabs" role="tablist">%s</div><div class="ra-doc" role="tabpanel"><span class="vd-k">Lesson 1.3 · worked example · monthly operating expenses</span><ul class="rt-tab">%s</ul></div></div>
-<p class="ra-hint">Which artefact is your answer?</p>%s''' % (''.join('<button type="button" role="tab" class="%s" aria-selected="%s">%s</button>' % ('on' if t == 'Worked example' else '', 'true' if t == 'Worked example' else 'false', t) for t in tabs),
-            ''.join('<li%s><span>%s</span><b>%s</b></li>' % (' class="t"' if a.startswith('Total') else '', a, b) for a, b in WORKED), opts(tabs, (2,)))
+        return '''<div class="ra-art"><div class="ra-tabs" role="tablist">%s</div><div class="ra-doc" role="tabpanel"><span class="vd-k">Lesson 1.3 · worked example · monthly operating expenses</span><ul class="rt-tab">%s</ul>
+<span class="ds-opt on ra-pick" role="radio" aria-checked="true" tabindex="0"><span class="vo-cbx">%s</span><span>Chosen as your answer</span></span></div></div>''' % (''.join('<button type="button" role="tab" class="%s" aria-selected="%s">%s%s</button>' % ('on' if t == 'Worked example' else '', 'true' if t == 'Worked example' else 'false', t, '<i class="ra-tdot"></i>' if t == 'Worked example' else '') for t in tabs),
+            ''.join('<li%s><span>%s</span><b>%s</b></li>' % (' class="t"' if a.startswith('Total') else '', a, b) for a, b in WORKED), ck(11))
     if n == 29:
         return opts(['Withdraw the finding to keep the relationship positive', 'Keep the finding, cite your source and explain the correct treatment', 'Lower your score to 2 as a compromise', 'Ask the Educational Validator to decide'])
 
@@ -78,15 +88,15 @@ STEM = {1: ('A lesson states that “80% of small businesses fail because of poo
         5: ('Match each concern to the validator role best placed to review it.', 'Choose a role for each row'),
         6: ('Select the evidence that best supports this finding: “The course teaches an incorrect treatment of loan repayments.”', 'Select one'),
         7: ('Using the scenario from Lesson 1.3, what score should “Is the content accurate?” receive?', 'Choose a score'),
-        8: ('In one or two sentences, explain why “the content seems wrong” is a weaker finding than “Lesson 1.3 at 06:32 records loan principal as an expense; only the $250 interest is an expense.”', 'Short answer'),
-        9: ('Look at the course artefacts. Which one gives the strongest evidence that learners would calculate profit incorrectly?', 'Open each artefact, then choose one'),
+        8: ('In one or two sentences, explain why “the content seems wrong” is weaker than a finding that names the lesson, the timestamp and the correct treatment.', 'Short answer'),
+        9: ('Look at the course artefacts. Which one gives the strongest evidence that learners would calculate profit incorrectly?', 'Open each artefact, then choose the one that answers the question'),
         29: ('A creator replies to your accuracy finding: “This is how my accountant does it.” What should you do?', 'Select one answer')}
 KIND = dict((k, v[1]) for k, v in QF.items()); KIND[29] = 'Single choice'
 
 def navgrid(cur, answered, flagged):
     cells = ''
     for k in range(1, 31):
-        c = ('c' if k == cur else '') + (' a' if k in answered else '') + (' f' if k in flagged else '')
+        c = ('c' if k == cur else '') + (' a' if k in answered else '') + (' f' if k in flagged else '') + (' h' if k < cur - 3 else '')
         cells += '<a class="ra-n %s" href="%s" aria-label="Question %d%s">%d%s</a>' % (c.strip(), qf(k), k, ', flagged' if k in flagged else (', answered' if k in answered else ''), k, '<i></i>' if k in flagged else '')
     return cells
 
@@ -98,15 +108,15 @@ def qpage(n, answered, flagged, banner=''):
         ghost('Previous', qf(n - 1), 'sm') if n > 1 else '<span class="ra-sp"></span>', ' on' if isf else '', 'true' if isf else 'false', FLAG, 'Flagged' if isf else 'Flag for review', btn('Next question', qf(n + 1), 'sm2'))
     return '''%s<div class="ra-x"><section class="ds-card ra-q ob-in"><div class="ra-qh"><span class="vl-k">Question %d of 30 · %s</span>%s%s</div>
 <p class="ra-stem">%s</p><p class="ra-hint">%s</p>%s%s</section>
-<aside class="ds-card ra-nav ob-in2" aria-label="Questions"><div class="ra-nh"><b>Questions</b><small>%d of 30 answered · %d flagged</small></div><div class="ra-bar"><i style="width: %d%%"></i></div>
-<div class="ra-grid">%s</div><div class="ra-lg"><span><i class="a"></i>Answered</span><span><i class="f"></i>Flagged</span><span><i></i>Not answered</span></div>%s</aside></div>''' % (
-        banner, n, KIND[n], sa, '<span class="ds-tag amber ra-ft">%sFlagged</span>' % FLAG if isf else '', STEM[n][0], STEM[n][1], body(n), foot, a, f, round(a * 100 / 30.0), navgrid(n, answered, flagged), ghost('Review answers', 'RA-10-Review.dc.html', 'sm ra-rb'))
+<aside class="ds-card ra-nav ob-in2" aria-label="Questions"><div class="ra-nh"><b>Questions</b><small>%d of 30 answered · %d flagged</small><a class="ds-link sm ra-rvl" href="RA-10-Review.dc.html">Review</a></div><div class="ra-bar"><i style="width: %d%%"></i></div>
+<div class="ra-grid">%s</div><div class="ra-lg"><span><i class="a"></i>Answered</span><span><i class="f"></i>Flagged</span><span><i></i>Not answered</span></div>%s<p class="ra-nova">%sNova is off during the assessment</p></aside></div>''' % (
+        banner, n, KIND[n], sa, '', STEM[n][0], STEM[n][1], body(n), foot, a, f, round(a * 100 / 30.0), navgrid(n, answered, flagged), ghost('Review answers', 'RA-10-Review.dc.html', 'sm ra-rb'), nova_av('xs'))
 
 def upto(n, skip=()): return set(k for k in range(1, n) if k not in skip)
 FL = {3}
 def qn(n): return qpage(n, upto(n), FL if n > 3 else (FL if n == 3 else set()))
 
-OFF = '<div class="vx-off ra-ban ob-in">%s<span class="vx-offi">%s</span><span><b>You’re offline.</b> Answers are saved on this device and will sync when you reconnect. The timer keeps running.</span></div>'
+OFF = '<div class="ra-ban am ob-in"><span class="ra-bi">%s</span><span><b>You’re offline.</b> Answers are saved on this device and will sync when you reconnect. The timer keeps running.</span></div>' % ic('globe', 18)
 TEN = '<div class="ra-ban am ob-in"><span class="ra-bi">%s</span><span><b>10 minutes left.</b> Unanswered questions score zero. Your answers submit automatically at 00:00.</span></div>' % ic('clock', 18)
 A29 = upto(29, (17, 26))
 
@@ -116,28 +126,28 @@ def review():
     tiles = ''
     for k in range(1, 31):
         st = 'f' if k in FL else ('a' if k in ans else 'u')
-        tiles += '<a class="ra-rt %s" href="%s"><b>Q%d</b><small>%s</small></a>' % (st, qf(k), k, {'a': 'Answered', 'f': 'Flagged', 'u': 'Not answered'}[st])
+        tiles += '<a class="ra-rt %s" href="%s"><b>Q%d</b><small>%s</small></a>' % (st, qf(k), k, {'a': 'Answered', 'f': 'Answered · flagged', 'u': 'Not answered'}[st])
     return '''<div class="ra-rv"><div class="ra-rvh ob-in"><h1 class="vd-h1">Review your answers</h1><p class="vd-sub">Check anything flagged or unanswered before you submit.</p></div>
 <div class="ra-st ob-in2"><div><small>Answered</small><b>28</b></div><div class="u"><small>Not answered</small><b>2</b></div><div class="f"><small>Flagged</small><b>1</b></div><div><small>Time left</small><b>24:10</b></div></div>
 <section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>All questions</h3><span class="ra-z">%sUnanswered questions score zero.</span></div><div class="ra-rg">%s</div></section>
-<div class="vl-foot ra-rf">%s%s</div></div>''' % (ic('help', 14), tiles, ghost('Go to first unanswered', '#', 'sm'), btn('Continue to submit', 'RA-11-SubmitConfirm.dc.html', 'sm2'))
+<div class="vl-foot ra-rvf">%s%s</div></div>''' % (ic('help', 14), tiles, ghost('Go to first unanswered', '#', 'sm'), btn('Continue to submit', 'RA-11-SubmitConfirm.dc.html', 'sm2'))
 
 def dlg(icon, tone, title, text, acts, extra='', back='#'):
-    return '''<a class="jn-scrim ra-scrim" href="%s" aria-label="Close"></a><div class="ra-dlg" role="dialog" aria-modal="true" aria-label="%s"><span class="ra-di %s">%s</span><h2>%s</h2><p>%s</p>%s<div class="ra-da">%s</div></div>''' % (
+    return '''<a class="ra-scrim" href="%s" aria-label="Close"></a><div class="ra-dlg" role="dialog" aria-modal="true" aria-label="%s"><span class="ra-di %s">%s</span><h2>%s</h2><p>%s</p>%s<div class="ra-da">%s</div></div>''' % (
         back, title, tone, icon, title, text, extra, acts)
 
 SUBMIT = dlg(ic('send', 22), 'cb', 'Submit your assessment?', 'Once submitted, you can’t change your answers.',
              ghost('Back to review', 'RA-10-Review.dc.html', 'sm') + btn('Submit assessment', 'RA-12-Submitted.dc.html', 'sm2'),
              '<ul class="ra-ds"><li><b>28</b><small>Answered</small></li><li class="u"><b>2</b><small>Not answered · score zero</small></li><li class="f"><b>1</b><small>Flagged</small></li></ul>', 'RA-10-Review.dc.html')
-SFAIL = dlg(ic('warn', 22), 'am', 'Some answers couldn’t be saved', 'Your connection dropped while submitting. Your answers are safe on this device, so try again. The timer is still running (23:52 left).',
-            btn('Try again', 'RA-12-Submitted.dc.html', 'sm2'), '', 'RA-10-Review.dc.html')
+SFAIL = dlg(ic('warn', 22), 'am', 'We couldn’t submit yet', 'Your connection dropped while submitting. Your answers are safe on this device, so try again. The timer is still running (23:52 left).',
+            ghost('Back to review', 'RA-10-Review.dc.html', 'sm') + btn('Try again', 'RA-12-Submitted.dc.html', 'sm2'), '', 'RA-10-Review.dc.html')
 LEAVE = dlg(ic('lock', 22), 'cb', 'You can’t leave the assessment', 'Your attempt has started and the timer can’t be paused. If you close this window, the timer keeps running and your saved answers are submitted when time runs out.',
-            ghost('Review answers and submit', 'RA-10-Review.dc.html', 'sm') + btn('Back to the question', 'RA-Q5-Matching.dc.html', 'sm2'), '', 'RA-Q5-Matching.dc.html')
+            ghost('Review and submit', 'RA-10-Review.dc.html', 'sm') + btn('Back to question 5', 'RA-Q5-Matching.dc.html', 'sm2'), '', 'RA-Q5-Matching.dc.html')
 TUP = dlg(ic('clock', 22), 'gy', 'Time’s up', 'Your 60 minutes have ended. Your saved answers have been submitted automatically.',
-          btn('See submission', 'RA-12-Submitted.dc.html', 'sm2'), '<div class="ra-tu"><b>27 of 30</b><small>answered and submitted</small></div>', 'RA-12-Submitted.dc.html')
+          btn('See submission', 'RA-12b-SubmittedTimeUp.dc.html', 'sm2'), '<div class="ra-tu"><b>27 of 30</b><small>answered and submitted</small></div>', 'RA-12b-SubmittedTimeUp.dc.html')
 
 XS = [('q%d' % n, qn(n)) for n in range(1, 10)] + [
-    ('offline', qpage(6, upto(6), FL, OFF % ('', ic('globe', 18)))), ('ten', qpage(29, A29, FL, TEN)), ('leave', qn(5) + LEAVE),
+    ('offline', qpage(6, upto(6), FL, OFF)), ('ten', qpage(29, A29, FL, TEN)), ('leave', qn(5) + LEAVE),
     ('timeup', qpage(29, A29, FL) + TUP), ('review', review()), ('submit', review() + SUBMIT), ('submitfail', review() + SFAIL)]
 XT = {'q1': '58:40', 'q2': '56:02', 'q3': '52:47', 'q4': '49:30', 'q5': '46:15', 'q6': '43:08', 'q7': '39:55', 'q8': '35:20', 'q9': '31:04',
       'offline': '43:08', 'ten': '09:58', 'leave': '46:15', 'timeup': '00:00', 'review': '24:10', 'submit': '24:10', 'submitfail': '23:52'}
@@ -147,7 +157,7 @@ class Component extends DCLogic {
     var x = this.props.x || 'q1', v = {};
     XS.forEach(function (k) { v['x_'.concat(k)] = k === x; });
     v.tm = XT[x]; v.tmc = x === 'ten' ? 'am' : (x === 'timeup' ? 'end' : '');
-    v.svOn = x !== 'offline'; v.svOff = x === 'offline';
+    v.svOn = x !== 'offline' && x !== 'submitfail'; v.svOff = !v.svOn;
     v.tone = x === 'ten' ? 'am' : 'cb'; v.rootCls = 'v-app ra-exam';
     shellVals(this, v);
     return v;
@@ -156,7 +166,7 @@ class Component extends DCLogic {
 XRIGHT = '''<div class="ra-br"><sc-if value="{{svOn}}" hint-placeholder-val="{{ true }}"><span class="ra-sv">%sSaved</span></sc-if><sc-if value="{{svOff}}" hint-placeholder-val="{{ false }}"><span class="ra-sv off">%sSaved on this device</span></sc-if>
 <span class="ra-tm {{tmc}}" role="timer" aria-label="Time left">%s<b>{{tm}}</b><small>left</small></span></div>''' % (ck(12), ic('globe', 13), ic('clock', 15))
 XPROG = '<span class="ra-lk">%sCan’t leave until you submit</span>' % ic('lock', 13)
-write('Exam.dc.html', doc('Validator · Role Assessment · exam mode · shared source', BASE, focus('Role Assessment', 'Subject Matter Validator · attempt 1 of 2', XRIGHT, ''.join(
+write('Exam.dc.html', doc('Validator · Role Assessment · exam mode · shared source', XBASE, xfocus('Role Assessment', '<span class="ra-ld">Subject Matter Validator</span><span class="ra-sd">SMV</span> · attempt 1 of 2', XRIGHT, ''.join(
     '<sc-if value="{{x_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k, 'true' if k == 'q1' else 'false', h) for k, h in XS), XPROG, 'RA-S3-LeaveBlocked.dc.html'), XJS, (1440, 1000)))
 
 # ================================================================ around the test (focus)
@@ -180,7 +190,7 @@ def intro(failed=False):
     go = '<span class="ds-btn ev-dis" aria-disabled="true"><span>Begin assessment</span></span>' if failed else btn('Begin assessment', 'RA-02-BeginConfirm.dc.html')
     facts = [('30', 'questions', '9 formats'), ('60', 'minutes', 'Live timer'), ('80%', 'to pass', 'Pass mark'), ('1 of 2', 'attempts', 'This is your first')]
     return '''<div class="ra-in">%s<div class="ra-ig"><div class="ra-im">
-<div class="ob-in"><h1 class="vd-h1">Role Assessment · Subject Matter Validator</h1><p class="vd-sub">Test what you’ve learned about the role, scoring and findings: 30 questions in nine formats, in one timed sitting.</p></div>
+<div class="ob-in ra-ih"><h1 class="vd-h1">Role Assessment · Subject Matter Validator</h1><p class="vd-sub">Test what you’ve learned about the role, scoring and findings: 30 questions in nine formats, in one timed sitting.</p></div>
 <div class="ra-facts ob-in2">%s</div>
 <section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>What’s assessed</h3><span class="vd-k">Results after marking %s</span></div><ul class="ra-tp">%s</ul>
 <span class="vd-k ra-fh">Question formats</span><div class="ra-fm">%s</div></section>
@@ -205,31 +215,36 @@ def out(e, pill, h1, sub, card, cta, links):
 
 def kv(rows): return '<dl class="ra-kv">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
 
-SUBMITTED = out(emb('', TICK), '<span class="ds-tag line lg"><i class="vd-pul gy"></i>Awaiting result</span>', 'Assessment submitted',
-    'Your answers are recorded. We’ll notify you and send an email when your result is ready, usually within 2 working days.',
+def submitted(tu=False):
+    return out(emb('gy', ic('send', 28)), '<span class="ds-tag line lg"><i class="vd-pul gy"></i>Awaiting result</span>', 'Time’s up, your answers are in' if tu else 'Assessment submitted',
+    ('Your saved answers were submitted automatically when the timer ended. ' if tu else 'Your answers are recorded. ') + 'We’ll notify you and send an email when your result is ready, usually within 2 working days.',
     '<div class="ra-mk"><div><b>29</b><small>marked automatically</small></div><div><b>1</b><small>short answer reviewed by a person</small></div></div>' +
-    kv([('Assessment', 'SMV Role Assessment · SMVS-ASM 1.0'), ('Attempt', '1 of 2'), ('Submitted', '1 Dec 2026 · 14:47 WAT'), ('Answered', '28 of 30'), ('Time used', '35 min 50 s'), ('Receipt', 'RA-SMV-260112-0847')]),
+    kv([('Assessment', 'SMV Role Assessment · SMVS-ASM 1.0'), ('Attempt', '1 of 2'), ('Submitted', '1 Dec 2026 · %s WAT' % ('15:05' if tu else '14:47')), ('Answered', '27 of 30' if tu else '28 of 30'), ('Time used', '60 min · time limit reached' if tu else '35 min 50 s'), ('Receipt', 'RA-SMV-261201-0847')]),
     btn('Back to dashboard', 'D-10-AwaitingResult.dc.html'), '<a href="RA-15-History.dc.html">View attempt history</a>')
 
-BANDS = [('Responsibilities and authority', 3), ('Role boundaries and escalation', 2), ('Technical accuracy and completeness', 3), ('Examples and applied content', 2), ('Sources and evidence', 1), ('Scoring and findings', 3)]
+BANDS = [('Responsibilities and authority', 3, 3, 'RT-SMV-0-Intro'), ('Role boundaries and escalation', 2, 1, 'RT-SMV-0-Intro'), ('Technical accuracy and completeness', 3, 2, 'RT-SMV-L1'),
+         ('Examples and applied content', 2, 2, 'RT-SMV-L2'), ('Sources and evidence', 3, 1, 'RT-SMV-L4'), ('Scoring and findings', 3, 2, 'RT-SMV-L4')]
 BW = {3: 'Strong', 2: 'Meets requirement', 1: 'Review recommended'}
-def bands(links=False):
-    return '<section class="ra-bd"><div class="ra-bdh"><b>How you did by topic</b>%s</div><ul>%s</ul></section>' % (tip('Topic guidance only. It isn’t a question-by-question answer key.'), ''.join(
-        '<li class="l%d"><span class="ra-bt">%s</span><span class="ra-mtr" aria-hidden="true"><i></i><i></i><i></i></span><span class="ra-bw">%s</span>%s</li>' % (
-            s, t, BW[s], ('<a class="ds-link sm" href="RT-SMV-L%d.dc.html">Revisit lesson %d</a>' % (i % 4 + 1, i % 4 + 1)) if (links and s < 3) else '') for i, (t, s) in enumerate(BANDS)))
+def bands(fail=False):
+    rows = ''
+    for t, p, f, h in BANDS:
+        lv = f if fail else p
+        link = ('<a class="ds-link sm" href="%s.dc.html">%s</a>' % (h, 'Revisit intro' if h.endswith('Intro') else 'Revisit lesson %s' % h[-1])) if (fail and lv == 1) else ''
+        rows += '<li class="l%d"><span class="ra-bt">%s</span><span class="ra-mtr" aria-hidden="true"><i></i><i></i><i></i></span><span class="ra-bw">%s</span>%s</li>' % (lv, t, BW[lv], link)
+    return '<section class="ra-bd"><div class="ra-bdh"><b>How you did by topic</b>%s</div><ul%s>%s</ul></section>' % (tip('Topic guidance only. It isn’t a question-by-question answer key.'), ' class="fx"' if fail else '', rows)
 
 def score(p, ok):
     r = ring(p, '%d%%' % p, 'your score', 'ras%d' % p, 120, ok)
     if not ok: r = r.replace('#5C86FF', '#F2B44B').replace('#1652F0', '#D68C14')
-    return '<div class="ra-sc2">%s<div class="ra-sci"><div><small>Pass mark</small><b>80%%</b></div><div><small>Time used</small><b>%s</b></div><div><small>%s</small><b>%s</b></div></div></div>' % (r, '35 min' if ok else '41 min', 'Attempt' if ok else 'Attempts left', '1 of 2' if ok else '1')
+    return '<div class="ra-sc2">%s<div class="ra-sci"><div><small>Pass mark</small><b>80%%</b></div><div><small>Time used</small><b>%s</b></div><div><small>%s</small><b>%s</b></div></div></div>' % (r, '41 min' if ok else '35 min 50 s', 'Attempt' if ok else 'Attempts left', '2 of 2' if ok else '1')
 
 PASSED = out(emb('', TICK, True), '<span class="ds-tag green lg">%sPassed · Subject Matter Validator</span>' % ck(12), 'You passed, Ada',
-    'You’re now eligible to receive assignments. Your account is live for Subject Matter · Data &amp; Analytics.',
-    score(86, True) + bands() + '<div class="ra-live">%s<span>Turn on assignment offers and set your availability to start receiving cases.</span></div>' % chip_ic('live', 'ok'),
+    'You’re now live for Data &amp; Analytics as a Subject Matter Validator. Turn on assignment offers to start receiving cases.',
+    score(86, True) + bands(),
     btn('Turn on assignment offers', 'D-05-Activated.dc.html'), '<a href="QU-05-LiveEnabled.dc.html">View qualification status</a><a href="RA-15-History.dc.html">Attempt history</a>')
 NOTPASSED = out(emb('am', ic('quiz', 28)), '<span class="ds-tag amber lg">Not passed yet</span>', 'You scored 72%',
     'You need 80% to pass, and you have one attempt left. Revisit the topics below first. The next qualification steps stay locked until you pass.',
-    score(72, False) + bands(True), btn('Retake the assessment', 'RA-01-Intro.dc.html'), '<a href="RT-SMV-0-Intro.dc.html">Review role training</a><a href="RA-15-History.dc.html">Attempt history</a>')
+    score(72, False) + bands(fail=True), btn('Retake the assessment', 'RA-01-Intro.dc.html'), '<a href="RT-SMV-0-Intro.dc.html">Review role training</a><a href="RA-15-History.dc.html">Attempt history</a>')
 RESUME = out(emb('cb', ic('clock', 28)), '<span class="ds-tag blue lg"><i class="vd-pul"></i>In progress</span>', 'Your attempt is still running',
     'You started at 14:05 and the timer kept running while you were away. Answers you’d saved are still there.',
     '<div class="ra-sc2">%s<div class="ra-sci"><div><small>Started</small><b>14:05</b></div><div><small>Answered</small><b>12 of 30</b></div><div><small>Attempt</small><b>1 of 2</b></div></div></div>' % ring(64, '38:12', 'left', 'rars', 120),
@@ -241,28 +256,28 @@ USED = out(emb('gy', ic('lock', 28)), '<span class="ds-tag line lg">Locked</span
 
 def history():
     rows = [('Attempt 1', False, '1 Dec 2026 · 14:47 WAT', '72%', '35 min 50 s', 'RA-14-NotPassed.dc.html'), ('Attempt 2', True, '9 Dec 2026 · 10:12 WAT', '86%', '41 min', 'RA-13-Passed.dc.html')]
-    return '''<div class="ra-hi"><div class="vd-hrow ob-in"><div><h1 class="vd-h1">Attempt history</h1><p class="vd-sub">Role Assessment · Subject Matter Validator</p></div>%s</div>
+    return '''<div class="ra-hi"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Attempt history</h1><p class="vd-sub">Role Assessment · Subject Matter Validator</p></div>%s</div>
 <div class="ra-st ob-in2"><div><small>Status</small><b class="ok">Passed</b></div><div><small>Attempts used</small><b>2 of 2</b></div><div><small>Highest score</small><b>86%%</b></div><div><small>Pass mark</small><b>80%%</b></div></div>
-<section class="ds-card vd-card ob-in3"><table class="ra-tb"><thead><tr><th>Attempt</th><th>Result</th><th>Submitted</th><th>Score</th><th>Time used</th><th><span class="vd-sr">Actions</span></th></tr></thead><tbody>%s</tbody></table></section>
-<section class="ds-card vd-card ob-in4">%s</section></div>''' % (
-        '<span class="ds-tag line">Support reference RA-SMV-260112</span>',
+<section class="ds-card vd-card ob-in3"><table class="ra-tb"><thead><tr><th>Attempt</th><th>Result</th><th>Submitted</th><th>Score</th><th>Time used</th><th><span class="ra-sr">Actions</span></th></tr></thead><tbody>%s</tbody></table></section>
+<div class="ob-in4">%s</div></div>''' % (
+        ghost('Back to dashboard', 'D-05-Activated.dc.html', 'sm'),
         ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % (a, tagv('Passed', 'green') if ok else '<span class="ds-tag amber">Not passed</span>', d, s, t, ghost('View result', h, 'xs')) for a, ok, d, s, t, h in rows),
-        kv([('Standard version', 'SMVS-ASM 1.0'), ('Time allowed', '60 minutes'), ('Questions', '30 in nine formats')]))
+        kv([('Standard version', 'SMVS-ASM 1.0'), ('Time allowed', '60 minutes'), ('Questions', '30 in nine formats'), ('Support reference', 'RA-SMV-261201-0847')]))
 
 AS = [('intro', intro()), ('failed', intro(True)), ('begin', intro() + BEGIN), ('resume', RESUME), ('used', USED),
-      ('submitted', SUBMITTED), ('passed', PASSED), ('notpassed', NOTPASSED), ('history', history())]
+      ('submitted', submitted()), ('submittedtu', submitted(True)), ('passed', PASSED), ('notpassed', NOTPASSED), ('history', history())]
 AJS = SHELL_JS + '''var AS = %s;
 class Component extends DCLogic {
   renderVals() {
     var a = this.props.a || 'intro', v = {};
     AS.forEach(function (k) { v['a_'.concat(k)] = k === a; });
-    v.tone = {passed: 'ok', notpassed: 'am', used: 'gy', submitted: 'gy', failed: 'am'}[a] || 'cb'; v.rootCls = 'v-app';
+    v.tone = {passed: 'ok', notpassed: 'am', used: 'gy', submitted: 'gy', submittedtu: 'gy', failed: 'am'}[a] || 'cb'; v.rootCls = 'v-app';
     v.aSub = /intro|failed|begin/.test(a) ? 'Step 3 of 3 · Role Assessment' : (a === 'history' ? 'Role Assessment · attempts' : 'Role Assessment · Subject Matter Validator');
     shellVals(this, v);
     return v;
   }
 }''' % json.dumps([k for k, _ in AS])
-write('Assessment.dc.html', doc('Validator · Role Assessment · shared source', BASE, focus('Workspace assessment', '{{aSub}}', '', ''.join(
+write('Assessment.dc.html', doc('Validator · Role Assessment · shared source', BASE, xfocus('Workspace assessment', '{{aSub}}', '', ''.join(
     '<sc-if value="{{a_%s}}" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (k, 'true' if k == 'intro' else 'false', h) for k, h in AS), '', 'D-02-Qualifying.dc.html'), AJS, (1440, 1100)))
 
 # ---------------------------------------------------------------- boards
@@ -272,7 +287,7 @@ B += [(QF[n][0], 'Question %d · %s' % (n, QF[n][1].lower()), 'Exam', {'x': 'q%d
 B += [('RA-S1-Offline', 'Exam · offline, saved on this device', 'Exam', {'x': 'offline'}), ('RA-S2-TenMinutes', 'Exam · 10 minutes left', 'Exam', {'x': 'ten'}),
       ('RA-S3-LeaveBlocked', 'Exam · trying to leave', 'Exam', {'x': 'leave'}), ('RA-S4-TimeUp', 'Exam · time up, submitted', 'Exam', {'x': 'timeup'}),
       ('RA-10-Review', 'Review answers', 'Exam', {'x': 'review'}), ('RA-11-SubmitConfirm', 'Submit confirmation', 'Exam', {'x': 'submit'}), ('RA-11b-SubmitFailed', 'Submit failed', 'Exam', {'x': 'submitfail'}),
-      ('RA-12-Submitted', 'Submitted · awaiting result', 'Assessment', {'a': 'submitted'}), ('RA-13-Passed', 'Result · passed', 'Assessment', {'a': 'passed'}),
+      ('RA-12-Submitted', 'Submitted · awaiting result', 'Assessment', {'a': 'submitted'}), ('RA-12b-SubmittedTimeUp', 'Submitted when time ran out', 'Assessment', {'a': 'submittedtu'}), ('RA-13-Passed', 'Result · passed', 'Assessment', {'a': 'passed'}),
       ('RA-14-NotPassed', 'Result · not passed', 'Assessment', {'a': 'notpassed'}), ('RA-15-History', 'Attempt history', 'Assessment', {'a': 'history'}),
       ('RA-16-Resume', 'Attempt in progress · resume', 'Assessment', {'a': 'resume'}), ('RA-17-AttemptsUsed', 'Both attempts used', 'Assessment', {'a': 'used'})]
 H = json.load(open(os.path.join(HERE, 'vb6_h.json'))) if os.path.exists(os.path.join(HERE, 'vb6_h.json')) else {}

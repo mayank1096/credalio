@@ -64,6 +64,13 @@ VNAV = [('', [('dash', 'Dashboard', 'D-06-ActiveWork.dc.html')]),
         ('Insight', [('analytics', 'Performance & Feedback', '#'), ('path', 'Career Progression', '#')]),
         ('Economy', [('earn', 'Earnings & Payout', '#'), ('wallet', 'Credit Wallet', '#')]),
         ('Validator', [('nova', 'Your Assistant', '#'), ('centre', 'Validation Centre', '#'), ('profile', 'Validator Profile', '#'), ('ready', 'Readiness', '#')])]
+if CANVAS == '5b':
+    VNAV = [('', [('dash', 'Dashboard', 'ASG-001-NewAssignment.dc.html')]),
+            ('Work', [('send', 'Assignment Requests', 'ASG-001b-Invitations.dc.html'), ('valid', 'Appeals & Revalidation', '#'), ('assigned', 'My Validations', 'MV-001-Active.dc.html')]),
+            ('Coordination', [('disc', 'Discussions', 'DSC-001-Inbox.dc.html'), ('cal', 'Calendar', 'CAL-001-Week.dc.html')]),
+            ('Insight', [('analytics', 'Performance & Feedback', 'PER-001-Overview.dc.html'), ('path', 'Career Progression', 'PRO-003-Overview.dc.html')]),
+            ('Economy', [('earn', 'Earnings & Payout', '#'), ('wallet', 'Credit Wallet', '#')]),
+            ('Validator', [('nova', 'Your Assistant', 'YA-01-Home.dc.html'), ('centre', 'Validation Centre', '#'), ('profile', 'Validator Profile', 'VP-01-Overview.dc.html'), ('ready', 'Readiness', 'QUAL-001-MyQualifications.dc.html')])]
 GATED = {'Assignment Requests', 'Appeals & Revalidation', 'My Validations', 'Discussions', 'Calendar', 'Performance & Feedback', 'Career Progression', 'Earnings & Payout'}
 
 def v_side(active='Dashboard', badges=None):

@@ -24,9 +24,9 @@
 .as-lt tr.x td,.as-lt tr.x th{color:#8A93AD}
 .as-go{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#5B6582}
 .as-go:hover{background:#F5F8FF;color:#1652F0}
-.as-fn{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0 0;font-size:13px;line-height:1.5;color:#5B6582}
-.as-fn svg{flex-shrink:0;margin-top:2px}
-.as-fn.as-c{justify-content:center;text-align:left}
+.as-fn{display:block;position:relative;padding-left:22px;margin:14px 0 0 0;font-size:13px;line-height:1.5;color:#5B6582}
+.as-fn > svg:first-child{position:absolute;left:0;top:2px}
+.as-fn.as-c{text-align:left}
 .as-pv{max-width:1040px;margin:0 auto;padding-bottom:12px}
 .as-ph .vd-h1{margin:6px 0 4px 0}
 .as-ph .vd-sub{margin:0}

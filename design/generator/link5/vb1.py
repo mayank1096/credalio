@@ -338,19 +338,19 @@ D10 = head('Thursday, 26 November', 'Hi Ada, your assessment is in.', 'We’re m
 
 # ---- D-10b · passed, eligible
 D10B = '<div class="vd-cele" aria-hidden="true">%s</div>' % kit.conf() + head('<span class="vd-seal">%s</span><span class="ds-tag green vd-stp">%sYou passed · 86%%</span>' % (ck(26, 3), ck(12)), 'Congratulations, Ada!',
-           'You passed the Subject Matter Validator Role Assessment. You’re now eligible for Subject Matter · Data &amp; Analytics cases.', '', 'out') + '''
+           'You passed the Subject Matter Validator Role Assessment. A few final checks, then you’re live for Subject Matter · Data &amp; Analytics.', '', 'out') + '''
 <section class="ds-card vd-focus vd-score ob-in2">
 <div class="vd-score-v">%s<span class="vd-pm" style="--pm: 70%%"><i></i>Pass mark 70%%</span></div>
-<div class="vd-score-b"><span class="vd-k">Your result</span><h2>You’re eligible to receive assignments</h2>
+<div class="vd-score-b"><span class="vd-k">Your result</span><h2>You’re through to the final checks</h2>
 <ul class="vd-bands"><li><span>Evidence &amp; findings</span><div class="vd-bnd"><i style="width: 92%%"></i></div><b>92%%</b></li><li><span>Subject depth</span><div class="vd-bnd"><i style="width: 85%%"></i></div><b>85%%</b></li><li><span>Using the rubric</span><div class="vd-bnd"><i style="width: 80%%"></i></div><b>80%%</b></li></ul>
 <div class="vd-fa">%s%s</div></div>
 </section>
 %s<section class="ds-card vd-next ob-in4"><div class="vd-ch"><h3>What happens next</h3></div>
-<ol class="vd-flow"><li>%s<b>Turn on assignment offers</b><small>You choose your hours and when to receive offers</small></li>
-<li>%s<b>Offers arrive in Assignment Requests</b><small>Matched to Subject Matter · Data &amp; Analytics</small></li>
-<li>%s<b>Accept one and your workspace opens</b><small>Your first case appears in My Validations</small></li></ol></section>''' % (ring(86, '86%', 'score', 'vr3', 150, True), btn('Turn on assignment offers', '#', 'sm2'), ghost('View my result', '#', 'sm'),
-     path_card(JT, 'All 5 steps done', J(('done', 'Readiness done · 19 Nov'), ('done', 'Approved 23 Nov'), ('done', 'Completed 25 Nov'), ('done', 'Passed · 86%'), ('done', 'Eligible now'))),
-     chip_ic('send'), chip_ic('assigned'), chip_ic('check'))
+<ol class="vd-flow"><li>%s<b>We verify your evidence</b><small>Usually 2 working days</small></li>
+<li>%s<b>Authorization and workspace setup</b><small>Secure sign-in, hours and payout details</small></li>
+<li>%s<b>You’re live and offers can arrive</b><small>Matched to Subject Matter · Data &amp; Analytics</small></li></ol></section>''' % (ring(86, '86%', 'score', 'vr3', 150, True), btn('Track my qualification', 'QU-01-Pending.dc.html', 'sm2'), ghost('View my result', '#', 'sm'),
+     path_card(JT, 'Stage 5 of 5 · final checks', J(('done', 'Readiness done · 19 Nov'), ('done', 'Approved 23 Nov'), ('done', 'Completed 25 Nov'), ('done', 'Passed 26 Nov · 86%'), ('now', 'Final checks'))),
+     chip_ic('file'), chip_ic('lock'), chip_ic('send'))
 
 # ---- D-08 · offers paused
 D08P = head('Friday, 20 November', 'Hi Ada.', 'Your offers are paused. You won’t get new assignment offers until you resume.',

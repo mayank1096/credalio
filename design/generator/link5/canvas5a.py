@@ -6,7 +6,8 @@ GROUPS = [('vb1', ['S0-Layout', 'S0-Bell', 'S0-Account', 'S0-Copilot', 'S0-AskCo
           ('vb1', ['D-01-NewJoined', 'D-03-UnderReview', 'D-04-ActionNeeded', 'D-03c-NotApproved', 'D-03b-ApprovedNotice', 'D-02-Qualifying', 'D-10-AwaitingResult', 'D-10b-ResultReady'], 'Batch 1 · Dashboard while becoming a validator: applied → reviewed → training → assessed'),
           ('vb1', ['D-05-Activated', 'D-06-ActiveWork', 'D-07-NoWork', 'D-08b-Returning', 'D-08-Paused', 'D-09-Restricted'], 'Batch 1 · Dashboard as an active validator'),
           ('vb1c', ['UPD-001-Updates', 'UPD-002-NewAssignment', 'NOVA-015-Orientation', 'NOVA-016-RoleTraining', 'NOVA-017-KCPaused'], 'Batch 1 · Course updates and learning with Nova'),
-          ('vb2', ['OB-01-Start', 'OB-07-Expertise', 'OB-08-Roles', 'OB-08b-RoleDetailsSMV', 'OB-08b-RoleDetailsEV', 'OB-08b-RoleDetailsAV', 'OB-09-RoleAreas', 'OB-10-Copilot'], 'Batch 2 · Becoming a validator: sign-up')]
+          ('vb2', ['OB-01-Start', 'OB-02-Email', 'OB-03-EmailExists', 'OB-04-Code', 'OB-05-CodeError', 'OB-06-About', 'OB-07-Expertise', 'OB-08-Roles', 'OB-08b-RoleDetailsSMV', 'OB-08b-RoleDetailsEV', 'OB-08b-RoleDetailsAV', 'OB-09-RoleAreas', 'OB-10-Copilot', 'OB-11-Review', 'OB-11b-TermsView', 'OB-12-Creating', 'OB-13-YoureIn'], 'Batch 2 · Becoming a validator: sign-up'),
+          ('vb2q', ['QU-01-Pending', 'QU-02-ActionRequired', 'QU-03-InfoSubmitted', 'QU-04-Approved', 'QU-05-LiveEnabled', 'QU-06-MultiRole', 'QU-07-Restricted'], 'Batch 2 · My Qualifications')]
 c = {'v': 3, 'title': 'Credalio · Link 5A · Becoming a validator', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-11-28T09:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Becoming a validator'}]}
 y = 0

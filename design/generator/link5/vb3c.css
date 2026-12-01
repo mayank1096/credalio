@@ -1,0 +1,70 @@
+/* ---------- agreements & conflict of interest ---------- */
+.ag-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.ag-grid .vd-card{margin-bottom:0}
+.ag-docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ag-docs li{display:flex;align-items:center;gap:14px;padding:14px 0}
+.ag-docs li + li{border-top:1.5px solid #F0F2F8}
+.ag-docs li div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ag-docs b{font-size:15px;font-weight:600}
+.ag-docs small{font-size:13px;color:#5B6582}
+.ag-sig{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:#0F6B45;white-space:nowrap}
+.ag-dec{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#F5F8FF}
+.ag-dec div{display:flex;flex-direction:column;gap:2px}
+.ag-dec b{font-size:15px;font-weight:600}
+.ag-dec small{font-size:13px;color:#5B6582}
+.ag-shield{width:44px;height:44px;border-radius:14px;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -8px rgba(22,82,240,.5)}
+.ag-cl{list-style:none;margin:12px 0 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ag-cl li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1.5px solid #E6EAF3}
+.ag-cl li div{flex:1;display:flex;flex-direction:column}
+.ag-cl b{font-size:14.5px;font-weight:600}
+.ag-cl small{font-size:12.5px;color:#5B6582}
+.ag-cl .vd-cv{width:36px;height:36px;font-size:12px}
+.ag-rm{color:#B42318 !important}
+.ag-edit{margin-top:14px}
+.ag-coi2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.ag-coi2 .vd-card{margin-bottom:0}
+.ag-what{background:linear-gradient(180deg,#F7F9FD,#FFFFFF)}
+.ag-cnt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ag-cnt li{display:flex;gap:12px;font-size:14.5px;line-height:1.5;color:#3A4566}
+.ag-ns{display:flex;gap:10px;margin:18px 0 0 0;padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid #E6EAF3;font-size:13.5px;line-height:1.5;color:#3A4566}
+.ag-ns svg{flex-shrink:0;margin-top:1px;color:#1652F0}
+.ag-ns b{font-weight:600;color:#0B1433}
+.ag-qq{margin:0 0 12px 0;font-size:15px;line-height:1.5;color:#0B1433;font-weight:500}
+.cw-opts.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ag-cl.edit{margin-top:14px}
+.ag-cl.edit li{animation:liIn .4s ease both}
+a.jn-add{text-decoration:none}
+.ag-note{display:flex;align-items:center;gap:6px;margin:12px 0 0 0;font-size:12.5px;color:#8A93AD}
+.ag-coi2 .id-acts{margin-top:16px}
+.ag-form{width:560px}
+.ag-ft{font-size:18px;font-weight:600}
+.ag-fs{display:flex;flex-direction:column;gap:16px;padding-bottom:8px}
+@media (max-width: 960px){
+.ag-grid,.ag-coi2{grid-template-columns:minmax(0,1fr)}
+.ag-docs li{flex-wrap:wrap}
+.ag-sig{margin-left:54px}
+.cw-opts.two{grid-template-columns:minmax(0,1fr)}
+.ag-form{width:auto}
+}
+@media (min-width: 961px){.v-main .jn-dlg{top:92px;max-height:calc(100vh - 124px)}}
+
+/* ---------- review fixes ---------- */
+.ag-dl{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;color:#5B6582}
+.ag-dl svg{color:#1652F0}
+.ag-dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ag-dr{display:flex;align-items:center;gap:12px}
+.ag-rm{color:#5B6582 !important}
+.ag-fw{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.ag-what{margin-top:22px;padding:16px 18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.ag-what summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;margin-bottom:12px}
+.ag-what summary::-webkit-details-marker{display:none}
+.ag-what summary b{font-size:15px;font-weight:600}
+.ag-what[open] summary svg{transform:rotate(180deg)}
+@media (max-width: 960px){
+.ag-docs li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:8px}
+.ag-dr{grid-column:1 / -1;justify-content:space-between}
+.ag-sig{margin-left:0}
+.ag-fw .id-l{order:2}
+}
+.ag-docs li .ag-dr{flex:none;flex-direction:row;align-items:center;gap:12px}
+@media (max-width: 960px){.ag-fw{grid-template-columns:minmax(0,1fr)}.ag-docs li .ag-dr{justify-content:space-between}}

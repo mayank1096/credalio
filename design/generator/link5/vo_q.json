@@ -1,0 +1,600 @@
+{
+ "VO-M1-Q1": {
+  "head": [
+   "Select one answer.",
+   "What is the main purpose of validating a learning experience on Credalio?"
+  ],
+  "o": [
+   "To approve the creator’s preferred selling price",
+   "To determine how prominently the course appears in search results",
+   "To determine how many learners should enrol in the course",
+   "To confirm that the course meets established learning-quality standards"
+  ],
+  "c": [
+   3
+  ],
+  "fb": [
+   "Correct!",
+   "[Correct feedback to be supplied]"
+  ],
+  "kind": "single"
+ },
+ "VO-M1-Q2": {
+  "head": [
+   "Select one answer.",
+   "A creator submits a personal budgeting course. The lessons are factually accurate, but the activities do not help learners achieve the stated learning outcomes. Which validator role primarily examines this issue?"
+  ],
+  "o": [
+   "Subject Matter Validator",
+   "Educational Validator",
+   "Assessment Validator",
+   "Lead Validator"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "Educational Validators examine instructional structure, learning outcomes and how learning activities support those outcomes."
+  ],
+  "kind": "single"
+ },
+ "VO-M1-Q3": {
+  "head": [
+   "True or false?",
+   "A Credalio Validator should base review findings on evidence from the submitted learning experience and applicable validation standards."
+  ],
+  "o": [
+   "True",
+   "False"
+  ],
+  "c": [
+   0
+  ],
+  "fb": [
+   "Correct!",
+   "Evidence and established standards make findings traceable, fair and consistent."
+  ],
+  "kind": "tf"
+ },
+ "VO-M1-Q4": {
+  "head": [
+   "Select all that apply.",
+   "A validator is reviewing a course. Which actions support a fair and responsible validation process?"
+  ],
+  "o": [
+   "Identify specific evidence supporting a finding",
+   "Apply the same relevant standards consistently",
+   "Approve content because the creator has a strong reputation",
+   "Request clarification when important evidence is missing"
+  ],
+  "c": [
+   0,
+   1,
+   3
+  ],
+  "fb": [
+   "Correct!",
+   "Fair validation requires supporting evidence, consistent application of standards and clarification when information is missing."
+  ],
+  "kind": "multi"
+ },
+ "VO-M1-Q5": {
+  "head": [
+   "True or false?",
+   "A validator may approve a course based on personal preference even when the submitted evidence does not support the decision."
+  ],
+  "o": [
+   "True",
+   "False"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "Validation decisions require appropriate evidence and standards-based reasoning, not unsupported personal preference."
+  ],
+  "kind": "tf"
+ },
+ "VO-M2-Q1": {
+  "head": [
+   "Select one answer.",
+   "A creator submits a course with accurate information, but the lessons are poorly organized and do not support the stated learning outcomes. Which validator should primarily review this issue?"
+  ],
+  "o": [
+   "Subject Matter Validator",
+   "Educational Validator",
+   "Assessment Validator",
+   "Lead Validator"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "[Feedback copy to be supplied]"
+  ],
+  "kind": "single"
+ },
+ "VO-M2-Q2": {
+  "head": [
+   "Select one answer.",
+   "A personal budgeting course contains incorrect calculations and misleading financial explanations. Which validator is primarily responsible for identifying these issues?"
+  ],
+  "o": [
+   "Assessment Validator",
+   "Educational Validator",
+   "Subject Matter Validator",
+   "Lead Validator"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Not quite.",
+   "Subject Matter Validators examine factual accuracy, subject depth and the reliability of the knowledge being taught."
+  ],
+  "kind": "single"
+ },
+ "VO-M2-Q3": {
+  "head": [
+   "Select one answer.",
+   "A course teaches budgeting correctly, but its final assessment does not measure whether learners can create a budget. Who should primarily review this problem?"
+  ],
+  "o": [
+   "Assessment Validator",
+   "Subject Matter Validator",
+   "Educational Validator",
+   "Lead Validator"
+  ],
+  "c": [
+   0
+  ],
+  "fb": [
+   "Correct!",
+   "Assessment Validators examine whether questions, practical tasks and scoring criteria appropriately measure the intended learning outcomes."
+  ],
+  "kind": "single"
+ },
+ "VO-M2-Q4": {
+  "head": [
+   "Select one answer.",
+   "Three validators are assigned to a case. The Subject Matter Validator has the highest eligible validator rank. Who becomes the Lead Validator?"
+  ],
+  "o": [
+   "The Educational Validator, because education always leads",
+   "The Assessment Validator, because assessments determine completion",
+   "The Subject Matter Validator, because they have the highest eligible rank",
+   "The creator, because they own the course"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Correct!",
+   "The highest-ranked eligible validator assigned to the case becomes the Lead Validator, regardless of whether their specialization is Educational, Subject Matter or Assessment Validation."
+  ],
+  "kind": "single"
+ },
+ "VO-M2-Q5": {
+  "head": [
+   "Select one answer.",
+   "An Educational Validator notices a technical issue outside their assigned review scope. What should they do?"
+  ],
+  "o": [
+   "Change the Subject Matter Validator’s scores directly",
+   "Ignore the issue because it is outside their role",
+   "Approve the course without mentioning the issue",
+   "Flag the concern through the appropriate team discussion or clarification process"
+  ],
+  "c": [
+   3
+  ],
+  "fb": [
+   "Correct!",
+   "Validators should work within their assigned permissions while raising relevant concerns through the established collaboration process."
+  ],
+  "kind": "single"
+ },
+ "VO-M3-Q1": {
+  "head": [
+   "Select one answer.",
+   "You receive an invitation to validate a personal budgeting course. What should you do before accepting the assignment?"
+  ],
+  "o": [
+   "Accept immediately and review the course later",
+   "Confirm your expertise, availability and any conflicts of interest",
+   "Ask the creator to approve you as their validator",
+   "Begin scoring the course before reviewing the assignment"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "[Feedback copy to be supplied]"
+  ],
+  "kind": "single"
+ },
+ "VO-M3-Q2": {
+  "head": [
+   "Select one answer.",
+   "You discover that you previously helped develop the course you’ve been invited to validate. What is the appropriate action?"
+  ],
+  "o": [
+   "Accept because you already understand the content",
+   "Accept but avoid reviewing the lessons you helped create",
+   "Disclose the conflict and decline the assignment through the approved process",
+   "Ask another validator to approve your findings"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Not quite.",
+   "Prior involvement in creating the course presents a conflict of interest. The validator should disclose it and decline rather than conduct an independent review of their own work."
+  ],
+  "kind": "single"
+ },
+ "VO-M3-Q3": {
+  "head": [
+   "Select one answer.",
+   "After accepting a validation assignment, where should you review the course and record your findings?"
+  ],
+  "o": [
+   "In the creator’s public course page",
+   "In a personal document shared with the creator",
+   "In the Secure Validation Environment using your assigned permissions",
+   "In a private conversation outside Credalio"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Correct!",
+   "The Secure Validation Environment provides the authorized materials, rubrics and tools for documenting findings securely within the assigned role."
+  ],
+  "kind": "single"
+ },
+ "VO-M3-Q4": {
+  "head": [
+   "Select one answer.",
+   "While reviewing a course, you find that an important learning activity is missing from the materials provided. What should you do?"
+  ],
+  "o": [
+   "Record the missing evidence and request clarification through the approved case workflow",
+   "Assume the activity exists and approve the course",
+   "Contact the creator privately outside the platform",
+   "Complete the review without mentioning the missing information"
+  ],
+  "c": [
+   0
+  ],
+  "fb": [
+   "Correct!",
+   "Validators should document missing evidence and use the approved clarification process rather than make unsupported assumptions."
+  ],
+  "kind": "single"
+ },
+ "VO-M3-Q5": {
+  "head": [
+   "Select one answer.",
+   "You’ve completed your assigned review and documented your findings. What should happen next?"
+  ],
+  "o": [
+   "Publish the course directly to learners",
+   "Submit your review through the SVE for the case decision process",
+   "Replace the other validators’ scores with your own",
+   "Send the creator an independent final approval"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "Each validator submits their independent assessment through the SVE. The Lead Validator coordinates the team’s findings and the case outcome under Credalio’s decision rules."
+  ],
+  "kind": "single"
+ },
+ "VO-M4-Q1": {
+  "head": [
+   "Select one answer.",
+   "Why does Credalio use established validation standards when reviewing learning experiences?"
+  ],
+  "o": [
+   "To make every creator use the same teaching style",
+   "To ensure learning experiences are evaluated fairly and consistently",
+   "To guarantee that every submitted course receives approval",
+   "To allow validators to replace course requirements with personal preferences"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "[Feedback copy to be supplied]"
+  ],
+  "kind": "single"
+ },
+ "VO-M4-Q2": {
+  "head": [
+   "Select one answer.",
+   "A budgeting course promises that learners will create a monthly budget, but it contains no activity where learners practise that skill. Which finding is most appropriate?"
+  ],
+  "o": [
+   "The course is not enjoyable enough for learners",
+   "The creator should use a different teaching personality",
+   "The stated budgeting outcome lacks a supporting practical activity",
+   "The course should automatically receive a Bronze badge"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Not quite.",
+   "An evidence-based finding identifies the specific gap between the stated learning outcome and the learning activities provided."
+  ],
+  "kind": "single"
+ },
+ "VO-M4-Q3": {
+  "head": [
+   "Select one answer.",
+   "An Educational Validator is scoring a course’s instructional design. What should guide the score?"
+  ],
+  "o": [
+   "The applicable rubric criteria and supporting evidence",
+   "The creator’s reputation and number of followers",
+   "The validator’s preferred teaching style",
+   "The quality designation the creator hopes to receive"
+  ],
+  "c": [
+   0
+  ],
+  "fb": [
+   "Correct!",
+   "Scores must be based on the relevant criteria and evidence recorded during the review, not popularity or personal preferences."
+  ],
+  "kind": "single"
+ },
+ "VO-M4-Q4": {
+  "head": [
+   "Select one answer.",
+   "What is the purpose of Credalio’s CEI scoring framework?"
+  ],
+  "o": [
+   "To calculate how much a creator earns each month",
+   "To measure how quickly validators finish assignments",
+   "To replace the need for specialist validator reviews",
+   "To support a structured course-level evaluation of learning experience quality"
+  ],
+  "c": [
+   3
+  ],
+  "fb": [
+   "Correct!",
+   "CEI supports the course-level evaluation using relevant quality criteria and validation evidence. Individual validator reviews contribute to this evaluation."
+  ],
+  "kind": "single"
+ },
+ "VO-M4-Q5": {
+  "head": [
+   "Select one answer.",
+   "How should a course receive its final Gold, Silver or Bronze validation designation?"
+  ],
+  "o": [
+   "The creator selects the badge before submitting the course",
+   "The first validator to finish chooses the badge",
+   "The designation follows the approved scoring framework and validation decision process",
+   "The Lead Validator awards whichever badge the creator requests"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Correct!",
+   "Final designations must follow the approved quality criteria, required reviews and decision rules. A single validator’s preference does not determine the outcome."
+  ],
+  "kind": "single"
+ },
+ "VO-M5-Q1": {
+  "head": [
+   "Select one answer.",
+   "You’re an Educational Validator reviewing a budgeting course and notice a calculation that may be incorrect. What should you do?"
+  ],
+  "o": [
+   "Change the Subject Matter Validator’s findings yourself",
+   "Raise the concern through the case discussion so the appropriate validator can review it",
+   "Ignore the issue because calculations are outside your assigned role",
+   "Contact the creator privately and ask them to change it"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "[Feedback copy to be supplied]"
+  ],
+  "kind": "single"
+ },
+ "VO-M5-Q2": {
+  "head": [
+   "Select one answer.",
+   "A course refers to a practical budgeting exercise, but the exercise is missing from the submitted materials. What is the best next step?"
+  ],
+  "o": [
+   "Assume the exercise exists and approve the course",
+   "Send the creator a private message outside Credalio",
+   "Request the missing information through the approved creator clarification process",
+   "Immediately reject the entire course without asking for evidence"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Not quite.",
+   "Creator clarification allows validators to request missing information or evidence through the documented case workflow before reaching a conclusion."
+  ],
+  "kind": "single"
+ },
+ "VO-M5-Q3": {
+  "head": [
+   "Select one answer.",
+   "Several validators need to discuss an unresolved issue with the course creator. How should the meeting be arranged?"
+  ],
+  "o": [
+   "Each validator independently schedules a separate meeting",
+   "The Lead Validator coordinates a meeting through the approved case workflow",
+   "The creator must contact every validator individually",
+   "The validators hold an informal meeting outside Credalio without documenting it"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "The Lead Validator coordinates creator meetings, involving the relevant specialists and documenting important discussions and next steps."
+  ],
+  "kind": "single"
+ },
+ "VO-M5-Q4": {
+  "head": [
+   "Select one answer.",
+   "Which of the following is an appropriate use of Credalio’s AI assistant?"
+  ],
+  "o": [
+   "Automatically approve courses without human review",
+   "Generate findings that are not supported by course evidence",
+   "Replace the validator’s independent scoring decisions",
+   "Help explain scoring criteria and improve the clarity of documented findings"
+  ],
+  "c": [
+   3
+  ],
+  "fb": [
+   "Correct!",
+   "AI can help validators understand standards, organize observations and communicate clearly. It cannot replace professional judgment or invent evidence."
+  ],
+  "kind": "single"
+ },
+ "VO-M5-Q5": {
+  "head": [
+   "Select one answer.",
+   "Credalio’s AI assistant suggests a finding that appears convincing, but you cannot verify it from the submitted course materials. What should you do?"
+  ],
+  "o": [
+   "Accept the suggestion because AI is designed to be accurate",
+   "Use the suggestion and ask the Lead Validator to approve it",
+   "Verify the suggestion against the evidence and do not use unsupported claims",
+   "Submit the suggestion as your final finding without checking"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Correct!",
+   "Validators remain accountable for their findings. AI suggestions must be checked against authorized evidence and applicable standards before they are used."
+  ],
+  "kind": "single"
+ },
+ "VO-M6-Q1": {
+  "head": [
+   "Select one answer.",
+   "You’re invited to validate a course created by a close professional associate. What should you do?"
+  ],
+  "o": [
+   "Accept because you already know the creator’s work",
+   "Disclose the relationship and follow Credalio’s conflict-of-interest process before participating",
+   "Accept but give the course a lower score to demonstrate fairness",
+   "Ask the creator to keep your relationship confidential"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "[Feedback copy to be supplied]"
+  ],
+  "kind": "single"
+ },
+ "VO-M6-Q2": {
+  "head": [
+   "Select one answer.",
+   "While reviewing a course, you find an original lesson template that would be useful for your own training business. What are you permitted to do?"
+  ],
+  "o": [
+   "Copy it for personal use as long as you don’t sell it",
+   "Share it with a colleague who is not assigned to the case",
+   "Use it only for your authorized validation work and respect the creator’s rights",
+   "Upload it to an external AI tool to generate a similar template"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Not quite.",
+   "Access to creator content is granted for authorized validation purposes only. Validators must protect confidential materials and respect intellectual property rights."
+  ],
+  "kind": "single"
+ },
+ "VO-M6-Q3": {
+  "head": [
+   "Select one answer.",
+   "A creator offers you a personal reward if you change your findings and approve their course. What should you do?"
+  ],
+  "o": [
+   "Accept the reward if the course is mostly acceptable",
+   "Decline the offer, preserve relevant evidence and report it through Credalio’s approved process",
+   "Ask another validator whether the reward is reasonable",
+   "Change your findings but disclose the reward afterward"
+  ],
+  "c": [
+   1
+  ],
+  "fb": [
+   "Correct!",
+   "Validators must not accept incentives that compromise impartiality. Attempts to influence findings should be reported through the appropriate process."
+  ],
+  "kind": "single"
+ },
+ "VO-M6-Q4": {
+  "head": [
+   "Select one answer.",
+   "You are assigned a review that includes advanced technical material outside your approved expertise. What is the appropriate response?"
+  ],
+  "o": [
+   "Complete the review using AI-generated explanations alone",
+   "Guess the technical findings to avoid delaying the case",
+   "Ask the creator to provide the scores you should enter",
+   "Disclose the limitation and request appropriate specialist support or reassignment"
+  ],
+  "c": [
+   3
+  ],
+  "fb": [
+   "Correct!",
+   "Validators must work within their approved competence and permissions. When a review exceeds their expertise, they should seek appropriate support or reassignment."
+  ],
+  "kind": "single"
+ },
+ "VO-M6-Q5": {
+  "head": [
+   "Select one answer.",
+   "You’ve completed all six orientation modules and passed their knowledge checks. What must happen before you can begin live validation assignments?"
+  ],
+  "o": [
+   "You can immediately accept any available validation case",
+   "You only need to update your profile photograph",
+   "You must complete applicable role-specific training, the practical assessment and remaining qualification requirements, then receive authorization",
+   "You can begin reviewing courses as soon as another validator invites you"
+  ],
+  "c": [
+   2
+  ],
+  "fb": [
+   "Correct!",
+   "Common orientation is only one stage. Live-case access requires successful completion of the applicable training, practical assessment and qualification checks, followed by Credalio’s authorization."
+  ],
+  "kind": "single"
+ }
+}

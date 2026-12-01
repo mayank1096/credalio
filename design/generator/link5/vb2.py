@@ -34,7 +34,7 @@ def vpass(level):
              else '<div class="jp-ph">Roles appear here</div>')
     cop = ('<div class="jp-cop"><span class="nv-av sm"><img src="%s" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div>' % NOVA_IMG if level >= 3
            else '<div class="jp-ph">Your Copilot appears here</div>')
-    stamp = '<span class="jp-stamp">%sProfile created · Readiness 0 of 4</span>' % ck(11) if level >= 4 else ''
+    stamp = '<span class="jp-stamp">%sProfile created · Readiness 2 of 4</span>' % ck(11) if level >= 4 else ''
     pt = tip('It fills in as you go. Creators see your name, field and approved roles once you qualify.')
     return '''<aside class="jn-pass l%d" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass%s</span><span class="ds-tag glass">Applicant</span></div>
 <div class="jp-body">%s<div class="jp-id">%s</div>%s%s%s</div>
@@ -216,7 +216,7 @@ REVIEW = track(4, 'Review') + """<main class="jn-main">
 <div class="jn-agree {{c%s}} ob-in3"><button type="button" class="jn-cb" role="checkbox" aria-checked="{{a%s}}" onClick="{{x%s}}" aria-label="I agree">%s</button><span>I agree to the <a href="OB-11b-TermsView.dc.html">Validator Terms</a> and <a href="OB-11b-TermsView.dc.html">Code of Conduct</a>, and I’ve read the <a href="OB-11b-TermsView.dc.html">Privacy Policy</a>.</span></div>
 <div class="jn-acts row c">%s<p class="jn-note">Nothing is sent for review yet%s</p></div>
 </main>""" % (''.join('<li>%s<div><span class="vd-k">%s</span><b>%s</b></div><a class="ds-link sm" href="%s.dc.html">Edit</a></li>' % (chip_ic(i), a, b, l) for i, a, b, l in SUMMARY),
-              AGREE, AGREE, AGREE, ck(12), btn('Create my validator profile', 'OB-12-Creating.dc.html'), tip('Next, your Readiness list guides you through 4 things at your own pace: identity check, credentials and evidence, declarations and conflict of interest.'))
+              AGREE, AGREE, AGREE, ck(12), btn('Create my validator profile', 'OB-12-Creating.dc.html'), tip('Next, your Readiness list has 4 items. Profile and agreements are done at sign-up; then your identity check and your evidence, at your own pace.'))
 TERMS = [('Your role', 'You review independently, only within your approved roles and areas. Your recommendation is yours; the final decision is made by an authorised decision-maker.'),
          ('Confidentiality', 'Creator content and case data stay inside the secure workspace. You don’t copy, share or reuse them, during a case or after it.'),
          ('Conduct', 'You declare conflicts of interest before you accept a case, decline gifts from creators, and report anything that could affect a fair review.'),
@@ -239,19 +239,19 @@ CREATING = """<main class="jn-main mid">
 </main>""" % (NOVA_IMG, ck(12), ck(12), think('Waking up Nova…'))
 
 # ---------------------------------------------------------------- OB-13 · you're in (ko outcome)
-READY = [('user', 'Verify your identity', 'About 5 min'), ('file', 'Credentials &amp; evidence', 'For each role'), ('quiz', 'Declarations', 'About 3 min'), ('valid', 'Conflict of interest', 'About 2 min')]
+READY = [('user', 'Profile basics', 'Done at sign-up'), ('quiz', 'Agreements &amp; declarations', 'Signed just now'), ('valid', 'Verify your identity', 'About 5 min'), ('file', 'Credentials &amp; evidence', 'About 20 min per role')]
 YOURE_IN = """<main class="jn-main out">
 <div class="ko-emb ko-v ob-in" aria-hidden="true">%s<span class="ko-halo"></span><span class="ko-disc">%s</span></div>
 <span class="ds-tag green lg jn-stp ob-in">%sProfile created</span>
 <h1 class="jn-h1 ob-in2">Ada, you’re on your way to becoming a Validator.</h1>
 <p class="jn-sub ob-in2">Your Readiness list shows what to finish before your application is reviewed.</p>
 <div class="jn-in ob-in3">
-<section class="jn-rl"><div class="jn-rlh"><b>Your Readiness list</b><span class="vd-k">0 of 4 · about 20 min</span></div><ol>%s</ol></section>
+<section class="jn-rl"><div class="jn-rlh"><b>Your Readiness list</b><span class="vd-k">2 of 4 done · about 45 min to go</span></div><ol>%s</ol></section>
 <section class="jn-gift"><span class="jn-gc">%s</span><div><span class="vd-k">Starter gift</span><b>200 Creio</b></div><small>For your work with Nova. The cost is always shown first.</small></section>
 </div>
 <div class="jn-acts">%s<p class="jn-note">You can explore now. Assignments start once you’re qualified.</p></div>
 </main>""" % (kit.conf(), '<svg class="ko-tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1"></path></svg>',
-             ck(12), ''.join('<li><span class="jn-n">%d</span>%s<div><b>%s</b><small>%s</small></div></li>' % (n + 1, chip_ic(i), a, b) for n, (i, a, b) in enumerate(READY)),
+             ck(12), ''.join('<li class="%s"><span class="jn-n">%s</span>%s<div><b>%s</b><small>%s</small></div></li>' % ('d' if n < 2 else '', ck(11) if n < 2 else n + 1, chip_ic(i, 'ok' if n < 2 else 'cb'), a, b) for n, (i, a, b) in enumerate(READY)),
              COIN('jgift', 34), btn('Enter Validator Studio', 'D-01-NewJoined.dc.html'))
 
 STEPS_P = [('start', START, 0), ('email', EMAIL, 0), ('exists', EXISTS, 0), ('code', CODE, 0), ('codeerr', CODEERR, 0), ('about', ABOUT, 0.5), ('expertise', EXPERTISE, 1), ('roles', ROLES_P, 2), ('areas', AREAS, 2), ('copilot', COPILOT, 3), ('review', REVIEW, 3), ('creating', CREATING, 3), ('in', YOURE_IN, 4)]

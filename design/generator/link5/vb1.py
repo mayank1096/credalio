@@ -14,13 +14,6 @@ from v5kit import *
 
 T = Toggles()
 
-def ring(pct, big, small, uid, size=132, green=False):
-    r = 52; c = 2 * 3.14159 * r
-    c1, c2 = ('#2BB673', '#0F6B45') if green else ('#5C86FF', '#1652F0')
-    return (('<div class="vd-ring" style="width: %dpx; height: %dpx"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="%s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="C1"></stop><stop offset="1" stop-color="C2"></stop></linearGradient></defs>'
-            '<circle cx="60" cy="60" r="%d" class="vd-ring-t"></circle><circle cx="60" cy="60" r="%d" class="vd-ring-f" stroke="url(#%s)" style="stroke-dasharray: %.1f; --off: %.1f"></circle></svg>'
-            '<span class="vd-ring-c"><b>%s</b><small>%s</small></span></div>') % (size, size, uid, r, r, uid, c, c * (1 - pct / 100.0), big, small)).replace('C1', c1).replace('C2', c2)
-
 def nova_band(text, actions):
     return ('<section class="ds-card nova-card vd-nova ob-in4">%s<div class="vd-nova-b"><span class="vd-k">Your Copilot</span><p><b>Nova</b> %s</p></div>'
             '<div class="vd-nova-a">%s<span class="vd-cre">%s<span>%s Creio available</span></span></div></section>') % (nova_av('lg'), text, actions, COIN('vnb%d' % len(text), 18), CREIO)

@@ -64,7 +64,7 @@ def v_side(active='Dashboard', badges=None):
 <nav class="ds-side {{navCls}}" aria-label="Main"><a class="cr-lg" href="D-06-ActiveWork.dc.html" aria-label="Credalio"><span class="lg-word"></span><span class="v-studio">Validator</span></a>
 <button type="button" class="ds-icon-btn ds-close" onClick="{{toggleNav}}" aria-label="Close menu">%s</button>%s</nav>''' % (ic('x', 18), h)
 
-CREIO = '1,240'
+CREIO = '{{creioV}}'
 NAIRA = '₦184,500'
 def v_top(bell='5'):
     return '''<header class="ds-top">
@@ -180,6 +180,7 @@ SHELL_JS = '''function shellVals(self, v) {
   v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
   if (!v.tone) v.tone = 'cb';
   if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
   return v;
 }
 '''
@@ -212,3 +213,10 @@ FOCUS_CSS = r'''.vf-root{min-height:100vh;background:#F7F9FD;position:relative;f
 .vf-main{padding:20px 16px 32px 16px}
 }
 '''
+
+def ring(pct, big, small, uid, size=132, green=False):
+    r = 52; c = 2 * 3.14159 * r
+    c1, c2 = ('#2BB673', '#0F6B45') if green else ('#5C86FF', '#1652F0')
+    return (('<div class="vd-ring" style="width: %dpx; height: %dpx"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="%s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="C1"></stop><stop offset="1" stop-color="C2"></stop></linearGradient></defs>'
+            '<circle cx="60" cy="60" r="%d" class="vd-ring-t"></circle><circle cx="60" cy="60" r="%d" class="vd-ring-f" stroke="url(#%s)" style="stroke-dasharray: %.1f; --off: %.1f"></circle></svg>'
+            '<span class="vd-ring-c"><b>%s</b><small>%s</small></span></div>') % (size, size, uid, r, r, uid, c, c * (1 - pct / 100.0), big, small)).replace('C1', c1).replace('C2', c2)

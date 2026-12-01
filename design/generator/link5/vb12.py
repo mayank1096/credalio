@@ -240,14 +240,15 @@ TERMS = head('Legal', 'Terms &amp; policies', 'The agreements and policies that 
     '<li>%s<div><b>%s</b><small>%s</small></div>%s</li>' % (chip_ic('file'), a, b, ghost('Read', '#', 'xs')) for a, b in [('Validator Terms', 'Version 1.2 · 1 Sep 2026'), ('Privacy notice', 'Version 2.0 · 1 Sep 2026'), ('Code of Conduct &amp; independence', 'Version 1.1 · 1 Jul 2026'),
                                                                                     ('Confidentiality of creator content', 'Version 1.2 · 1 Sep 2026'), ('Use of AI · Nova explains, never decides', 'Version 1.0 · 1 Jul 2026')])
 SS = [('help', HELP), ('terms', TERMS)]
-write('Support.dc.html', doc('Validator · help and terms · shared source', BASE, shell('Help', BADGES, states(SS, 'help'), 'Help'), sjs('s', [k for k, _ in SS], 'help', {}), (1440, 1000)))
+NOSCRIM = BASE.replace('.v-main:has(.ra-scrim){isolation:auto}', '')
+write('Support.dc.html', doc('Validator · help and terms · shared source', NOSCRIM, shell('Help', BADGES, states(SS, 'help'), 'Help'), sjs('s', [k for k, _ in SS], 'help', {}), (1440, 1000)))
 EARN = head('Economy', 'Earnings &amp; Payout', 'What you’ve earned from validation work and when it’s paid.', btn('Pay out', '#', 'sm2')) + '''
 <div class="ra-st pf-hk ob-in2"><div><small>Available to pay out</small><b class="ok">₦184,500</b></div><div><small>Pending · cases in progress</small><b>₦90,000</b></div><div><small>Paid this year</small><b>₦1,260,000</b></div><div><small>Next payout</small><b>1 Dec</b></div></div>
 <section class="ds-card ob-in3 as-lt"><table class="ra-tb pf-t"><thead><tr><th>Item</th><th>Date</th><th>Status</th><th>Amount</th></tr></thead><tbody>%s</tbody></table></section>''' % ''.join(
     '<tr><th scope="row"><b>%s</b><small class="vp-sm">%s</small></th><td data-l="Date">%s</td><td>%s</td><td><b>%s</b></td></tr>' % r for r in [
         ('VAL-2026-0148 · Budgeting Fundamentals', 'Subject Matter review', '18 Nov 2026', tagv('Available', 'green'), '₦45,000'), ('VAL-2026-0071 · Retail Inventory Basics', 'Complex case', '16 Nov 2026', tagv('Available', 'green'), '₦60,000'),
         ('VAL-2026-0084 · Financial Management', 'In review', 'Due 28 Nov', '<span class="ds-tag line">Pending</span>', '₦45,000'), ('Payout to GTBank ••4417', 'Bank transfer', '1 Nov 2026', tagv('Paid', 'green'), '₦210,000')])
-write('Earnings.dc.html', doc('Validator · Earnings & Payout', BASE, shell('Earnings & Payout', BADGES, EARN, 'Earnings & Payout'), sjs('e', ['x'], 'x', {}), (1440, 1000)))
+write('Earnings.dc.html', doc('Validator · Earnings & Payout', NOSCRIM, shell('Earnings & Payout', BADGES, EARN, 'Earnings & Payout'), sjs('e', ['x'], 'x', {}), (1440, 1000)))
 
 B = [('VP-01-Overview', 'Validator Profile · overview', 'Profile', {'v': 'ov'}), ('VP-02-PublicPreview', 'Validator Profile · public preview', 'Profile', {'v': 'prev'}), ('VP-03-EditBasics', 'Validator Profile · edit basics', 'Profile', {'v': 'ed'}),
      ('VP-04-Expertise', 'Validator Profile · expertise and areas', 'Profile', {'v': 'ex'}), ('VP-08-Qualifications', 'Validator Profile · qualifications and roles', 'Profile', {'v': 'qu'}),

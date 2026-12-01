@@ -154,6 +154,7 @@ a{color:#1652F0}
 .vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
 .vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
 .vd-strip{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex-shrink:0;max-width:460px}
+.vd-focus{padding:28px 30px 30px 30px;margin-bottom:20px}
 .vd-bar{height:8px;border-radius:999px;background:#EEF2FB;overflow:hidden;margin:-6px 0 20px 0}
 .vd-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0F6B45,#2BB673);animation:barIn 1.1s cubic-bezier(.3,.8,.3,1) .2s both}
 .vd-bar.gold i{background:linear-gradient(90deg,#E9B949,#F6C343)}
@@ -236,6 +237,7 @@ a{color:#1652F0}
 .vd-strip{justify-content:flex-start}
 .vd-h1{font-size:26px}
 .vd-sub{font-size:14.5px;margin-top:8px}
+.vd-focus{padding:22px 18px 22px 18px}
 .v-bellp,.v-mep,.v-copp{left:12px;right:12px;width:auto;top:64px}
 .v-ask{width:100%;height:844px}
 }
@@ -248,11 +250,6 @@ a{color:#1652F0}
 .vd-hl{max-width:780px}
 .vd-eye.out{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:14px}
 .vd-bar i{background:linear-gradient(90deg,#1652F0,#5C86FF)}
-.ra-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
-.ra-st > div{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #E6EAF3}
-.ra-st small{font-size:12.5px;color:#5B6582}
-.ra-st b{font-size:26px;font-weight:600;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
-.ra-st b.ok{color:#0F6B45}
 .ra-tb{width:100%;border-collapse:collapse;font-size:14px}
 .ra-tb th,.ra-tb td{padding:12px 10px;text-align:left;border-bottom:1px solid #F0F2F8}
 .ra-tb thead th{font-size:12px;font-weight:500;color:#8A93AD;border-bottom:1.5px solid #E6EAF3}
@@ -260,8 +257,6 @@ a{color:#1652F0}
 .ra-tb tbody tr:last-child > *{border-bottom:0}
 .ra-tb td:last-child{text-align:right}
 @media (max-width: 960px){
-.ra-st{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ra-st b{font-size:22px}
 .ra-tb thead{display:none}
 .ra-tb tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #F0F2F8}
 .ra-tb tbody tr:last-child{border-bottom:0}
@@ -280,7 +275,6 @@ i.av{background:rgba(15,107,69,.12);border:1px dashed rgba(15,107,69,.35);box-si
 .as-lt th[scope="row"] .vd-k{display:block;margin-bottom:2px}
 .as-lt th[scope="row"] b{display:block}
 i.av{background:rgba(22,82,240,.08);border:1px dashed rgba(22,82,240,.3)}
-.pf-hk{margin-bottom:16px}
 b.up{color:#0F6B45}
 @media (max-width: 960px){
 .pf-t thead{display:none}
@@ -296,6 +290,24 @@ b.up{color:#0F6B45}
 .as-lt .pf-t tbody tr > td:last-child{position:static;grid-column:2 !important;grid-row:1;justify-self:end;text-align:right}
 }
 .vp-sm{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:#5B6582}
+.ea-hero{display:flex;align-items:center;gap:28px;padding:26px 28px;background:linear-gradient(120deg,#F6FBF8,#FFFFFF 55%)}
+.ea-m{flex:1;display:flex;flex-direction:column;gap:4px}
+.ea-m > b{font-size:40px;font-weight:600;letter-spacing:-0.02em;color:#0F6B45;font-variant-numeric:tabular-nums}
+.ea-m small{font-size:13.5px;color:#4A5578}
+.ea-s{display:flex;gap:28px;padding:0 28px;border-left:1.5px solid #E6EAF3;border-right:1.5px solid #E6EAF3}
+.ea-s > div{display:flex;flex-direction:column;gap:2px}
+.ea-s small{font-size:12.5px;color:#5B6582}
+.ea-s b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.ea-hero + .as-lt{margin-top:20px}
+.ea-m > b{animation:yaIn .7s ease both}
+@media (prefers-reduced-motion: reduce){.ea-m > b{animation:none}}
+@media (max-width: 960px){
+.ea-hero{flex-direction:column;align-items:stretch;gap:18px;padding:20px}
+.ea-m > b{font-size:32px}
+.ea-s{padding:16px 0 0 0;border:0;border-top:1.5px solid #E6EAF3;gap:24px}
+.ea-hero .ds-btn{justify-content:space-between}
+}
+@keyframes yaIn{from{opacity:0;transform:translateY(8px)}}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">
@@ -327,9 +339,9 @@ b.up{color:#0F6B45}
 <div class="v-askf"><label class="v-in"><span class="sr-only">Message Nova</span><input placeholder="Message Nova"></label><button type="button" class="v-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
 <small class="v-askn">Cost shown before anything is charged.</small></aside></div></sc-if>
 <main class="ds-main v-main tn-{{tone}}">
-<div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye ">Economy</span><h1 class="vd-h1">Earnings &amp; Payout</h1><p class="vd-sub">What you’ve earned from validation work and when it’s paid.</p></div><div class="vd-strip"><a class="ds-btn sm2" href="#"><span>Pay out</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div>
-<div class="ra-st pf-hk ob-in2"><div><small>Available to pay out</small><b class="ok">₦184,500</b></div><div><small>Pending · cases in progress</small><b>₦90,000</b></div><div><small>Paid this year</small><b>₦1,260,000</b></div><div><small>Next payout</small><b>1 Dec</b></div></div>
-<section class="ds-card ob-in3 as-lt"><table class="ra-tb pf-t"><thead><tr><th>Item</th><th>Date</th><th>Status</th><th>Amount</th></tr></thead><tbody><tr><th scope="row"><b>VAL-2026-0148 · Budgeting Fundamentals</b><small class="vp-sm">Subject Matter review</small></th><td data-l="Date">18 Nov 2026</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Available</span></td><td><b>₦45,000</b></td></tr><tr><th scope="row"><b>VAL-2026-0071 · Retail Inventory Basics</b><small class="vp-sm">Complex case</small></th><td data-l="Date">16 Nov 2026</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Available</span></td><td><b>₦60,000</b></td></tr><tr><th scope="row"><b>VAL-2026-0084 · Financial Management</b><small class="vp-sm">In review</small></th><td data-l="Date">Due 28 Nov</td><td><span class="ds-tag line">Pending</span></td><td><b>₦45,000</b></td></tr><tr><th scope="row"><b>Payout to GTBank ••4417</b><small class="vp-sm">Bank transfer</small></th><td data-l="Date">1 Nov 2026</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Paid</span></td><td><b>₦210,000</b></td></tr></tbody></table></section>
+<div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye ">Economy</span><h1 class="vd-h1">Earnings &amp; Payout</h1><p class="vd-sub">What you’ve earned from validation work and when it’s paid.</p></div><div class="vd-strip"></div></div>
+<section class="ds-card vd-focus ea-hero ob-in2"><div class="ea-m"><span class="vd-k">Available to pay out</span><b>₦184,500</b><small>From 4 closed cases · paid automatically on 1 Dec to GTBank ••4417</small></div><div class="ea-s"><div><small>In progress</small><b>₦90,000</b></div><div><small>Paid this year</small><b>₦1,260,000</b></div></div><a class="ds-btn" href="#"><span>Pay out now</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></section>
+<section class="ds-card ob-in3 as-lt"><table class="ra-tb pf-t"><thead><tr><th>Item</th><th>When</th><th>Status</th><th>Amount</th></tr></thead><tbody><tr><th scope="row"><b>VAL-2026-0148 · Budgeting Fundamentals</b><small class="vp-sm">Subject Matter review</small></th><td data-l="When">Closed 18 Nov</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Available</span></td><td><b>₦45,000</b></td></tr><tr><th scope="row"><b>VAL-2026-0071 · Retail Inventory Basics</b><small class="vp-sm">Complex case</small></th><td data-l="When">Closed 16 Nov</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Available</span></td><td><b>₦60,000</b></td></tr><tr><th scope="row"><b>VAL-2026-0063 · Spreadsheet Skills for Retail Teams</b><small class="vp-sm">Case Lead</small></th><td data-l="When">Closed 2 Nov</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Available</span></td><td><b>₦39,500</b></td></tr><tr><th scope="row"><b>VAL-2026-0049 · Pricing for Makers</b><small class="vp-sm">Subject Matter review</small></th><td data-l="When">Closed 30 Oct</td><td><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Available</span></td><td><b>₦40,000</b></td></tr><tr><th scope="row"><b>VAL-2026-0084 · Financial Management for Small Business Owners</b><small class="vp-sm">Your review · due 28 Nov</small></th><td data-l="When">Paid after the case closes</td><td><span class="ds-tag blue">In progress</span></td><td><b>₦45,000</b></td></tr><tr><th scope="row"><b>VAL-2026-0161 · Course update · Financial Management</b><small class="vp-sm">Your review · due 3 Dec</small></th><td data-l="When">Paid after the case closes</td><td><span class="ds-tag blue">In progress</span></td><td><b>₦45,000</b></td></tr><tr><th scope="row"><b>Payout to GTBank ••4417</b><small class="vp-sm">Bank transfer</small></th><td data-l="When">1 Nov 2026</td><td><span class="ds-tag line">Paid</span></td><td><b>₦210,000</b></td></tr></tbody></table></section>
 <footer class="v-foot"><span>© 2026 Credalio</span><span class="v-foot-l"><a href="HLP-001-HelpSupport.dc.html">Help &amp; Support</a><a href="SET-005-Privacy.dc.html">Privacy</a><a href="LEG-001-Terms.dc.html">Terms</a></span></footer>
 </main>
 </div>
@@ -356,7 +368,9 @@ class Component extends DCLogic {
     var s = this.props.e || 'x', v = {};
     KS.forEach(function (k) { v['s_'.concat(k)] = k === s; });
     v.tone = {}[s] || 'cb'; v.rootCls = '';
+    
     shellVals(this, v);
+    
     return v;
   }
 }

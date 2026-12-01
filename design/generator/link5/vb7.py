@@ -306,7 +306,7 @@ WSS = [
     ('av', page(tree({0, 1, 2}, 3, role='av'), c_quiz(), rpanel('r', review('av', S(3, None, None, None, None), 1, sel='2')), wsbar('av', evn=2)), 'r'),
     ('rereview', page(tree(set(range(6)), 2, RESCOPE), c_video('06:20', 44, 2), rpanel('r', rereview()), wsbar(ver='v1.1 · corrections', status=('amber', 'Re-review required'), due='Re-review due 3 Dec'), REBAN), 'r'),
     ('compare', page(tree(set(range(6)), 2, RESCOPE), c_compare(), rpanel('r', rereview(True)), wsbar(ver='v1.1 · corrections', status=('amber', 'Re-review'), due='Re-review due 3 Dec'), ''), 'c'),
-    ('update', page(tree(set(), 2, UPSCOPE), c_video('00:00', 0, 0, case='VAL-2026-0161'), rpanel('r', review()), wsbar(ver='v1.1 update', status=('blue', 'Course update'), case='VAL-2026-0161', evn=0, due='Due 12 Dec'), UPBAN), 'c'),
+    ('update', page(tree(set(), 2, UPSCOPE), c_video('00:00', 0, 0, case='VAL-2026-0161'), rpanel('r', review()), wsbar(ver='v1.1 update', status=('blue', 'Course update'), case='VAL-2026-0161', evn=0, due='Due 3 Dec'), UPBAN), 'c'),
     ('expired', page(tree(D2, 2), c_video('06:32', 46, 2), rpanel('r', review(scores=Q1, sel='1', ev=EV1, finding=F1T, critical=True)), B1, over=EXPIRED), 'c'),
     ('paused', page(tree(D2, 2), c_video('06:32', 46, 2), rpanel('r', review(scores=Q1, sel='1', ev=EV1, finding=F1T, critical=True, ro=True)), wsbar(status=('line', 'Paused'), evn=1, due='Clock stopped'), PAUSED), 'c'),
 ]

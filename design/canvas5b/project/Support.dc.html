@@ -23,15 +23,23 @@
 .ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
 .ds-link:hover{color:#0E3BB8}
 .ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-tag .tip{margin-left:0}
 .ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
 .ds-tag.blue{background:#EAF0FF;color:#0E3BB8}
 .ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-tag.amber{background:#FFF4E0;color:#8A5A00}
 .ds-tag.lg{height:30px;padding:0 12px;font-size:13px}
 .ds-in{height:48px;width:100%;box-sizing:border-box;padding:0 14px;border-radius:12px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:15px;color:#0B1433;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
 .ds-in.lg{height:56px;padding:0 18px;border-radius:14px;font-size:17px}
 .ds-in::placeholder{color:#8A93AD}
 .ds-in:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
-.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.nova-card{background:#FFFFFF url(/_blob/3b6fdfd7d3bf9202cd5d8d38d36df66a) center / cover no-repeat}
 .nv-av{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#EAF0FF;display:block}
 .nv-av img{position:absolute;left:-87.5%;top:-57.81%;width:294.06%;max-width:none;height:auto;mix-blend-mode:multiply}
 .nv-av.lg{width:56px;height:56px;box-shadow:0 0 0 3px #FFFFFF,0 0 0 4.5px #D6DDEE}
@@ -42,6 +50,10 @@
 .ds-btn.sm{height:42px;font-size:14px}
 .ds-btn.sm .ob-arrow{width:32px;height:32px}
 .ds-ghost{height:44px;font-size:14.5px}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
 }
 body{margin:0;background:#F7F9FD}
 a{color:#1652F0}
@@ -104,6 +116,7 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .v-app .ds-item.gt svg{opacity:.55}
 .v-app .ds-lk{display:flex}
 .v-app .ds-side .ds-badge{display:none}
+.ds-card.nova-card{background:#FFFFFF url(/_blob/3b6fdfd7d3bf9202cd5d8d38d36df66a) center / cover no-repeat}
 @media (min-width: 961px){.v-root{grid-template-columns:264px minmax(0,1fr)}}
 .cr-lg{display:flex;align-items:center;gap:10px;padding:4px 10px 16px 10px;text-decoration:none}
 .cr-lg .lg-word{height:24px}
@@ -148,6 +161,7 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .vd-k{font-size:13px;font-weight:500;color:#8A93AD}
 .vd-ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;color:#1652F0}
 .vd-ic.ok{background:#E7F5EE;color:#0F6B45}
+.vd-ic.am{background:#FFF4E0;color:#B0730A}
 .vd-ic.gy{background:#F1F3F8;color:#8A93AD}
 .vd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
 .vd-hl{min-width:0;max-width:620px}
@@ -159,6 +173,8 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .vd-card{padding:24px 26px 24px 26px;margin-bottom:20px}
 .vd-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .vd-ch h3{margin:0;display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.vd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.vd-two .vd-card{margin-bottom:20px}
 .vd-bar{height:8px;border-radius:999px;background:#EEF2FB;overflow:hidden;margin:-6px 0 20px 0}
 .vd-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0F6B45,#2BB673);animation:barIn 1.1s cubic-bezier(.3,.8,.3,1) .2s both}
 .vd-bar.gold i{background:linear-gradient(90deg,#E9B949,#F6C343)}
@@ -242,6 +258,7 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .vd-h1{font-size:26px}
 .vd-sub{font-size:14.5px;margin-top:8px}
 .vd-card{padding:20px 18px}
+.vd-two{grid-template-columns:minmax(0,1fr);gap:0}
 .v-bellp,.v-mep,.v-copp{left:12px;right:12px;width:auto;top:64px}
 .v-ask{width:100%;height:844px}
 }
@@ -273,20 +290,36 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 }
 .ra-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #1652F0;background:#F5F8FF;font-size:14px;font-weight:500;color:#0B1433;cursor:pointer}
 .ra-sel svg{transform:rotate(90deg);color:#5B6582;flex-shrink:0}
+.ra-bi{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:#FFFFFF;color:#B0730A;display:flex;align-items:center;justify-content:center}
 .ws-fd{width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;font-size:14px;line-height:1.5;padding:10px 12px;border-radius:12px;height:auto}
+.ws-ban{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:10px 20px;font-size:13.5px;line-height:1.45}
+.ws-ban > span:not(.ra-bi){flex:1}
+.ws-ban.am{background:#FFF6E3;border-bottom:1.5px solid #F4D98E;color:#5C3D06}
+.ws-ban.cb{background:#F5F8FF;border-bottom:1.5px solid #E1E8FA;color:#0B1433}
+.ws-ban.cb .ra-bi{color:#1652F0}
+.ws-ban b{font-weight:600}
 .ws-fl2{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500}
 .ws-fl2 small{font-weight:400;color:#8A93AD}
 .ws-fl2 .ds-in{height:44px;padding:0 14px;border-radius:12px;font-family:inherit;font-size:14px}
 .ws-da{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 @media (max-width: 960px){
+.ws-ban{padding:10px 14px;font-size:13px;flex-wrap:wrap}
 .ws-da{flex-direction:column-reverse}
 .ws-da > *{width:100%;box-sizing:border-box;justify-content:center}
 .ws-da .ds-btn{justify-content:space-between}
+}
+.ws-ban.gy{background:#F7F9FD;border-bottom:1.5px solid #E6EAF3;color:#3A4566}
+.ws-ban.gy .ra-bi{color:#5B6582}
+@media (max-width: 960px){
+.ws-ban .ds-ghost{flex-basis:100%;justify-content:center}
 }
 i.av{background:rgba(15,107,69,.12);border:1px dashed rgba(15,107,69,.35);box-sizing:border-box}
 .ws-fl2 > input.ds-in{height:44px}
 .ra-sel.nt{border-color:#D6DDEE;background:#FFFFFF;color:#0B1433}
 i.av{background:rgba(22,82,240,.08);border:1px dashed rgba(22,82,240,.3)}
+.pf-ban{border-radius:16px;margin-bottom:16px;border:1.5px solid #E6EAF3}
+.pf-ban.am{border-color:#F4D98E}
+.pf-ban.cb{border-color:#E1E8FA}
 b.up{color:#0F6B45}
 .st-ls{list-style:none;margin:0;padding:0}
 .st-ls li{display:flex;align-items:center;gap:14px;padding:14px 0}
@@ -295,10 +328,25 @@ b.up{color:#0F6B45}
 .st-ls b{font-size:14.5px;font-weight:600}
 .st-ls small{font-size:12.5px;color:#5B6582}
 .st-ls .vd-ic{width:36px;height:36px;border-radius:11px}
-.st-qh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.ws-fl2 textarea.ws-fd{padding:12px 14px;height:auto;line-height:1.5}
+.vd-ch .vd-k .ds-link{margin-left:12px}
+.sp-sr{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:0 18px;height:56px;border-radius:999px;background:#FFFFFF;border:1.5px solid #D6DDEE;color:#8A93AD}
+.sp-sr .ds-in{border:0;height:52px;padding:0;background:none;flex:1;font-size:15px}
+.sp-q{list-style:none;margin:0 0 16px 0;padding:0}
+.sp-q li + li{border-top:1px solid #F0F2F8}
+.sp-q a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:14.5px;color:#0B1433;text-decoration:none}
+.sp-q a svg{color:#AEB6CC;flex-shrink:0}
+.sp-nv{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px}
+.sp-nv > div{flex:1;display:flex;flex-direction:column}
+.sp-nv b{font-size:14.5px;font-weight:600}
+.sp-nv small{font-size:12.5px;color:#3A4566}
+.vc-gd .vd-k{order:3}
 .sp-g{margin-bottom:20px}
 @media (max-width: 960px){
-.st-qh{grid-template-columns:minmax(0,1fr)}
+.st-ls li > div{flex:1 1 180px}
+.st-ls li > .ds-btn{flex:1 1 100%;justify-content:space-between}
+.sp-nv{flex-wrap:wrap}
+.vd-ch .vd-k .ds-link{margin-left:8px}
 .st-ls li{flex-wrap:wrap}
 .st-ls li > .ds-ghost,.st-ls li > .ds-btn{margin-left:auto}
 }
@@ -333,9 +381,11 @@ b.up{color:#0F6B45}
 <div class="v-askf"><label class="v-in"><span class="sr-only">Message Nova</span><input placeholder="Message Nova"></label><button type="button" class="v-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
 <small class="v-askn">Cost shown before anything is charged.</small></aside></div></sc-if>
 <main class="ds-main v-main tn-{{tone}}">
-<sc-if value="{{s_help}}" hint-placeholder-val="{{ true }}"><div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye ">Support</span><h1 class="vd-h1">Help &amp; Support</h1><p class="vd-sub">Guides, answers and a way to reach the Credalio validator team.</p></div><div class="vd-strip"></div></div><div class="vc-gl ob-in2 sp-g"><a class="vc-gd" href="#"><span class="vc-gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><span class="vd-k">12 guides · onboarding, readiness, role training</span><b>Getting started</b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="vc-gd" href="#"><span class="vc-gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg></span><span class="vd-k">18 guides · scoring, evidence, findings, re-review</span><b>Validation workspace</b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="vc-gd" href="#"><span class="vc-gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg></span><span class="vd-k">9 guides · earnings, payouts, settings</span><b>Payments &amp; account</b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
-<section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>Contact the validator team</h3><span class="vd-k">We reply within 2 working days</span></div><div class="st-qh"><label class="ws-fl2"><span>Topic</span><span class="ra-sel nt">Choose a topic<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label></div>
-<label class="ws-fl2"><span>Message</span><textarea class="ds-in ws-fd" rows="3" placeholder="Describe what you need help with"></textarea></label><div class="ws-da"><a class="ds-btn sm2" href="#"><span>Send message</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></sc-if><sc-if value="{{s_terms}}" hint-placeholder-val="{{ false }}"><div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye ">Legal</span><h1 class="vd-h1">Terms &amp; policies</h1><p class="vd-sub">The agreements and policies that apply to validators.</p></div><div class="vd-strip"></div></div><section class="ds-card vd-card ob-in2"><ul class="st-ls"><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Validator Terms</b><small>Version 1.2 · 1 Sep 2026</small></div><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Privacy notice</b><small>Version 2.0 · 1 Sep 2026</small></div><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Code of Conduct &amp; independence</b><small>Version 1.1 · 1 Jul 2026</small></div><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Confidentiality of creator content</b><small>Version 1.2 · 1 Sep 2026</small></div><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Use of AI · Nova explains, never decides</b><small>Version 1.0 · 1 Jul 2026</small></div><a class="ds-ghost xs" href="#">Read</a></li></ul></section></sc-if>
+<sc-if value="{{s_help}}" hint-placeholder-val="{{ true }}"><div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye "></span><h1 class="vd-h1">Help &amp; Support</h1><p class="vd-sub">Answers for validators, and a real person when you need one.</p></div><div class="vd-strip"></div></div><label class="sp-sr ob-in2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="ds-in" placeholder="Search guides, e.g. “re-review” or “payout date”"></label>
+<div class="vc-gl ob-in2 sp-g"><a class="vc-gd" href="#"><span class="vc-gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><b>Getting started</b><span class="vd-k">12 guides · readiness, role training</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="vc-gd" href="#"><span class="vc-gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg></span><b>Validation workspace</b><span class="vd-k">18 guides · scoring, evidence, findings</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="vc-gd" href="#"><span class="vc-gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg></span><b>Payments &amp; account</b><span class="vd-k">9 guides · earnings, payouts, settings</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<div class="vd-two ob-in3"><section class="ds-card vd-card"><div class="vd-ch"><h3>Popular answers</h3></div><ul class="sp-q"><li><a href="YA-04-AllowanceDetail.dc.html"><span>How are my case Creio allowances sized?</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></li><li><a href="PER-006-Requests.dc.html"><span>When can I request a review of a decision?</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></li><li><a href="SET-004-Availability.dc.html"><span>How do I pause new assignments?</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></li><li><a href="PRO-004c-QualifyingCases.dc.html"><span>What counts as a qualifying validation?</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></li></ul><section class="nova-card sp-nv"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/5e81aefe1d075233d420bdbaa49c88aa" alt=""></span><div><b>Ask Nova</b><small>Quick answers about how Credalio works. Free.</small></div><a class="ds-ghost xs" href="#">Ask Nova</a></section></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Contact the validator team</h3><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">We reply within 2 working days. Quote your Validator ID CRV-4F2K-91QA.</span></span></div><label class="ws-fl2"><span>Topic</span><span class="ra-sel nt">Choose a topic<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></label>
+<label class="ws-fl2"><span>Message</span><textarea class="ds-in ws-fd" rows="4" placeholder="Describe what you need help with. Add a case ID if it’s about a case."></textarea></label><div class="ws-da"><a class="ds-btn sm2" href="#"><span>Send message</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{s_terms}}" hint-placeholder-val="{{ false }}"><div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye "></span><h1 class="vd-h1">Terms &amp; policies</h1><p class="vd-sub">The agreements you accepted as a validator, and what changed since.</p></div><div class="vd-strip"></div></div><div class="ws-ban am pf-ban ob-in2"><span class="ra-bi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><span><b>The Privacy notice changed on 1 Sep 2026.</b> Read what’s new and accept it to keep working on new cases.</span><a class="ds-btn sm2" href="#"><span>Review changes</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><section class="ds-card vd-card ob-in3"><ul class="st-ls"><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Validator Terms</b><small>Version 1.2 · 1 Sep 2026</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted 20 Nov 2025</span><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic am"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Privacy notice</b><small>Version 2.0 · 1 Sep 2026</small></div><span class="ds-tag amber">Changed since you accepted</span><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Code of Conduct &amp; independence</b><small>Version 1.1 · 1 Jul 2026</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted 20 Nov 2025</span><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Confidentiality of creator content</b><small>Version 1.2 · 1 Sep 2026</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted 20 Nov 2025</span><a class="ds-ghost xs" href="#">Read</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Use of AI · Nova explains, never decides</b><small>Version 1.0 · 1 Jul 2026</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Accepted 20 Nov 2025</span><a class="ds-ghost xs" href="#">Read</a></li></ul></section></sc-if>
 <footer class="v-foot"><span>© 2026 Credalio</span><span class="v-foot-l"><a href="HLP-001-HelpSupport.dc.html">Help &amp; Support</a><a href="SET-005-Privacy.dc.html">Privacy</a><a href="LEG-001-Terms.dc.html">Terms</a></span></footer>
 </main>
 </div>
@@ -362,7 +412,9 @@ class Component extends DCLogic {
     var s = this.props.s || 'help', v = {};
     KS.forEach(function (k) { v['s_'.concat(k)] = k === s; });
     v.tone = {}[s] || 'cb'; v.rootCls = '';
+    
     shellVals(this, v);
+    
     return v;
   }
 }

@@ -2,13 +2,16 @@
 import os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'canvas5a', 'project'))
-GROUPS = [('vb1', 'S0-', 'Batch 1 · Validator shell: layout, notifications, account, Nova'),
-          ('vb1', 'D-', 'Batch 1 · Validator dashboard: from just joined to back after time away')]
+GROUPS = [('vb1', ['S0-Layout', 'S0-Bell', 'S0-Account', 'S0-Copilot', 'S0-AskCopilot', 'S0-Patterns-States', 'S0-Patterns-Dialogs'], 'Batch 1 · Validator shell, menus, Nova and shared patterns'),
+          ('vb1', ['D-01-NewJoined', 'D-03-UnderReview', 'D-04-ActionNeeded', 'D-03c-NotApproved', 'D-03b-ApprovedNotice', 'D-02-Qualifying', 'D-10-AwaitingResult', 'D-10b-ResultReady'], 'Batch 1 · Dashboard while becoming a validator: applied → reviewed → training → assessed'),
+          ('vb1', ['D-05-Activated', 'D-06-ActiveWork', 'D-07-NoWork', 'D-08b-Returning', 'D-08-Paused', 'D-09-Restricted'], 'Batch 1 · Dashboard as an active validator'),
+          ('vb1c', ['UPD-001-Updates', 'UPD-002-NewAssignment', 'NOVA-015-Orientation', 'NOVA-016-RoleTraining', 'NOVA-017-KCPaused'], 'Batch 1 · Course updates and learning with Nova')]
 c = {'v': 3, 'title': 'Credalio · Link 5A · Becoming a validator', 'attachments': {}, 'boards': {}, 'createdOnFiles': {'at': '2026-11-28T09:00:00Z', 'v': 1},
      'designSystems': [], 'launch': {'view': 'canvas'}, 'noteOrder': [], 'notes': {}, 'order': [], 'pages': [{'id': 'main', 'name': 'Becoming a validator'}]}
 y = 0
-for n, (batch, pre, text) in enumerate(GROUPS):
-    boards = [b for b in json.load(open(os.path.join(HERE, batch + '_boards.json'))) if b[0].startswith(pre)]
+for n, (batch, codes, text) in enumerate(GROUPS):
+    allb = {b[0]: b for b in json.load(open(os.path.join(HERE, batch + '_boards.json')))}
+    boards = [allb[c] for c in codes]
     H = json.load(open(os.path.join(HERE, batch + '_h.json')))
     nid = 'row-%s-%d' % (batch, n)
     c['notes'][nid] = {'x': 0, 'y': y, 'text': text, 'kind': 'title1', 'maxW': 1910, 'page': 'main'}

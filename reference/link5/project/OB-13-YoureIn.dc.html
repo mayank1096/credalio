@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You’re in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1652F0}a:hover{color:#0E3BB8}
+@keyframes swingA{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(-3deg)}}
+.badgeA{transform-origin:50% 0;animation:swingA 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.badgeA{animation:none}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 900px; box-sizing: border-box; padding: 40px 80px; background: radial-gradient(circle at 74% 48%, rgba(22, 82, 240, 0.10), rgba(255, 255, 255, 0) 42%), #FFFFFF; font-family: 'Sora', system-ui, sans-serif; color: #0B1433; display: flex; flex-direction: column">
+<span style="font-size: 30px; font-weight: 800; letter-spacing: -0.8px; color: #1652F0">credalio</span>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 72px; flex-wrap: wrap; padding: 40px 0">
+<div style="flex: 1 1 440px; max-width: 520px; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #E7F6EF; color: #0F6B45; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Profile created</span>
+<h1 style="margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -2px; line-height: 1.04">Ada, you’re on the way to <span style="color: #1652F0">Validator.</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4566">Your validator profile is ready. Your Readiness list shows what to finish before you can review.</p>
+<div style="padding: 16px 18px; border-radius: 18px; background: #F5F7FC; border: 1px solid #E3E7F1; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; font-weight: 700; color: #5B6582">YOUR READINESS · 0 OF 6</span>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 26px; height: 26px; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.n}}</span>{{s.t}}</span></sc-for>
+</div>
+<div style="padding: 14px 18px; border-radius: 18px; background: #FFF8EC; border: 1px solid #F3DDB6; display: flex; gap: 14px; align-items: center; align-self: flex-start"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F7D57A, #E8A33D); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">✦</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 20px">[n] Creio</strong><span style="padding: 3px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #F3DDB6; font-size: 11px; font-weight: 700; color: #7A4300">Starter gift</span></span><span style="font-size: 13px; color: #3A4566">Use these when you work with Nova.</span></span></div>
+<a href="D-01-NewJoined.dc.html" style="align-self: flex-start; height: 60px; padding: 0 8px 0 28px; box-sizing: border-box; border-radius: 999px; background: #1652F0; color: #FFFFFF; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 18px; text-decoration: none; box-shadow: 0 12px 28px rgba(22, 82, 240, 0.30)">Enter Validator Studio<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #1652F0; display: flex; align-items: center; justify-content: center; font-size: 18px">→</span></a>
+<span style="font-size: 14px; color: #5B6582">You can explore now. Assignments start once you’re qualified and activated.</span>
+</div>
+<div style="flex: 0 0 360px; display: flex; flex-direction: column; align-items: center">
+<div class="badgeA" style="display: flex; flex-direction: column; align-items: center">
+<span aria-hidden="true" style="width: 14px; height: 150px; border-radius: 4px; background: linear-gradient(180deg, rgba(22, 82, 240, 0.15), #1652F0)"></span>
+<span aria-hidden="true" style="width: 34px; height: 20px; margin-top: -4px; border-radius: 8px; background: #CBD3E6; border: 2px solid #FFFFFF"></span>
+<div style="width: 330px; margin-top: -6px; padding: 24px; box-sizing: border-box; border-radius: 22px; background: linear-gradient(160deg, #E4ECFF 0%, #FFFFFF 38%); border: 1px solid #DCE5FD; box-shadow: 0 30px 60px rgba(11, 20, 51, 0.14); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<span style="position: relative; width: 68px; height: 68px; border-radius: 50%; background: #0B1433; color: #FFFFFF; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 3px solid #FFFFFF">AO<span aria-hidden="true" style="position: absolute; right: -4px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%; background: #1652F0; border: 2px solid #FFFFFF"></span></span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; color: #1652F0; font-size: 12px; font-weight: 700; box-shadow: 0 4px 12px rgba(11, 20, 51, 0.08)">Applicant since today</span>
+</div>
+<strong style="font-size: 22px; font-weight: 700">Ada Ononuju</strong>
+<span style="font-size: 14px; color: #3A4566">Data &amp; Analytics · 8+ years</span>
+<span style="font-size: 12px; font-weight: 700; color: #5B6582">REQUESTED ROLES</span>
+<span style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F1; font-size: 13px">Subject Matter</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F1; font-size: 13px">Educational</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E7F1; font-size: 13px">Business Intelligence</span></span>
+<div style="margin-top: 6px; padding-top: 14px; border-top: 1px solid #E3E7F1; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #1652F0, #6A8DF7); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">NV</span>
+<span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 15px">Nova</strong><span style="font-size: 12px; color: #5B6582">Your Co-pilot · Collaborative</span></span>
+<span style="font-size: 13px; font-weight: 600; color: #0F6B45">● Ready</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { steps: [
+      { n: '1', t: 'Verify your identity · credentials & evidence', bg: '#1652F0', fg: '#FFFFFF' },
+      { n: '2', t: 'Declarations · validator orientation', bg: '#E3E7F1', fg: '#3A4566' },
+      { n: '3', t: 'Role assessments · availability', bg: '#E3E7F1', fg: '#3A4566' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

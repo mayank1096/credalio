@@ -98,11 +98,49 @@
    "page": "main",
    "is_interactive": true
   },
+  "S0-Patterns-States.dc.html": {
+   "x": 0,
+   "y": 5713,
+   "w": 1440,
+   "h": 1219,
+   "title": "Patterns · page states · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-Patterns-States-Mobile.dc.html": {
+   "x": 1520,
+   "y": 5713,
+   "w": 390,
+   "h": 2312,
+   "title": "Patterns · page states · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "S0-Patterns-Dialogs.dc.html": {
+   "x": 0,
+   "y": 8185,
+   "w": 1440,
+   "h": 1116,
+   "title": "Patterns · dialogs, toasts and inputs · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "S0-Patterns-Dialogs-Mobile.dc.html": {
+   "x": 1520,
+   "y": 8185,
+   "w": 390,
+   "h": 2350,
+   "title": "Patterns · dialogs, toasts and inputs · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
   "D-01-NewJoined.dc.html": {
    "x": 0,
-   "y": 6053,
+   "y": 11035,
    "w": 1440,
-   "h": 1315,
+   "h": 1230,
    "title": "Dashboard · just joined (readiness 2 of 4) · Desktop",
    "page": "main",
    "expand": "fill",
@@ -110,18 +148,151 @@
   },
   "D-01-NewJoined-Mobile.dc.html": {
    "x": 1520,
-   "y": 6053,
+   "y": 11035,
    "w": 390,
-   "h": 2115,
+   "h": 2025,
    "title": "Dashboard · just joined (readiness 2 of 4) · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-03-UnderReview.dc.html": {
+   "x": 0,
+   "y": 13220,
+   "w": 1440,
+   "h": 1189,
+   "title": "Dashboard · application under review · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-03-UnderReview-Mobile.dc.html": {
+   "x": 1520,
+   "y": 13220,
+   "w": 390,
+   "h": 1869,
+   "title": "Dashboard · application under review · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-04-ActionNeeded.dc.html": {
+   "x": 0,
+   "y": 15249,
+   "w": 1440,
+   "h": 1089,
+   "title": "Dashboard · reviewer needs more information · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-04-ActionNeeded-Mobile.dc.html": {
+   "x": 1520,
+   "y": 15249,
+   "w": 390,
+   "h": 1779,
+   "title": "Dashboard · reviewer needs more information · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-03c-NotApproved.dc.html": {
+   "x": 0,
+   "y": 17188,
+   "w": 1440,
+   "h": 1264,
+   "title": "Dashboard · application not approved · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-03c-NotApproved-Mobile.dc.html": {
+   "x": 1520,
+   "y": 17188,
+   "w": 390,
+   "h": 1992,
+   "title": "Dashboard · application not approved · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-03b-ApprovedNotice.dc.html": {
+   "x": 0,
+   "y": 19340,
+   "w": 1440,
+   "h": 1061,
+   "title": "Dashboard · application approved · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-03b-ApprovedNotice-Mobile.dc.html": {
+   "x": 1520,
+   "y": 19340,
+   "w": 390,
+   "h": 1520,
+   "title": "Dashboard · application approved · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-02-Qualifying.dc.html": {
+   "x": 0,
+   "y": 21020,
+   "w": 1440,
+   "h": 973,
+   "title": "Dashboard · orientation in progress · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-02-Qualifying-Mobile.dc.html": {
+   "x": 1520,
+   "y": 21020,
+   "w": 390,
+   "h": 1635,
+   "title": "Dashboard · orientation in progress · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-10-AwaitingResult.dc.html": {
+   "x": 0,
+   "y": 22815,
+   "w": 1440,
+   "h": 1230,
+   "title": "Dashboard · assessment submitted, awaiting result · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-10-AwaitingResult-Mobile.dc.html": {
+   "x": 1520,
+   "y": 22815,
+   "w": 390,
+   "h": 1976,
+   "title": "Dashboard · assessment submitted, awaiting result · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-10b-ResultReady.dc.html": {
+   "x": 0,
+   "y": 24951,
+   "w": 1440,
+   "h": 1159,
+   "title": "Dashboard · passed, eligible for assignments · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-10b-ResultReady-Mobile.dc.html": {
+   "x": 1520,
+   "y": 24951,
+   "w": 390,
+   "h": 1773,
+   "title": "Dashboard · passed, eligible for assignments · Mobile",
    "page": "main",
    "is_interactive": true
   },
   "D-05-Activated.dc.html": {
    "x": 0,
-   "y": 8328,
+   "y": 27224,
    "w": 1440,
-   "h": 1375,
+   "h": 1223,
    "title": "Dashboard · newly approved: setup and offers · Desktop",
    "page": "main",
    "expand": "fill",
@@ -129,18 +300,18 @@
   },
   "D-05-Activated-Mobile.dc.html": {
    "x": 1520,
-   "y": 8328,
+   "y": 27224,
    "w": 390,
-   "h": 2139,
+   "h": 2008,
    "title": "Dashboard · newly approved: setup and offers · Mobile",
    "page": "main",
    "is_interactive": true
   },
   "D-06-ActiveWork.dc.html": {
    "x": 0,
-   "y": 10627,
+   "y": 29392,
    "w": 1440,
-   "h": 1560,
+   "h": 1530,
    "title": "Dashboard · active work · Desktop",
    "page": "main",
    "expand": "fill",
@@ -148,16 +319,16 @@
   },
   "D-06-ActiveWork-Mobile.dc.html": {
    "x": 1520,
-   "y": 10627,
+   "y": 29392,
    "w": 390,
-   "h": 2634,
+   "h": 2555,
    "title": "Dashboard · active work · Mobile",
    "page": "main",
    "is_interactive": true
   },
   "D-07-NoWork.dc.html": {
    "x": 0,
-   "y": 13421,
+   "y": 32107,
    "w": 1440,
    "h": 1309,
    "title": "Dashboard · no active work · Desktop",
@@ -167,16 +338,16 @@
   },
   "D-07-NoWork-Mobile.dc.html": {
    "x": 1520,
-   "y": 13421,
+   "y": 32107,
    "w": 390,
-   "h": 2348,
+   "h": 2328,
    "title": "Dashboard · no active work · Mobile",
    "page": "main",
    "is_interactive": true
   },
   "D-08b-Returning.dc.html": {
    "x": 0,
-   "y": 15929,
+   "y": 34595,
    "w": 1440,
    "h": 1269,
    "title": "Dashboard · back after time away · Desktop",
@@ -186,10 +357,143 @@
   },
   "D-08b-Returning-Mobile.dc.html": {
    "x": 1520,
-   "y": 15929,
+   "y": 34595,
    "w": 390,
    "h": 1878,
    "title": "Dashboard · back after time away · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-08-Paused.dc.html": {
+   "x": 0,
+   "y": 36633,
+   "w": 1440,
+   "h": 1159,
+   "title": "Dashboard · offers paused · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-08-Paused-Mobile.dc.html": {
+   "x": 1520,
+   "y": 36633,
+   "w": 390,
+   "h": 1804,
+   "title": "Dashboard · offers paused · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "D-09-Restricted.dc.html": {
+   "x": 0,
+   "y": 38597,
+   "w": 1440,
+   "h": 1055,
+   "title": "Dashboard · restricted · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-09-Restricted-Mobile.dc.html": {
+   "x": 1520,
+   "y": 38597,
+   "w": 390,
+   "h": 1507,
+   "title": "Dashboard · restricted · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "UPD-001-Updates.dc.html": {
+   "x": 0,
+   "y": 40604,
+   "w": 1440,
+   "h": 1141,
+   "title": "Appeals & Revalidation · course updates · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UPD-001-Updates-Mobile.dc.html": {
+   "x": 1520,
+   "y": 40604,
+   "w": 390,
+   "h": 1924,
+   "title": "Appeals & Revalidation · course updates · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "UPD-002-NewAssignment.dc.html": {
+   "x": 0,
+   "y": 42688,
+   "w": 1440,
+   "h": 1012,
+   "title": "Assignment invitation · course update case · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UPD-002-NewAssignment-Mobile.dc.html": {
+   "x": 1520,
+   "y": 42688,
+   "w": 390,
+   "h": 1877,
+   "title": "Assignment invitation · course update case · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "NOVA-015-Orientation.dc.html": {
+   "x": 0,
+   "y": 44725,
+   "w": 1440,
+   "h": 1204,
+   "title": "Orientation lesson · Ask Nova open · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NOVA-015-Orientation-Mobile.dc.html": {
+   "x": 1520,
+   "y": 44725,
+   "w": 390,
+   "h": 844,
+   "title": "Orientation lesson · Ask Nova open · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "NOVA-016-RoleTraining.dc.html": {
+   "x": 0,
+   "y": 46089,
+   "w": 1440,
+   "h": 1756,
+   "title": "Role training lesson · Ask Nova open · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NOVA-016-RoleTraining-Mobile.dc.html": {
+   "x": 1520,
+   "y": 46089,
+   "w": 390,
+   "h": 844,
+   "title": "Role training lesson · Ask Nova open · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "NOVA-017-KCPaused.dc.html": {
+   "x": 0,
+   "y": 48005,
+   "w": 1440,
+   "h": 900,
+   "title": "Knowledge check · Nova paused · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NOVA-017-KCPaused-Mobile.dc.html": {
+   "x": 1520,
+   "y": 48005,
+   "w": 390,
+   "h": 1034,
+   "title": "Knowledge check · Nova paused · Mobile",
    "page": "main",
    "is_interactive": true
   }
@@ -204,21 +508,39 @@
  },
  "noteOrder": [
   "row-vb1-0",
-  "row-vb1-1"
+  "row-vb1-1",
+  "row-vb1-2",
+  "row-vb1c-3"
  ],
  "notes": {
   "row-vb1-0": {
    "x": 0,
    "y": 0,
-   "text": "Batch 1 · Validator shell: layout, notifications, account, Nova",
+   "text": "Batch 1 · Validator shell, menus, Nova and shared patterns",
    "kind": "title1",
    "maxW": 1910,
    "page": "main"
   },
   "row-vb1-1": {
    "x": 0,
-   "y": 5913,
-   "text": "Batch 1 · Validator dashboard: from just joined to back after time away",
+   "y": 10895,
+   "text": "Batch 1 · Dashboard while becoming a validator: applied → reviewed → training → assessed",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb1-2": {
+   "x": 0,
+   "y": 27084,
+   "text": "Batch 1 · Dashboard as an active validator",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb1c-3": {
+   "x": 0,
+   "y": 40464,
+   "text": "Batch 1 · Course updates and learning with Nova",
    "kind": "title1",
    "maxW": 1910,
    "page": "main"
@@ -235,8 +557,26 @@
   "S0-Copilot-Mobile.dc.html",
   "S0-AskCopilot.dc.html",
   "S0-AskCopilot-Mobile.dc.html",
+  "S0-Patterns-States.dc.html",
+  "S0-Patterns-States-Mobile.dc.html",
+  "S0-Patterns-Dialogs.dc.html",
+  "S0-Patterns-Dialogs-Mobile.dc.html",
   "D-01-NewJoined.dc.html",
   "D-01-NewJoined-Mobile.dc.html",
+  "D-03-UnderReview.dc.html",
+  "D-03-UnderReview-Mobile.dc.html",
+  "D-04-ActionNeeded.dc.html",
+  "D-04-ActionNeeded-Mobile.dc.html",
+  "D-03c-NotApproved.dc.html",
+  "D-03c-NotApproved-Mobile.dc.html",
+  "D-03b-ApprovedNotice.dc.html",
+  "D-03b-ApprovedNotice-Mobile.dc.html",
+  "D-02-Qualifying.dc.html",
+  "D-02-Qualifying-Mobile.dc.html",
+  "D-10-AwaitingResult.dc.html",
+  "D-10-AwaitingResult-Mobile.dc.html",
+  "D-10b-ResultReady.dc.html",
+  "D-10b-ResultReady-Mobile.dc.html",
   "D-05-Activated.dc.html",
   "D-05-Activated-Mobile.dc.html",
   "D-06-ActiveWork.dc.html",
@@ -244,7 +584,21 @@
   "D-07-NoWork.dc.html",
   "D-07-NoWork-Mobile.dc.html",
   "D-08b-Returning.dc.html",
-  "D-08b-Returning-Mobile.dc.html"
+  "D-08b-Returning-Mobile.dc.html",
+  "D-08-Paused.dc.html",
+  "D-08-Paused-Mobile.dc.html",
+  "D-09-Restricted.dc.html",
+  "D-09-Restricted-Mobile.dc.html",
+  "UPD-001-Updates.dc.html",
+  "UPD-001-Updates-Mobile.dc.html",
+  "UPD-002-NewAssignment.dc.html",
+  "UPD-002-NewAssignment-Mobile.dc.html",
+  "NOVA-015-Orientation.dc.html",
+  "NOVA-015-Orientation-Mobile.dc.html",
+  "NOVA-016-RoleTraining.dc.html",
+  "NOVA-016-RoleTraining-Mobile.dc.html",
+  "NOVA-017-KCPaused.dc.html",
+  "NOVA-017-KCPaused-Mobile.dc.html"
  ],
  "pages": [
   {

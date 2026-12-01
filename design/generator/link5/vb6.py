@@ -194,7 +194,7 @@ def intro(failed=False):
 <div class="ra-facts ob-in2">%s</div>
 <section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>What’s assessed</h3><span class="vd-k">Results after marking %s</span></div><ul class="ra-tp">%s</ul>
 <span class="vd-k ra-fh">Question formats</span><div class="ra-fm">%s</div></section>
-<section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>Rules</h3><span class="vd-k">Available until 12 Dec 2026 · 11:59 PM WAT</span></div><ul class="ra-ru">%s</ul>
+<section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>Rules</h3><span class="vd-k">Available until 14 Nov 2026 · 11:59 PM WAT</span></div><ul class="ra-ru">%s</ul>
 <div class="ra-no"><span class="vd-k">Closed resource · not allowed</span><div>%s</div></div></section></div>
 <aside class="ds-card ra-ready ob-in2"><div class="vd-ch"><h3>Before you begin</h3>%s</div><ul class="ra-ck">%s</ul>%s<span class="vd-k ra-ah">Confirm</span><div class="ra-ack">%s</div>%s</aside></div></div>''' % (
         stages3(), ''.join('<div><b>%s</b><span>%s</span><small>%s</small></div>' % f for f in facts),
@@ -219,7 +219,7 @@ def submitted(tu=False):
     return out(emb('gy', ic('send', 28)), '<span class="ds-tag line lg"><i class="vd-pul gy"></i>Awaiting result</span>', 'Time’s up, your answers are in' if tu else 'Assessment submitted',
     ('Your saved answers were submitted automatically when the timer ended. ' if tu else 'Your answers are recorded. ') + 'We’ll notify you and send an email when your result is ready, usually within 2 working days.',
     '<div class="ra-mk"><div><b>29</b><small>marked automatically</small></div><div><b>1</b><small>short answer reviewed by a person</small></div></div>' +
-    kv([('Assessment', 'SMV Role Assessment · SMVS-ASM 1.0'), ('Attempt', '1 of 2'), ('Submitted', '1 Dec 2026 · %s WAT' % ('15:05' if tu else '14:47')), ('Answered', '27 of 30' if tu else '28 of 30'), ('Time used', '60 min · time limit reached' if tu else '35 min 50 s'), ('Receipt', 'RA-SMV-261201-0847')]),
+    kv([('Assessment', 'SMV Role Assessment · SMVS-ASM 1.0'), ('Attempt', '1 of 2'), ('Submitted', '3 Nov 2026 · %s WAT' % ('15:05' if tu else '14:47')), ('Answered', '27 of 30' if tu else '28 of 30'), ('Time used', '60 min · time limit reached' if tu else '35 min 50 s'), ('Receipt', 'RA-SMV-261103-0847')]),
     btn('Back to dashboard', 'D-10-AwaitingResult.dc.html'), '<a href="RA-15-History.dc.html">View attempt history</a>')
 
 BANDS = [('Responsibilities and authority', 3, 3, 'RT-SMV-0-Intro'), ('Role boundaries and escalation', 2, 1, 'RT-SMV-0-Intro'), ('Technical accuracy and completeness', 3, 2, 'RT-SMV-L1'),
@@ -255,14 +255,14 @@ USED = out(emb('gy', ic('lock', 28)), '<span class="ds-tag line lg">Locked</span
     btn('Review role training', 'RT-SMV-0-Intro.dc.html'), '<a href="#">Contact support</a><a href="RA-15-History.dc.html">Attempt history</a>')
 
 def history():
-    rows = [('Attempt 1', False, '1 Dec 2026 · 14:47 WAT', '72%', '35 min 50 s', 'RA-14-NotPassed.dc.html'), ('Attempt 2', True, '9 Dec 2026 · 10:12 WAT', '86%', '41 min', 'RA-13-Passed.dc.html')]
+    rows = [('Attempt 1', False, '3 Nov 2026 · 14:47 WAT', '72%', '35 min 50 s', 'RA-14-NotPassed.dc.html'), ('Attempt 2', True, '10 Nov 2026 · 10:12 WAT', '86%', '41 min', 'RA-13-Passed.dc.html')]
     return '''<div class="ra-hi"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Attempt history</h1><p class="vd-sub">Role Assessment · Subject Matter Validator</p></div>%s</div>
 <div class="ra-st ob-in2"><div><small>Status</small><b class="ok">Passed</b></div><div><small>Attempts used</small><b>2 of 2</b></div><div><small>Highest score</small><b>86%%</b></div><div><small>Pass mark</small><b>80%%</b></div></div>
 <section class="ds-card vd-card ob-in3"><table class="ra-tb"><thead><tr><th>Attempt</th><th>Result</th><th>Submitted</th><th>Score</th><th>Time used</th><th><span class="ra-sr">Actions</span></th></tr></thead><tbody>%s</tbody></table></section>
 <div class="ob-in4">%s</div></div>''' % (
         ghost('Back to dashboard', 'D-05-Activated.dc.html', 'sm'),
         ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % (a, tagv('Passed', 'green') if ok else '<span class="ds-tag amber">Not passed</span>', d, s, t, ghost('View result', h, 'xs')) for a, ok, d, s, t, h in rows),
-        kv([('Standard version', 'SMVS-ASM 1.0'), ('Time allowed', '60 minutes'), ('Questions', '30 in nine formats'), ('Support reference', 'RA-SMV-261201-0847')]))
+        kv([('Standard version', 'SMVS-ASM 1.0'), ('Time allowed', '60 minutes'), ('Questions', '30 in nine formats'), ('Support reference', 'RA-SMV-261103-0847')]))
 
 AS = [('intro', intro()), ('failed', intro(True)), ('begin', intro() + BEGIN), ('resume', RESUME), ('used', USED),
       ('submitted', submitted()), ('submittedtu', submitted(True)), ('passed', PASSED), ('notpassed', NOTPASSED), ('history', history())]

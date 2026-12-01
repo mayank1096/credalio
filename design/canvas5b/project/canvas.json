@@ -1,0 +1,771 @@
+{
+ "v": 3,
+ "title": "Credalio · Link 5B · Validator work",
+ "attachments": {},
+ "boards": {
+  "WS-01-Video.dc.html": {
+   "x": 0,
+   "y": 140,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · video lesson + My Review · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-01-Video-Mobile.dc.html": {
+   "x": 1520,
+   "y": 140,
+   "w": 390,
+   "h": 1482,
+   "title": "Workspace · video lesson + My Review · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-02-Reading.dc.html": {
+   "x": 0,
+   "y": 1782,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · reading lesson · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-02-Reading-Mobile.dc.html": {
+   "x": 1520,
+   "y": 1782,
+   "w": 390,
+   "h": 1881,
+   "title": "Workspace · reading lesson · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-31-ReadingPage2.dc.html": {
+   "x": 0,
+   "y": 3823,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · reading, page 2 (ready to mark reviewed) · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-31-ReadingPage2-Mobile.dc.html": {
+   "x": 1520,
+   "y": 3823,
+   "w": 390,
+   "h": 1264,
+   "title": "Workspace · reading, page 2 (ready to mark reviewed) · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-03-Assessment.dc.html": {
+   "x": 0,
+   "y": 5247,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · quiz with the answer key · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-03-Assessment-Mobile.dc.html": {
+   "x": 1520,
+   "y": 5247,
+   "w": 390,
+   "h": 1743,
+   "title": "Workspace · quiz with the answer key · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-27-MarkedReviewed.dc.html": {
+   "x": 0,
+   "y": 7150,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · item marked as reviewed · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-27-MarkedReviewed-Mobile.dc.html": {
+   "x": 1520,
+   "y": 7150,
+   "w": 390,
+   "h": 1743,
+   "title": "Workspace · item marked as reviewed · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-04-ScoreLow.dc.html": {
+   "x": 0,
+   "y": 9393,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · low score, evidence required · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-04-ScoreLow-Mobile.dc.html": {
+   "x": 1520,
+   "y": 9393,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · low score, evidence required · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-05-Capture.dc.html": {
+   "x": 0,
+   "y": 10469,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · capture and attach evidence · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-05-Capture-Mobile.dc.html": {
+   "x": 1520,
+   "y": 10469,
+   "w": 390,
+   "h": 844,
+   "title": "Workspace · capture and attach evidence · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-06-FindingDone.dc.html": {
+   "x": 0,
+   "y": 11529,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · finding and evidence attached · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-06-FindingDone-Mobile.dc.html": {
+   "x": 1520,
+   "y": 11529,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · finding and evidence attached · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-30-LastQuestion.dc.html": {
+   "x": 0,
+   "y": 12605,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · last question scored · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-30-LastQuestion-Mobile.dc.html": {
+   "x": 1520,
+   "y": 12605,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · last question scored · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-07-Nova.dc.html": {
+   "x": 0,
+   "y": 14021,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Nova, lesson summary · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-07-Nova-Mobile.dc.html": {
+   "x": 1520,
+   "y": 14021,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Nova, lesson summary · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-08-NovaAnswer.dc.html": {
+   "x": 0,
+   "y": 15097,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Nova answer · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-08-NovaAnswer-Mobile.dc.html": {
+   "x": 1520,
+   "y": 15097,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Nova answer · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-09-Team.dc.html": {
+   "x": 0,
+   "y": 16173,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Discuss, team · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-09-Team-Mobile.dc.html": {
+   "x": 1520,
+   "y": 16173,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Discuss, team · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-10-Creator.dc.html": {
+   "x": 0,
+   "y": 17249,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Discuss, clarification · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-10-Creator-Mobile.dc.html": {
+   "x": 1520,
+   "y": 17249,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Discuss, clarification · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-29-CaseChat.dc.html": {
+   "x": 0,
+   "y": 18325,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Discuss, case chat · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-29-CaseChat-Mobile.dc.html": {
+   "x": 1520,
+   "y": 18325,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Discuss, case chat · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-14-EVVariant.dc.html": {
+   "x": 0,
+   "y": 19741,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Educational Validator · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-14-EVVariant-Mobile.dc.html": {
+   "x": 1520,
+   "y": 19741,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Educational Validator · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-15-AVVariant.dc.html": {
+   "x": 0,
+   "y": 20817,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · Assessment Validator · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-15-AVVariant-Mobile.dc.html": {
+   "x": 1520,
+   "y": 20817,
+   "w": 390,
+   "h": 916,
+   "title": "Workspace · Assessment Validator · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-25-SessionExpired.dc.html": {
+   "x": 0,
+   "y": 21893,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · secure session ended · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-25-SessionExpired-Mobile.dc.html": {
+   "x": 1520,
+   "y": 21893,
+   "w": 390,
+   "h": 844,
+   "title": "Workspace · secure session ended · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-26-Paused.dc.html": {
+   "x": 0,
+   "y": 22953,
+   "w": 1440,
+   "h": 900,
+   "title": "Workspace · case paused · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-26-Paused-Mobile.dc.html": {
+   "x": 1520,
+   "y": 22953,
+   "w": 390,
+   "h": 1559,
+   "title": "Workspace · case paused · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-11-Summary.dc.html": {
+   "x": 0,
+   "y": 25012,
+   "w": 1440,
+   "h": 900,
+   "title": "Review summary · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-11-Summary-Mobile.dc.html": {
+   "x": 1520,
+   "y": 25012,
+   "w": 390,
+   "h": 1661,
+   "title": "Review summary · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-12-SummaryBlocked.dc.html": {
+   "x": 0,
+   "y": 26833,
+   "w": 1440,
+   "h": 900,
+   "title": "Review summary · items missing · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-12-SummaryBlocked-Mobile.dc.html": {
+   "x": 1520,
+   "y": 26833,
+   "w": 390,
+   "h": 1502,
+   "title": "Review summary · items missing · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-13-Submitted.dc.html": {
+   "x": 0,
+   "y": 28495,
+   "w": 1440,
+   "h": 908,
+   "title": "Review submitted · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-13-Submitted-Mobile.dc.html": {
+   "x": 1520,
+   "y": 28495,
+   "w": 390,
+   "h": 884,
+   "title": "Review submitted · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-16-ReportWaiting.dc.html": {
+   "x": 0,
+   "y": 29563,
+   "w": 1440,
+   "h": 908,
+   "title": "Report · waiting for reviews · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-16-ReportWaiting-Mobile.dc.html": {
+   "x": 1520,
+   "y": 29563,
+   "w": 390,
+   "h": 844,
+   "title": "Report · waiting for reviews · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-17-Report.dc.html": {
+   "x": 0,
+   "y": 30631,
+   "w": 1440,
+   "h": 1051,
+   "title": "Validation report · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-17-Report-Mobile.dc.html": {
+   "x": 1520,
+   "y": 30631,
+   "w": 390,
+   "h": 1674,
+   "title": "Validation report · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-18-LeadSummary.dc.html": {
+   "x": 0,
+   "y": 32805,
+   "w": 1440,
+   "h": 900,
+   "title": "Case Lead · coordination summary · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-18-LeadSummary-Mobile.dc.html": {
+   "x": 1520,
+   "y": 32805,
+   "w": 390,
+   "h": 874,
+   "title": "Case Lead · coordination summary · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-19-ReleaseConfirm.dc.html": {
+   "x": 0,
+   "y": 33865,
+   "w": 1440,
+   "h": 900,
+   "title": "Case Lead · release report · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-19-ReleaseConfirm-Mobile.dc.html": {
+   "x": 1520,
+   "y": 33865,
+   "w": 390,
+   "h": 844,
+   "title": "Case Lead · release report · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-20-ReReview.dc.html": {
+   "x": 0,
+   "y": 35265,
+   "w": 1440,
+   "h": 900,
+   "title": "Re-review required · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-20-ReReview-Mobile.dc.html": {
+   "x": 1520,
+   "y": 35265,
+   "w": 390,
+   "h": 940,
+   "title": "Re-review required · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-21-ReReviewCompare.dc.html": {
+   "x": 0,
+   "y": 36365,
+   "w": 1440,
+   "h": 900,
+   "title": "Re-review · compare and rescore · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-21-ReReviewCompare-Mobile.dc.html": {
+   "x": 1520,
+   "y": 36365,
+   "w": 390,
+   "h": 1202,
+   "title": "Re-review · compare and rescore · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-22-ReSubmit.dc.html": {
+   "x": 0,
+   "y": 37727,
+   "w": 1440,
+   "h": 900,
+   "title": "Re-review summary · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-22-ReSubmit-Mobile.dc.html": {
+   "x": 1520,
+   "y": 37727,
+   "w": 390,
+   "h": 1018,
+   "title": "Re-review summary · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-23-Final.dc.html": {
+   "x": 0,
+   "y": 38905,
+   "w": 1440,
+   "h": 908,
+   "title": "Validation complete · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-23-Final-Mobile.dc.html": {
+   "x": 1520,
+   "y": 38905,
+   "w": 390,
+   "h": 844,
+   "title": "Validation complete · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-24-Update.dc.html": {
+   "x": 0,
+   "y": 39973,
+   "w": 1440,
+   "h": 900,
+   "title": "Course update review · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-24-Update-Mobile.dc.html": {
+   "x": 1520,
+   "y": 39973,
+   "w": 390,
+   "h": 1607,
+   "title": "Course update review · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-28-EvidenceVault.dc.html": {
+   "x": 0,
+   "y": 42080,
+   "w": 1440,
+   "h": 900,
+   "title": "Evidence vault · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-28-EvidenceVault-Mobile.dc.html": {
+   "x": 1520,
+   "y": 42080,
+   "w": 390,
+   "h": 1121,
+   "title": "Evidence vault · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "WS-28b-EvidenceEmpty.dc.html": {
+   "x": 0,
+   "y": 43361,
+   "w": 1440,
+   "h": 900,
+   "title": "Evidence vault · empty · Desktop",
+   "page": "main",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WS-28b-EvidenceEmpty-Mobile.dc.html": {
+   "x": 1520,
+   "y": 43361,
+   "w": 390,
+   "h": 844,
+   "title": "Evidence vault · empty · Mobile",
+   "page": "main",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-01T11:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "row-vb7-0",
+  "row-vb7-1",
+  "row-vb7-2",
+  "row-vb7-3",
+  "row-vb7-4",
+  "row-vb7-5",
+  "row-vb7-6",
+  "row-vb7-7"
+ ],
+ "notes": {
+  "row-vb7-0": {
+   "x": 0,
+   "y": 0,
+   "text": "Batch 7 · Workspace · reviewing a lesson",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-1": {
+   "x": 0,
+   "y": 9253,
+   "text": "Batch 7 · Workspace · scoring, evidence and findings",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-2": {
+   "x": 0,
+   "y": 13881,
+   "text": "Batch 7 · Workspace · Nova and Discuss",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-3": {
+   "x": 0,
+   "y": 19601,
+   "text": "Batch 7 · Workspace · other roles and states",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-4": {
+   "x": 0,
+   "y": 24872,
+   "text": "Batch 7 · Submit and the validation report",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-5": {
+   "x": 0,
+   "y": 32665,
+   "text": "Batch 7 · Case Lead",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-6": {
+   "x": 0,
+   "y": 35125,
+   "text": "Batch 7 · Re-review, final result and course updates",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  },
+  "row-vb7-7": {
+   "x": 0,
+   "y": 41940,
+   "text": "Batch 7 · Evidence vault",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "main"
+  }
+ },
+ "order": [
+  "WS-01-Video.dc.html",
+  "WS-01-Video-Mobile.dc.html",
+  "WS-02-Reading.dc.html",
+  "WS-02-Reading-Mobile.dc.html",
+  "WS-31-ReadingPage2.dc.html",
+  "WS-31-ReadingPage2-Mobile.dc.html",
+  "WS-03-Assessment.dc.html",
+  "WS-03-Assessment-Mobile.dc.html",
+  "WS-27-MarkedReviewed.dc.html",
+  "WS-27-MarkedReviewed-Mobile.dc.html",
+  "WS-04-ScoreLow.dc.html",
+  "WS-04-ScoreLow-Mobile.dc.html",
+  "WS-05-Capture.dc.html",
+  "WS-05-Capture-Mobile.dc.html",
+  "WS-06-FindingDone.dc.html",
+  "WS-06-FindingDone-Mobile.dc.html",
+  "WS-30-LastQuestion.dc.html",
+  "WS-30-LastQuestion-Mobile.dc.html",
+  "WS-07-Nova.dc.html",
+  "WS-07-Nova-Mobile.dc.html",
+  "WS-08-NovaAnswer.dc.html",
+  "WS-08-NovaAnswer-Mobile.dc.html",
+  "WS-09-Team.dc.html",
+  "WS-09-Team-Mobile.dc.html",
+  "WS-10-Creator.dc.html",
+  "WS-10-Creator-Mobile.dc.html",
+  "WS-29-CaseChat.dc.html",
+  "WS-29-CaseChat-Mobile.dc.html",
+  "WS-14-EVVariant.dc.html",
+  "WS-14-EVVariant-Mobile.dc.html",
+  "WS-15-AVVariant.dc.html",
+  "WS-15-AVVariant-Mobile.dc.html",
+  "WS-25-SessionExpired.dc.html",
+  "WS-25-SessionExpired-Mobile.dc.html",
+  "WS-26-Paused.dc.html",
+  "WS-26-Paused-Mobile.dc.html",
+  "WS-11-Summary.dc.html",
+  "WS-11-Summary-Mobile.dc.html",
+  "WS-12-SummaryBlocked.dc.html",
+  "WS-12-SummaryBlocked-Mobile.dc.html",
+  "WS-13-Submitted.dc.html",
+  "WS-13-Submitted-Mobile.dc.html",
+  "WS-16-ReportWaiting.dc.html",
+  "WS-16-ReportWaiting-Mobile.dc.html",
+  "WS-17-Report.dc.html",
+  "WS-17-Report-Mobile.dc.html",
+  "WS-18-LeadSummary.dc.html",
+  "WS-18-LeadSummary-Mobile.dc.html",
+  "WS-19-ReleaseConfirm.dc.html",
+  "WS-19-ReleaseConfirm-Mobile.dc.html",
+  "WS-20-ReReview.dc.html",
+  "WS-20-ReReview-Mobile.dc.html",
+  "WS-21-ReReviewCompare.dc.html",
+  "WS-21-ReReviewCompare-Mobile.dc.html",
+  "WS-22-ReSubmit.dc.html",
+  "WS-22-ReSubmit-Mobile.dc.html",
+  "WS-23-Final.dc.html",
+  "WS-23-Final-Mobile.dc.html",
+  "WS-24-Update.dc.html",
+  "WS-24-Update-Mobile.dc.html",
+  "WS-28-EvidenceVault.dc.html",
+  "WS-28-EvidenceVault-Mobile.dc.html",
+  "WS-28b-EvidenceEmpty.dc.html",
+  "WS-28b-EvidenceEmpty-Mobile.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "main",
+   "name": "Validator work"
+  }
+ ]
+}

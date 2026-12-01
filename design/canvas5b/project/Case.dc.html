@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator · validation case pages · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-tag .tip{margin-left:0}
+.ds-chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:border-color .2s ease,background .2s ease}
+.ds-chip:hover{border-color:#1652F0;background:#F5F8FF}
+.ds-chip .ck{display:none}
+.ds-chip.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-chip.on .ck{display:block}
+.ds-chip.sm{height:34px;padding:0 13px;font-size:13px}
+.ds-chip i{font-style:normal;font-size:12px;color:#8A93AD}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-tag.amber{background:#FFF4E0;color:#8A5A00}
+.ds-tag.line{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6EAF3}
+.ds-tag.lg{height:30px;padding:0 12px;font-size:13px}
+.ds-opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-opt:hover{border-color:#9DB8F7}
+.ds-opt.on{background:#EAF0FF;border-color:#1652F0}
+.ds-x{width:44px;height:44px;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:border-color .2s ease}
+.ds-x:hover{border-color:#1652F0}
+.ko-v.am{--k:#B97A10;--kb:#FFF4E0}
+.ko-v.cb{--k:#1652F0;--kb:#EAF0FF}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.ds-chip:focus-visible,.ds-opt:focus-visible,.ds-x:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.ko-v{--k:#0F6B45;--kb:#E7F5EE}
+.ko-emb{position:relative;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.ko-halo{position:absolute;inset:0;border-radius:50%;background:var(--kb);z-index:1}
+.ko-disc{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--k);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(11,20,51,.16)}
+.ko-tick path{stroke-dasharray:1;stroke-dashoffset:1;animation:koDraw .6s ease .3s forwards}
+@keyframes koDraw{to{stroke-dashoffset:0}}
+.cf{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:0;--k:1}
+.cf i{position:absolute;left:0;top:0;display:block;opacity:0;animation:cfPath var(--d) var(--dl) both}
+.cf b{display:block;animation:cfSway var(--sd) ease-in-out infinite alternate}
+.cf s{display:block;transform:rotate(var(--r));animation:cfFlip var(--fd) linear infinite}
+@keyframes cfPath{0%{opacity:0;transform:translate(-50%,-50%);animation-timing-function:cubic-bezier(.1,.7,.25,1)}5%{opacity:1}24%{transform:translate(calc(var(--x) * var(--k) * 1px - 50%),calc(var(--y) * 1px - 50%));animation-timing-function:cubic-bezier(.42,.08,.7,.92)}86%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * var(--k) * 1.22px - 50%),calc((var(--y) + var(--f)) * 1px))}}
+@keyframes cfSway{from{transform:translateX(calc(var(--sw) * -1)) rotate(-12deg)}to{transform:translateX(var(--sw)) rotate(12deg)}}
+@keyframes cfFlip{from{transform:rotate(var(--r)) rotate3d(var(--rx),1,0,0deg)}to{transform:rotate(var(--r)) rotate3d(var(--rx),1,0,360deg)}}
+@media (max-width: 960px){
+.ds-chip{height:36px;font-size:13.5px;padding:0 14px}
+.ds-chip.sm{height:32px;font-size:12.5px;padding:0 12px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+.cf{--k:.56}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
+.ds-x{width:40px;height:40px}
+.ko-emb{width:72px;height:72px}
+.ko-disc{width:48px;height:48px}
+.ko-disc svg{width:24px;height:24px}
+}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.ko-tick path{animation:none;stroke-dashoffset:0}}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-in{animation:obIn .5s ease both}.ob-in2{animation:obIn .5s ease .08s both}.ob-in3{animation:obIn .5s ease .16s both}.ob-in4{animation:obIn .5s ease .24s both}
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-chip{display:inline-flex;align-items:center;height:40px;padding:0 16px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-chip:hover{border-color:#1652F0;background:#F5F8FF}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-chip:focus-visible,.ds-opt:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ob-in,.ob-in2,.ob-in3,.ob-in4{animation:none}}
+@media (max-width: 960px){
+.ds-chip{height:36px;font-size:13.5px;padding:0 14px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.vf-root{min-height:100vh;background:#F7F9FD;position:relative;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.vf-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;height:68px;padding:0 28px;box-sizing:border-box;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid #E6EAF3}
+.vf-t{display:flex;flex-direction:column;min-width:0}
+.vf-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-t small{font-size:12.5px;color:#8A93AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-main{position:relative;isolation:isolate;max-width:1240px;width:100%;box-sizing:border-box;padding:28px 40px 40px 40px;margin:0 auto}
+.vf-main::before{content:'';position:absolute;z-index:-1;left:-40px;right:-40px;top:-60px;height:320px;pointer-events:none;background:radial-gradient(60% 100% at 30% 0,rgba(22,82,240,.07),transparent 70%)}
+@media (max-width: 960px){
+.vf-bar{height:60px;padding:0 14px;gap:10px}
+.vf-main{padding:20px 16px 32px 16px}
+}
+.ds-btn.sm2{height:44px;font-size:14.5px;padding-left:20px;gap:12px}
+.ds-btn.sm2 .ob-arrow{width:34px;height:34px}
+.ds-btn.xs{height:36px;padding:0 16px;font-size:13.5px;gap:0;box-shadow:0 6px 14px rgba(22,82,240,.22)}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-ghost.xs{height:36px;padding:0 14px;font-size:13.5px;border-width:1.5px}
+.ds-link.sm{font-size:13.5px}
+.vd-pul{position:relative;width:8px;height:8px;border-radius:50%;background:#1652F0}
+.vd-pul::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:vdPing 1.8s ease-out infinite}
+.vd-pul.am{background:#D68C14}
+@keyframes vdPing{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;color:#1652F0}
+.vd-ic.ok{background:#E7F5EE;color:#0F6B45}
+.vd-ic.am{background:#FFF4E0;color:#B0730A}
+.vd-ic.gy{background:#F1F3F8;color:#8A93AD}
+.vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
+.vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
+.vd-card{padding:24px 26px 24px 26px;margin-bottom:20px}
+.vd-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.vd-ch h3{margin:0;display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.vd-ring{position:relative;flex-shrink:0}
+.vd-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vd-ring-t{fill:none;stroke:#EEF2FB;stroke-width:10}
+.vd-ring-f{fill:none;stroke-width:10;stroke-linecap:round;stroke-dashoffset:var(--off);animation:ringIn 1.4s cubic-bezier(.3,.8,.3,1) .2s both}
+@keyframes ringIn{from{stroke-dashoffset:326.7}}
+.vd-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vd-ring-c b{font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.vd-ring-c small{font-size:12.5px;color:#8A93AD;margin-top:4px}
+@media (max-width: 960px){
+.vd-h1{font-size:26px}
+.vd-sub{font-size:14.5px;margin-top:8px}
+.vd-card{padding:20px 18px}
+.vd-ring{width:104px !important;height:104px !important}
+.vd-ring-c b{font-size:22px}
+}
+@media (prefers-reduced-motion: reduce){
+.vd-ring-f{animation:none}
+.vd-pul::after{animation:none}
+}
+.vd-pul.gy{background:#8A93AD}
+@media (max-width: 960px){
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+}
+@media (max-width: 960px){
+.vf-bar .ds-ghost.sm{height:40px;padding:0 14px}
+}
+.vf-main:has(.id-out){min-height:calc(100vh - 68px);box-sizing:border-box}
+.id-out{position:relative;z-index:2;max-width:620px;margin:20px auto 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.id-out .vd-h1{font-size:34px}
+.id-out .vd-sub{margin:0}
+.ko-v.cb .ko-disc{background:#1652F0}
+.ko-v.am .ko-disc{background:#FFF1D6;color:#B0730A}
+.id-oc{width:100%;margin-top:10px;text-align:left}
+.id-cta{margin-top:12px}
+.id-links{display:flex;gap:22px;margin:4px 0 0 0;font-size:13.5px}
+.id-links a{color:#5B6582;font-weight:500;text-decoration:none}
+.id-links a:hover{color:#1652F0}
+.vf-root:has(.id-out) .vf-main{position:static}
+@media (max-width: 960px){
+.id-out{align-items:flex-start;text-align:left;margin-top:8px}
+.id-out .vd-h1{font-size:26px}
+.id-cta{width:100%}
+.id-cta .ds-btn{width:100%;justify-content:space-between}
+}
+.ko-v.gy .ko-disc{background:#EEF0F5;color:#5B6582}
+.ds-opt.ok{border-color:#0F6B45;background:#F4FBF7}
+.vo-cbx{width:24px;height:24px;border-radius:7px;border:1.5px solid #CBD3E6;display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex-shrink:0;box-sizing:border-box}
+.vo-cbx svg{display:none}
+.ds-opt.on .vo-cbx,.ds-opt.ok .vo-cbx{background:#0F6B45;border-color:#0F6B45}
+.ds-opt.on .vo-cbx{background:#1652F0;border-color:#1652F0}
+.ds-opt.on .vo-cbx svg,.ds-opt.ok .vo-cbx svg{display:block}
+.ev-dis{background:#EAF0FF !important;color:#8A93AD !important;cursor:not-allowed;box-shadow:none}
+.id-out > :not(.ko-emb){position:relative;z-index:3}
+.ra-dlg{position:fixed;left:50%;top:50%;z-index:41;width:460px;max-width:calc(100vw - 32px);box-sizing:border-box;transform:translate(-50%,-50%);padding:28px 28px 24px 28px;border-radius:24px;background:#FFFFFF;box-shadow:0 40px 80px -30px rgba(11,20,51,.55);text-align:center;display:flex;flex-direction:column;align-items:center;animation:raDlg .4s cubic-bezier(.2,.9,.3,1.1) both}
+.ra-di{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ra-di.cb{background:#EAF0FF;color:#1652F0}
+.ra-di.am{background:#FFF1D6;color:#B0730A}
+.ra-di.gy{background:#F1F3F8;color:#3A4566}
+.ra-dlg h2{margin:0 0 8px 0;font-size:22px;font-weight:600;letter-spacing:-0.01em}
+.ra-dlg p{margin:0;font-size:15px;line-height:1.55;color:#4A5578}
+.ra-tu{width:100%;margin-top:18px;padding:14px;border-radius:14px;background:#F7F9FD;display:flex;flex-direction:column;gap:2px}
+.ra-tu b{font-size:20px;font-weight:600}
+.ra-tu small{font-size:13px;color:#5B6582}
+.ra-da{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px;width:100%}
+.ra-da .ds-ghost.sm{height:44px}
+.ra-out{max-width:640px}
+.ra-out .id-oc{display:flex;flex-direction:column;gap:14px}
+.ra-sc2{display:flex;align-items:center;gap:24px;padding:18px 22px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.ra-sci{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ra-sci > div{display:flex;flex-direction:column;gap:2px}
+.ra-sci small{font-size:12.5px;color:#5B6582}
+.ra-sci b{font-size:18px;font-weight:600}
+.ra-hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ra-hrow .vd-sub{margin:4px 0 0 0}
+.ra-tb{width:100%;border-collapse:collapse;font-size:14px}
+.ra-tb th,.ra-tb td{padding:12px 10px;text-align:left;border-bottom:1px solid #F0F2F8}
+.ra-tb thead th{font-size:12px;font-weight:500;color:#8A93AD;border-bottom:1.5px solid #E6EAF3}
+.ra-tb tbody th{font-weight:600}
+.ra-tb tbody tr:last-child > *{border-bottom:0}
+.ra-tb td:last-child{text-align:right}
+.ra-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width: 960px){
+.ra-dlg{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;transform:none;border-radius:24px 24px 0 0;padding:26px 18px 20px 18px;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1) both}
+.ra-da{flex-direction:column-reverse}
+.ra-da > *{width:100%;box-sizing:border-box;justify-content:center}
+.ra-da .ds-btn{justify-content:space-between}
+.ra-sc2{flex-direction:column;gap:14px;padding:18px}
+.ra-sci{width:100%}
+.ra-hrow{flex-direction:column;align-items:flex-start}
+.ra-tb thead{display:none}
+.ra-tb tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #F0F2F8}
+.ra-tb tbody tr:last-child{border-bottom:0}
+.ra-tb th,.ra-tb td{padding:0;border:0}
+.ra-tb td:last-child{grid-column:1 / -1;text-align:left;margin-top:6px}
+}
+@media (prefers-reduced-motion: reduce){.ra-dlg{animation:none}}
+.ra-scrim{position:fixed;inset:0;z-index:40;background:rgba(11,20,51,.42);backdrop-filter:blur(2px);animation:raFd .3s ease both}
+@keyframes raFd{from{opacity:0}}
+@keyframes raDlg{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}
+@media (prefers-reduced-motion: reduce){.ra-scrim{animation:none}}
+.ko-v.gy{--k:#5B6582;--kb:#F1F3F8}
+.ws-av{width:30px;height:30px;flex-shrink:0;border-radius:50%;object-fit:cover}
+span.ws-av{display:flex;align-items:center;justify-content:center;background:#FFF1D6;color:#8A5A08;font-size:11px;font-weight:600}
+.ws-sum{max-width:1120px;margin:0 auto}
+.ws-sum.sm{max-width:760px}
+.ws-sg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.ws-sg .vd-card{margin:0}
+.ws-sl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ws-sl > li{padding:14px 0}
+.ws-sl > li + li{border-top:1.5px solid #F0F2F8}
+.ws-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ws-sh .vd-k{width:78px}
+.ws-sh b{flex:1;font-size:15px;font-weight:600}
+.ws-scr{display:inline-flex;align-items:baseline;gap:2px;height:28px;padding:0 10px;border-radius:999px;background:#EAF0FF;color:#0E3BB8;font-size:12px;font-weight:500;align-items:center}
+.ws-scr b{font-size:14px;font-weight:600}
+.ws-scr.lo{background:#FFF1D6;color:#8A5A08}
+.ws-scr svg{margin-right:3px}
+.ws-sf{margin:8px 0 0 88px;font-size:14px;line-height:1.5;color:#24304F}
+.ws-sf .vd-k{display:block;margin-bottom:2px}
+.ws-sf.none{color:#8A93AD;font-size:13px}
+.ws-sf.miss{display:flex;align-items:center;gap:6px;color:#8A5A08;font-size:13px}
+.ws-sa{position:sticky;top:92px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:22px}
+.ws-sst{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.ws-sst div{display:flex;flex-direction:column;padding:10px 6px;border-radius:12px;background:#F7F9FD}
+.ws-sst small{font-size:11.5px;color:#5B6582}
+.ws-sst b{font-size:16px;font-weight:600}
+.ws-ck{width:100%;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ws-ck li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.4;color:#0F6B45}
+.ws-ck li svg{flex-shrink:0;width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#E7F5EE}
+.ws-ck li.x{color:#8A5A08}
+.ws-ck li.x svg{background:#FFF1D6}
+.ws-ck li span{color:#0B1433}
+.ws-conf{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:14px;font-size:13.5px;line-height:1.4;text-align:left;width:100%;box-sizing:border-box}
+.ws-sa > .ds-btn,.ws-sa > .ds-ghost{width:100%;box-sizing:border-box;justify-content:space-between}
+.ws-sa > .ds-ghost{justify-content:center}
+.ws-sn{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:#8A93AD}
+.ws-t3{list-style:none;margin:0;padding:6px 18px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3;text-align:left}
+.ws-t3 li{display:flex;align-items:center;gap:12px;padding:10px 0}
+.ws-t3 li + li{border-top:1px solid #F0F2F8}
+.ws-t3 li div{flex:1;display:flex;flex-direction:column}
+.ws-t3 .ws-av{width:36px;height:36px}
+.ws-t3 b{font-size:14px;font-weight:600}
+.ws-t3 small{font-size:12.5px;color:#5B6582}
+.ws-rep{max-width:1040px;margin:0 auto}
+.ws-rep .vd-card{margin:0 0 20px 0}
+.ws-acts{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.ws-out{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:22px;margin-bottom:20px}
+.ws-out.am{background:linear-gradient(90deg,#FFF8E8,#FFFFFF);border-color:#F4D98E}
+.ws-out div{display:flex;flex-direction:column;gap:2px}
+.ws-out b{font-size:22px;font-weight:600}
+.ws-out small{font-size:14px;color:#4A5578}
+.ws-s3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left}
+.ws-s3 > div{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:#F7F9FD}
+.ws-s3 small{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#5B6582}
+.ws-s3 b{font-size:24px;font-weight:600}
+.ws-s3 b span{font-size:14px;color:#8A93AD;font-weight:500}
+.ws-s3 .cmb{background:#EAF0FF}
+.ws-s3 .cmb b{color:#0E3BB8}
+.ws-sb{display:block;height:5px;border-radius:5px;background:#E6EAF3;overflow:hidden}
+.ws-sb i{display:block;height:100%;background:#1652F0;border-radius:5px}
+.ws-fbl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ws-fbl > li{padding:14px 0}
+.ws-fbl > li + li{border-top:1.5px solid #F0F2F8}
+.ws-fbl ul{list-style:none;margin:8px 0 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ws-fbl ul li{display:flex;align-items:center;gap:12px}
+.ws-fbl p{flex:1;margin:0;font-size:14.5px;line-height:1.5}
+.ws-rt{flex-shrink:0;width:44px;height:26px;border-radius:8px;background:#F1F3F8;font-size:11.5px;font-weight:600;color:#3A4566;display:flex;align-items:center;justify-content:center}
+.ws-l3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.ws-l3 .vd-card{margin:0}
+.ws-big{font-size:20px;font-weight:600}
+.ws-big.ok{color:#0F6B45}
+.ws-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ws-tl li{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.ws-tl svg{flex-shrink:0;width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#E7F5EE;color:#0F6B45}
+.ws-cf2{margin:0 0 10px 0;font-size:14px;line-height:1.5;color:#3A4566}
+.ws-rs2{list-style:none;margin:0;padding:0}
+.ws-rs2 li{display:flex;align-items:center;gap:12px;padding:12px 0}
+.ws-rs2 li + li{border-top:1px solid #F0F2F8}
+.ws-rs2 .vd-k{width:78px}
+.ws-rs2 b{flex:1;font-size:14.5px;font-weight:500}
+.ws-chg{display:inline-flex;align-items:center;gap:6px}
+.ws-chg i{font-style:normal;color:#8A93AD}
+.ws-chg em{font-style:normal;margin-left:6px;width:84px;font-size:12px;font-weight:500;color:#0F6B45}
+.ws-chg.same em{color:#8A93AD}
+.ws-tot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:14px;border-top:1.5px solid #E6EAF3}
+.ws-tot span{font-size:14px;font-weight:500}
+.ws-tot b{font-size:24px;font-weight:600}
+.ws-tot b i{font-style:normal;color:#8A93AD;margin:0 4px}
+.ws-tot small{font-size:14px;color:#8A93AD}
+.ws-sum .ws-acts{margin-top:16px;justify-content:space-between}
+.ws-sum .ws-acts .ws-conf{width:auto;flex:1}
+.ws-nx{list-style:none;margin:14px 0 0 0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ws-nx li{display:flex;align-items:center;gap:10px;font-size:14px;color:#3A4566}
+.ws-nx svg{flex-shrink:0;width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#E7F5EE;color:#0F6B45}
+.ws-vlt{max-width:1120px;margin:0 auto}
+.ws-vf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ws-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ws-vc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#5B6582}
+.ws-vc b{color:#0B1433;font-weight:600}
+.ws-vc b.am{color:#B0730A}
+.ws-vt{padding:8px 18px;border-radius:22px}
+.ws-vt th[scope="row"]{display:flex;align-items:center;gap:10px}
+.ws-vt th[scope="row"] span:last-child,.ws-vt td{vertical-align:middle}
+.ws-vt th[scope="row"] > span:last-child{display:flex;flex-direction:column}
+.ws-vt small{display:block;font-size:12px;font-weight:400;color:#5B6582}
+.ws-vt td b{font-weight:500}
+.ws-vi{width:32px;height:32px;flex-shrink:0;border-radius:10px;background:#EAF0FF;color:#1652F0;display:flex;align-items:center;justify-content:center}
+.ws-who2{font-size:13px;color:#3A4566}
+.ws-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 24px;border-radius:22px;text-align:center}
+.ws-ei{width:64px;height:64px;border-radius:20px;background:#EAF0FF;color:#1652F0;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.ws-empty b{font-size:18px;font-weight:600}
+.ws-empty p{margin:0 0 8px 0;max-width:420px;font-size:14.5px;line-height:1.55;color:#4A5578}
+@media (max-width: 960px){
+.ws-sg,.ws-l3{grid-template-columns:minmax(0,1fr)}
+.ws-sa{position:static}
+.ws-sf{margin-left:0}
+.ws-sh .vd-k{width:auto;flex-basis:100%}
+.ws-s3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ws-out{flex-direction:column;align-items:flex-start}
+.ws-fbl ul li{flex-wrap:wrap}
+.ws-rs2 li{flex-wrap:wrap}
+.ws-rs2 .vd-k{width:auto;flex-basis:100%}
+.ws-acts{flex-direction:column-reverse;align-items:stretch}
+.ws-acts .ds-btn,.ws-acts .ev-dis{justify-content:space-between}
+.ws-acts .ds-ghost{justify-content:center}
+.ws-vt{padding:4px 14px}
+.ws-vt .ra-tb td:last-child{text-align:left}
+.ws-vt th[scope="row"]{grid-column:1 / -1}
+}
+a.ds-chip{text-decoration:none}
+.ds-chip.on{border-color:#1652F0;background:#EAF0FF;color:#0E3BB8}
+.vf-main:has(.ra-scrim){isolation:auto}
+.ra-tu{box-sizing:border-box}
+.ws-nw{white-space:nowrap}
+.ws-dd{display:inline-flex;align-items:center;gap:10px;margin-left:auto;padding:10px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid #F4D98E;color:#8A5A08;flex-shrink:0}
+.ws-dd > span{display:flex;flex-direction:column;font-size:12px}
+.ws-dd b{font-size:15px;color:#0B1433}
+.ws-out > div{flex:1}
+.ws-rt{width:auto;padding:0 10px;min-width:72px}
+.ws-fcard{padding:18px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.ws-a2{display:flex;align-items:center;gap:10px}
+.ws-wn{display:flex;align-items:center;gap:8px;margin:12px 0 0 0;font-size:13px;line-height:1.45;color:#5B6582;text-align:left}
+.ws-wn svg{flex-shrink:0}
+@media (max-width: 960px){
+.ws-dd{margin-left:0}
+.ws-a2{width:100%;flex-direction:column-reverse;align-items:stretch}
+.ws-a2 .ds-btn{justify-content:space-between}
+.ws-a2 .ds-ghost{justify-content:center}
+}
+</style>
+</helmet>
+<div class="vf-root {{rootCls}}">
+<header class="vf-bar"><a class="ds-x sm" href="#" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div class="vf-t"><b>Financial Management for Small Business Owners</b><small>{{cSub}}</small></div><span style="flex-grow: 1"></span></header>
+
+<main class="vf-main tn-{{tone}}">
+<sc-if value="{{c_summary}}" hint-placeholder-val="{{ true }}"><div class="ws-sum"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Review your findings</h1><p class="vd-sub">Check your scores and recommendations before you submit.</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready to submit</span></div>
+<div class="ws-sg"><section class="ds-card vd-card ob-in2"><div class="vd-ch"><h3>Subject quality review</h3><span class="vd-k">Course v1.0</span></div><ol class="ws-sl"><li><div class="ws-sh"><span class="vd-k">Question 1</span><b>Is the content accurate?</b><span class="ds-tag amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Critical</span><span class="ws-scr lo"><b>1</b>/4</span><a class="ds-link sm" href="WS-06-FindingDone.dc.html">Edit</a></div><p class="ws-sf"><span class="vd-k">Chapter 1 · Lesson 1.3 · 06:32</span>At 06:32 the lesson records the full monthly loan repayment as an operating expense. Only the interest is an expense; the principal reduces the loan balance. Re-record the segment and correct the worked example so profit isn’t understated.</p></li><li><div class="ws-sh"><span class="vd-k">Question 2</span><b>Is the subject sufficiently covered?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="WS-03-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 3</span><b>Is the information relevant and current?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="WS-03-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 4</span><b>Are examples and applications correct?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="WS-03-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 5</span><b>Does the content avoid serious subject errors?</b><span class="ws-scr lo"><b>2</b>/4</span><a class="ds-link sm" href="WS-30-LastQuestion.dc.html">Edit</a></div><p class="ws-sf"><span class="vd-k">Chapter 2 · Lesson 2.2 · 04:20</span>Lesson 2.2 needs a worked three-month example before the final assessment asks for one.</p></li></ol></section>
+<aside class="ds-card ws-sa ob-in3"><div class="vd-ring" style="width: 112px; height: 112px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wsr12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#wsr12)" style="stroke-dasharray: 326.7; --off: 130.7"></circle></svg><span class="vd-ring-c"><b>12/20</b><small>role score</small></span></div><div class="ws-sst"><div><small>Scored</small><b>5 of 5</b></div><div><small>Findings</small><b>2</b></div><div><small>Critical</small><b>1</b></div></div>
+<ul class="ws-ck"><li class=""><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>All five questions scored</span></li><li class=""><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Every score of <span class="ws-nw">0–2</span> has evidence and a correction</span></li><li class=""><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Critical issues justified</span></li></ul><span class="ds-opt on ws-conf" role="checkbox" aria-checked="true" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span>I confirm this review reflects course version v1.0.</span></span><a class="ds-btn" href="WS-13-Submitted.dc.html"><span>Submit review</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><a class="ds-ghost sm" href="WS-30-LastQuestion.dc.html">Back to review</a>
+<p class="ws-sn"><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Once submitted, your review is read-only unless it’s reopened for re-review.</span></span> Read-only after you submit</p></aside></div></div></sc-if><sc-if value="{{c_blocked}}" hint-placeholder-val="{{ false }}"><div class="ws-sum"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Review your findings</h1><p class="vd-sub">Check your scores and recommendations before you submit.</p></div><span class="ds-tag amber lg">Incomplete</span></div>
+<div class="ws-sg"><section class="ds-card vd-card ob-in2"><div class="vd-ch"><h3>Subject quality review</h3><span class="vd-k">Course v1.0</span></div><ol class="ws-sl"><li><div class="ws-sh"><span class="vd-k">Question 1</span><b>Is the content accurate?</b><span class="ws-scr lo"><b>1</b>/4</span><a class="ds-link sm" href="WS-06-FindingDone.dc.html">Edit</a></div><p class="ws-sf miss"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Scored 1, so it needs a finding and evidence</p></li><li><div class="ws-sh"><span class="vd-k">Question 2</span><b>Is the subject sufficiently covered?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="WS-03-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 3</span><b>Is the information relevant and current?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="WS-03-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 4</span><b>Are examples and applications correct?</b><span class="ws-scr"><b>3</b>/4</span><a class="ds-link sm" href="WS-03-Assessment.dc.html">Edit</a></div><p class="ws-sf none">No finding · meets the standard</p></li><li><div class="ws-sh"><span class="vd-k">Question 5</span><b>Does the content avoid serious subject errors?</b><span class="ws-scr"><b>–</b>/4</span><a class="ds-link sm" href="WS-30-LastQuestion.dc.html">Edit</a></div><p class="ws-sf none">Not scored yet</p></li></ol></section>
+<aside class="ds-card ws-sa ob-in3"><div class="vd-ring" style="width: 112px; height: 112px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wsr10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#wsr10)" style="stroke-dasharray: 326.7; --off: 163.4"></circle></svg><span class="vd-ring-c"><b>10/20</b><small>role score</small></span></div><div class="ws-sst"><div><small>Scored</small><b>4 of 5</b></div><div><small>Findings</small><b>0</b></div><div><small>Critical</small><b>0</b></div></div>
+<ul class="ws-ck"><li class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>All five questions scored</span></li><li class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Every score of <span class="ws-nw">0–2</span> has evidence and a correction</span></li><li class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><span>Critical issues justified</span></li></ul><a class="ds-ghost sm ws-fix" href="WS-30-LastQuestion.dc.html">Fix in review</a><span class="ds-opt ws-conf" role="checkbox" aria-checked="false" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span>I confirm this review reflects course version v1.0.</span></span><span class="ds-btn ev-dis" aria-disabled="true"><span>Submit review</span></span>
+<p class="ws-sn"><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Once submitted, your review is read-only unless it’s reopened for re-review.</span></span> Read-only after you submit</p></aside></div></div></sc-if><sc-if value="{{c_submitted}}" hint-placeholder-val="{{ false }}"><div class="id-out ra-out ob-in"><div class="ko-emb ko-v" aria-hidden="true"><span class="cf" aria-hidden="true"><i style="--x:271;--y:-84;--f:438;--d:2.82s;--dl:0.34s;--sw:12px;--sd:0.81s;--fd:0.62s;--rx:-0.39;--r:-57deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:61;--y:-94;--f:453;--d:3.38s;--dl:0.38s;--sw:14px;--sd:0.48s;--fd:0.58s;--rx:0.76;--r:73deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:177;--y:-104;--f:399;--d:2.88s;--dl:0.27s;--sw:6px;--sd:0.49s;--fd:1.04s;--rx:-0.19;--r:61deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:132;--y:-105;--f:408;--d:2.68s;--dl:0.43s;--sw:10px;--sd:0.83s;--fd:0.84s;--rx:0.92;--r:-80deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-185;--y:-22;--f:478;--d:3.08s;--dl:0.20s;--sw:12px;--sd:0.80s;--fd:0.75s;--rx:-0.83;--r:5deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:297;--y:-43;--f:404;--d:2.72s;--dl:0.20s;--sw:13px;--sd:0.53s;--fd:0.97s;--rx:-0.11;--r:-32deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#AFC1F5"></s></b></i><i style="--x:-67;--y:-11;--f:466;--d:3.77s;--dl:0.37s;--sw:15px;--sd:0.46s;--fd:0.69s;--rx:0.99;--r:74deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-293;--y:-129;--f:380;--d:3.33s;--dl:0.45s;--sw:9px;--sd:0.48s;--fd:0.71s;--rx:0.27;--r:-77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-82;--y:-86;--f:428;--d:3.29s;--dl:0.46s;--sw:7px;--sd:0.52s;--fd:1.23s;--rx:0.64;--r:-17deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-218;--y:-61;--f:448;--d:3.07s;--dl:0.33s;--sw:6px;--sd:0.47s;--fd:0.63s;--rx:0.02;--r:-15deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:153;--y:-95;--f:470;--d:3.19s;--dl:0.35s;--sw:15px;--sd:0.89s;--fd:0.64s;--rx:-0.04;--r:77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-140;--y:-21;--f:381;--d:2.92s;--dl:0.32s;--sw:6px;--sd:0.53s;--fd:0.83s;--rx:0.14;--r:-47deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-88;--y:-25;--f:445;--d:3.43s;--dl:0.37s;--sw:7px;--sd:0.47s;--fd:0.56s;--rx:0.82;--r:-1deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-306;--y:-60;--f:453;--d:2.98s;--dl:0.50s;--sw:6px;--sd:0.70s;--fd:1.10s;--rx:0.80;--r:-47deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-94;--y:-54;--f:467;--d:3.10s;--dl:0.43s;--sw:14px;--sd:0.71s;--fd:1.02s;--rx:-0.24;--r:69deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:69;--y:-138;--f:479;--d:3.66s;--dl:0.41s;--sw:9px;--sd:0.78s;--fd:0.99s;--rx:-0.12;--r:58deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-121;--y:-137;--f:475;--d:2.74s;--dl:0.43s;--sw:12px;--sd:0.67s;--fd:1.22s;--rx:-0.26;--r:-44deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-100;--y:-19;--f:404;--d:3.09s;--dl:0.26s;--sw:12px;--sd:0.81s;--fd:1.12s;--rx:-0.60;--r:-26deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-179;--y:-21;--f:393;--d:3.02s;--dl:0.47s;--sw:6px;--sd:0.48s;--fd:1.29s;--rx:0.64;--r:-52deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:211;--y:-96;--f:447;--d:3.46s;--dl:0.45s;--sw:12px;--sd:0.59s;--fd:1.17s;--rx:-0.44;--r:75deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:114;--y:-110;--f:444;--d:3.28s;--dl:0.39s;--sw:10px;--sd:0.54s;--fd:1.13s;--rx:-0.47;--r:-44deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:309;--y:-133;--f:433;--d:3.37s;--dl:0.30s;--sw:6px;--sd:0.54s;--fd:1.17s;--rx:-0.49;--r:-78deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-175;--y:-40;--f:474;--d:3.20s;--dl:0.50s;--sw:7px;--sd:0.83s;--fd:1.07s;--rx:-0.55;--r:25deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-236;--y:-86;--f:470;--d:3.05s;--dl:0.36s;--sw:14px;--sd:0.81s;--fd:1.26s;--rx:-0.07;--r:-28deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:142;--y:-35;--f:451;--d:2.86s;--dl:0.47s;--sw:15px;--sd:0.89s;--fd:0.95s;--rx:0.58;--r:2deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#0F6B45"></s></b></i><i style="--x:262;--y:-30;--f:388;--d:3.13s;--dl:0.36s;--sw:13px;--sd:0.67s;--fd:0.57s;--rx:0.62;--r:-64deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:191;--y:-125;--f:458;--d:2.77s;--dl:0.23s;--sw:11px;--sd:0.78s;--fd:1.18s;--rx:0.38;--r:46deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:165;--y:-88;--f:463;--d:3.27s;--dl:0.23s;--sw:11px;--sd:0.86s;--fd:0.74s;--rx:0.34;--r:76deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-125;--y:-130;--f:407;--d:3.20s;--dl:0.31s;--sw:7px;--sd:0.45s;--fd:0.83s;--rx:0.08;--r:-69deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-241;--y:-136;--f:473;--d:3.15s;--dl:0.47s;--sw:14px;--sd:0.63s;--fd:0.73s;--rx:-0.01;--r:6deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#1652F0"></s></b></i><i style="--x:256;--y:-19;--f:432;--d:2.73s;--dl:0.31s;--sw:6px;--sd:0.57s;--fd:1.08s;--rx:0.95;--r:-71deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-220;--y:-148;--f:452;--d:2.89s;--dl:0.34s;--sw:10px;--sd:0.71s;--fd:1.19s;--rx:0.25;--r:-30deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-305;--y:-61;--f:441;--d:3.25s;--dl:0.46s;--sw:11px;--sd:0.55s;--fd:0.71s;--rx:0.09;--r:70deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#AFC1F5"></s></b></i><i style="--x:-171;--y:-46;--f:470;--d:2.98s;--dl:0.28s;--sw:15px;--sd:0.55s;--fd:1.30s;--rx:0.78;--r:-46deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i></span><span class="ko-halo"></span><span class="ko-disc"><svg class="ko-tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1"></path></svg></span></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Submitted</span><h1 class="vd-h1">Review submitted</h1><p class="vd-sub">Thank you. We’ll notify you when the next step is ready, so you don’t need to wait here.</p><div class="id-oc"><div class="ra-sc2"><div class="vd-ring" style="width: 112px; height: 112px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#wss)" style="stroke-dasharray: 326.7; --off: 130.7"></circle></svg><span class="vd-ring-c"><b>12/20</b><small>your score</small></span></div><div class="ra-sci"><div><small>Role</small><b>Subject Matter</b></div><div><small>Findings</small><b>2 · 1 critical</b></div><div><small>Team</small><b>2 of 3 in</b></div></div></div><ul class="ws-t3"><li class="d"><img class="ws-av" src="/_blob/4396328a7b50d5fdf7a77a4a39b07c98" alt=""><div><b>Educational</b><small>Grace Bello · Case Lead</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Submitted</span></li><li class="d"><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Subject Matter</b><small>Ada Ononuju · you</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Submitted</span></li><li class="w"><img class="ws-av" src="/_blob/00574e35628b47dfe13dbd8123911f93" alt=""><div><b>Assessment</b><small>Femi Adeyemi</small></div><span class="ds-tag line">Not submitted</span></li></ul></div><div class="id-cta"><a class="ds-btn" href="#"><span>Back to My Validations</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="WS-16-ReportWaiting.dc.html">See report status</a></p></div></sc-if><sc-if value="{{c_waiting}}" hint-placeholder-val="{{ false }}"><div class="id-out ra-out ob-in"><div class="ko-emb ko-v gy" aria-hidden="true"><span class="ko-halo"></span><span class="ko-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></div><span class="ds-tag line lg"><i class="vd-pul gy"></i>Waiting for 1 review</span><h1 class="vd-h1">Validation report</h1><p class="vd-sub">The report is generated when all three reviews are in. We’ll notify you when it’s ready.</p><div class="id-oc"><ul class="ws-t3"><li class="d"><img class="ws-av" src="/_blob/4396328a7b50d5fdf7a77a4a39b07c98" alt=""><div><b>Educational</b><small>Grace Bello · Case Lead</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Submitted</span></li><li class="d"><img class="ws-av" src="/_blob/4bf190356e410ee8a8f5600ff05ca1a3" alt=""><div><b>Subject Matter</b><small>Ada Ononuju · you</small></div><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Submitted</span></li><li class="w"><img class="ws-av" src="/_blob/00574e35628b47dfe13dbd8123911f93" alt=""><div><b>Assessment</b><small>Femi Adeyemi</small></div><span class="ds-tag line">Not submitted</span></li></ul><p class="as-fn ws-wn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Other validators’ scores stay hidden until every review is in. The Assessment review is due 28 Nov.</p></div><div class="id-cta"><a class="ds-btn" href="#"><span>Back to My Validations</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="WS-28-EvidenceVault.dc.html">Your evidence</a></p></div></sc-if><sc-if value="{{c_report}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Validation report</h1><p class="vd-sub">Financial Management for Small Business Owners · v1.0 · released to the creator on 23 Nov</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Report released</span></div>
+<section class="ds-card ws-out am ob-in2"><span class="vd-ic am"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg></span><div><span class="vd-k">Consolidated outcome</span><b>Corrections required</b><small>2 critical issues must be resolved. A high average never overrides a critical issue.</small></div><span class="ws-dd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Corrections due<b>7 Dec 2026</b></span></span></section>
+<section class="ds-card vd-card ob-in3"><div class="ws-s3"><div><small>Educational</small><b>17<span>/20</span></b><i class="ws-sb"><i style="width: 85%"></i></i></div><div><small>Subject Matter</small><b>12<span>/20</span></b><i class="ws-sb"><i style="width: 60%"></i></i></div><div><small>Assessment</small><b>13<span>/20</span></b><i class="ws-sb"><i style="width: 65%"></i></i></div><div class="cmb"><small>Combined <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Equal weight for the three roles. The badge is decided after approval under the CEI rules.</span></span></small><b>70.0%</b></div></div></section>
+<section class="ds-card vd-card ob-in3"><div class="vd-ch"><h3>Findings by lesson&nbsp;·&nbsp;5</h3><span class="vd-k">One list for the creator <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Creators see one list grouped by lesson, not three separate reports.</span></span></span></div><ol class="ws-fbl"><li><span class="vd-k">Chapter 1 · Lesson 1.3 · Tracking expenses</span><ul><li><span class="ws-rt">Subject</span><p>Loan principal recorded as an expense at 06:32; re-record and fix the worked example.</p><span class="ds-tag amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Critical</span></li><li><span class="ws-rt">Learning</span><p>Add a sorting exercise so learners practise categorising expenses (LO2).</p></li></ul></li><li><span class="vd-k">Chapter 1 · Quiz 1 · Question 4</span><ul><li><span class="ws-rt">Assessment</span><p>Answer key marks C ($1,250); the correct answer is B ($250).</p><span class="ds-tag amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Critical</span></li></ul></li><li><span class="vd-k">Chapter 2 · Practice task · cash-flow table</span><ul><li><span class="ws-rt">Assessment</span><p>Add a marking rubric covering income, outflows, timing and balance.</p></li></ul></li><li><span class="vd-k">Chapter 2 · Lesson 2.2 · Forecasting three months</span><ul><li><span class="ws-rt">Subject</span><p>Add a worked three-month example before the final assessment asks for one.</p></li></ul></li></ol></section>
+<div class="ws-acts ob-in4"><a class="ds-ghost sm" href="WS-28-EvidenceVault.dc.html">Your evidence</a><a class="ds-btn" href="#"><span>Back to My Validations</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{c_lead}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Coordination summary</h1><p class="vd-sub">You’re the Case Lead: you coordinate readiness, you don’t change other validators’ scores.</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready to release</span></div>
+<div class="ws-l3 ob-in2"><section class="ds-card vd-card"><div class="vd-ch"><h3>Reviews complete</h3><b class="ws-big">3 of 3</b></div><ul class="ws-tl"><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Educational · submitted 22 Nov</span></li><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Subject Matter · submitted 22 Nov</span></li><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Assessment · submitted 23 Nov</span></li></ul></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Conflicting findings</h3><b class="ws-big ok">0 open</b></div><p class="ws-cf2">Quiz 1 question 4 was discussed in the team chat and agreed (Subject Matter and Assessment).</p><span class="ds-tag line">SMV-01 · Lesson 1.3 ↔ AV-02 · Quiz 1 Q4</span></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Report ready?</h3><b class="ws-big ok">Yes</b></div><p class="ws-cf2">Outcome: <b>Corrections required</b>, with 2 critical issues and 5 findings grouped by lesson.</p></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="WS-17-Report.dc.html">Preview the report</a><a class="ds-btn" href="WS-19-ReleaseConfirm.dc.html"><span>Release report to creator</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{c_release}}" hint-placeholder-val="{{ false }}"><div class="ws-rep"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Coordination summary</h1><p class="vd-sub">You’re the Case Lead: you coordinate readiness, you don’t change other validators’ scores.</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready to release</span></div>
+<div class="ws-l3 ob-in2"><section class="ds-card vd-card"><div class="vd-ch"><h3>Reviews complete</h3><b class="ws-big">3 of 3</b></div><ul class="ws-tl"><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Educational · submitted 22 Nov</span></li><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Subject Matter · submitted 22 Nov</span></li><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Assessment · submitted 23 Nov</span></li></ul></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Conflicting findings</h3><b class="ws-big ok">0 open</b></div><p class="ws-cf2">Quiz 1 question 4 was discussed in the team chat and agreed (Subject Matter and Assessment).</p><span class="ds-tag line">SMV-01 · Lesson 1.3 ↔ AV-02 · Quiz 1 Q4</span></section>
+<section class="ds-card vd-card"><div class="vd-ch"><h3>Report ready?</h3><b class="ws-big ok">Yes</b></div><p class="ws-cf2">Outcome: <b>Corrections required</b>, with 2 critical issues and 5 findings grouped by lesson.</p></section></div>
+<div class="ws-acts ob-in3"><a class="ds-ghost sm" href="WS-17-Report.dc.html">Preview the report</a><a class="ds-btn" href="WS-19-ReleaseConfirm.dc.html"><span>Release report to creator</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div><a class="ra-scrim" href="WS-18-LeadSummary.dc.html" aria-label="Close"></a><div class="ra-dlg" role="dialog" aria-modal="true" aria-label="Release report"><span class="ra-di cb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span><h2>Release the report to the creator?</h2><p>The creator will see the outcome, Corrections required, and 5 findings grouped by lesson. Individual validators aren’t named.</p><div class="ra-tu"><b>14 days</b><small>correction window</small></div><div class="ra-da"><a class="ds-ghost sm" href="WS-18-LeadSummary.dc.html">Cancel</a><a class="ds-btn sm2" href="WS-17-Report.dc.html"><span>Release report</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if><sc-if value="{{c_resubmit}}" hint-placeholder-val="{{ false }}"><div class="ws-sum sm"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Re-review summary</h1><p class="vd-sub">Confirm your updated scores for course v1.1.</p></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready to resubmit</span></div>
+<section class="ds-card vd-card ob-in2"><ol class="ws-rs2"><li><span class="vd-k">Question 1</span><b>Is the content accurate?</b><span class="ws-chg"><span class="ws-scr lo"><b>1</b>/4</span><i>→</i><span class="ws-scr"><b>4</b>/4</span><em>Resolved</em></span></li><li><span class="vd-k">Question 2</span><b>Is the subject sufficiently covered?</b><span class="ws-chg same"><span class="ws-scr"><b>3</b>/4</span><em>Unchanged</em></span></li><li><span class="vd-k">Question 3</span><b>Is the information relevant and current?</b><span class="ws-chg same"><span class="ws-scr"><b>3</b>/4</span><em>Unchanged</em></span></li><li><span class="vd-k">Question 4</span><b>Are examples and applications correct?</b><span class="ws-chg same"><span class="ws-scr"><b>3</b>/4</span><em>Unchanged</em></span></li><li><span class="vd-k">Question 5</span><b>Does the content avoid serious subject errors?</b><span class="ws-chg"><span class="ws-scr lo"><b>2</b>/4</span><i>→</i><span class="ws-scr"><b>4</b>/4</span><em>Resolved</em></span></li></ol><div class="ws-tot"><span>Role score</span><b>12 <i>→</i> 17 <small>/ 20</small></b></div></section>
+<div class="ws-acts ob-in3"><span class="ds-opt on ws-conf" role="checkbox" aria-checked="true" tabindex="0"><span class="vo-cbx"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span>I confirm this re-review reflects course version v1.1.</span></span><div class="ws-a2"><a class="ds-ghost sm" href="WS-21-ReReviewCompare.dc.html">Back</a><a class="ds-btn" href="WS-23-Final.dc.html"><span>Submit re-review</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></div></sc-if><sc-if value="{{c_final}}" hint-placeholder-val="{{ false }}"><div class="id-out ra-out ob-in"><div class="ko-emb ko-v" aria-hidden="true"><span class="cf" aria-hidden="true"><i style="--x:271;--y:-84;--f:438;--d:2.82s;--dl:0.34s;--sw:12px;--sd:0.81s;--fd:0.62s;--rx:-0.39;--r:-57deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:61;--y:-94;--f:453;--d:3.38s;--dl:0.38s;--sw:14px;--sd:0.48s;--fd:0.58s;--rx:0.76;--r:73deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:177;--y:-104;--f:399;--d:2.88s;--dl:0.27s;--sw:6px;--sd:0.49s;--fd:1.04s;--rx:-0.19;--r:61deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:132;--y:-105;--f:408;--d:2.68s;--dl:0.43s;--sw:10px;--sd:0.83s;--fd:0.84s;--rx:0.92;--r:-80deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-185;--y:-22;--f:478;--d:3.08s;--dl:0.20s;--sw:12px;--sd:0.80s;--fd:0.75s;--rx:-0.83;--r:5deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:297;--y:-43;--f:404;--d:2.72s;--dl:0.20s;--sw:13px;--sd:0.53s;--fd:0.97s;--rx:-0.11;--r:-32deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#AFC1F5"></s></b></i><i style="--x:-67;--y:-11;--f:466;--d:3.77s;--dl:0.37s;--sw:15px;--sd:0.46s;--fd:0.69s;--rx:0.99;--r:74deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-293;--y:-129;--f:380;--d:3.33s;--dl:0.45s;--sw:9px;--sd:0.48s;--fd:0.71s;--rx:0.27;--r:-77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-82;--y:-86;--f:428;--d:3.29s;--dl:0.46s;--sw:7px;--sd:0.52s;--fd:1.23s;--rx:0.64;--r:-17deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-218;--y:-61;--f:448;--d:3.07s;--dl:0.33s;--sw:6px;--sd:0.47s;--fd:0.63s;--rx:0.02;--r:-15deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:153;--y:-95;--f:470;--d:3.19s;--dl:0.35s;--sw:15px;--sd:0.89s;--fd:0.64s;--rx:-0.04;--r:77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-140;--y:-21;--f:381;--d:2.92s;--dl:0.32s;--sw:6px;--sd:0.53s;--fd:0.83s;--rx:0.14;--r:-47deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-88;--y:-25;--f:445;--d:3.43s;--dl:0.37s;--sw:7px;--sd:0.47s;--fd:0.56s;--rx:0.82;--r:-1deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-306;--y:-60;--f:453;--d:2.98s;--dl:0.50s;--sw:6px;--sd:0.70s;--fd:1.10s;--rx:0.80;--r:-47deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-94;--y:-54;--f:467;--d:3.10s;--dl:0.43s;--sw:14px;--sd:0.71s;--fd:1.02s;--rx:-0.24;--r:69deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:69;--y:-138;--f:479;--d:3.66s;--dl:0.41s;--sw:9px;--sd:0.78s;--fd:0.99s;--rx:-0.12;--r:58deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-121;--y:-137;--f:475;--d:2.74s;--dl:0.43s;--sw:12px;--sd:0.67s;--fd:1.22s;--rx:-0.26;--r:-44deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-100;--y:-19;--f:404;--d:3.09s;--dl:0.26s;--sw:12px;--sd:0.81s;--fd:1.12s;--rx:-0.60;--r:-26deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-179;--y:-21;--f:393;--d:3.02s;--dl:0.47s;--sw:6px;--sd:0.48s;--fd:1.29s;--rx:0.64;--r:-52deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:211;--y:-96;--f:447;--d:3.46s;--dl:0.45s;--sw:12px;--sd:0.59s;--fd:1.17s;--rx:-0.44;--r:75deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:114;--y:-110;--f:444;--d:3.28s;--dl:0.39s;--sw:10px;--sd:0.54s;--fd:1.13s;--rx:-0.47;--r:-44deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:309;--y:-133;--f:433;--d:3.37s;--dl:0.30s;--sw:6px;--sd:0.54s;--fd:1.17s;--rx:-0.49;--r:-78deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-175;--y:-40;--f:474;--d:3.20s;--dl:0.50s;--sw:7px;--sd:0.83s;--fd:1.07s;--rx:-0.55;--r:25deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-236;--y:-86;--f:470;--d:3.05s;--dl:0.36s;--sw:14px;--sd:0.81s;--fd:1.26s;--rx:-0.07;--r:-28deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:142;--y:-35;--f:451;--d:2.86s;--dl:0.47s;--sw:15px;--sd:0.89s;--fd:0.95s;--rx:0.58;--r:2deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#0F6B45"></s></b></i><i style="--x:262;--y:-30;--f:388;--d:3.13s;--dl:0.36s;--sw:13px;--sd:0.67s;--fd:0.57s;--rx:0.62;--r:-64deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:191;--y:-125;--f:458;--d:2.77s;--dl:0.23s;--sw:11px;--sd:0.78s;--fd:1.18s;--rx:0.38;--r:46deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:165;--y:-88;--f:463;--d:3.27s;--dl:0.23s;--sw:11px;--sd:0.86s;--fd:0.74s;--rx:0.34;--r:76deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-125;--y:-130;--f:407;--d:3.20s;--dl:0.31s;--sw:7px;--sd:0.45s;--fd:0.83s;--rx:0.08;--r:-69deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-241;--y:-136;--f:473;--d:3.15s;--dl:0.47s;--sw:14px;--sd:0.63s;--fd:0.73s;--rx:-0.01;--r:6deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#1652F0"></s></b></i><i style="--x:256;--y:-19;--f:432;--d:2.73s;--dl:0.31s;--sw:6px;--sd:0.57s;--fd:1.08s;--rx:0.95;--r:-71deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-220;--y:-148;--f:452;--d:2.89s;--dl:0.34s;--sw:10px;--sd:0.71s;--fd:1.19s;--rx:0.25;--r:-30deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-305;--y:-61;--f:441;--d:3.25s;--dl:0.46s;--sw:11px;--sd:0.55s;--fd:0.71s;--rx:0.09;--r:70deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#AFC1F5"></s></b></i><i style="--x:-171;--y:-46;--f:470;--d:2.98s;--dl:0.28s;--sw:15px;--sd:0.55s;--fd:1.30s;--rx:0.78;--r:-46deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i></span><span class="ko-halo"></span><span class="ko-disc"><svg class="ko-tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1"></path></svg></span></div><span class="ds-tag green lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Approved · Credalio Verified</span><h1 class="vd-h1">Validation complete</h1><p class="vd-sub">Financial Management for Small Business Owners · v1.1 · finalised 29 Nov. All critical issues were resolved.</p><div class="id-oc"><div class="ws-fcard"><div class="ws-s3"><div><small>Educational</small><b>18<span>/20</span></b><i class="ws-sb"><i style="width: 90%"></i></i></div><div><small>Subject Matter</small><b>17<span>/20</span></b><i class="ws-sb"><i style="width: 85%"></i></i></div><div><small>Assessment</small><b>19<span>/20</span></b><i class="ws-sb"><i style="width: 95%"></i></i></div><div class="cmb"><small>Combined <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Equal weight for the three roles. The badge is decided after approval under the CEI rules.</span></span></small><b>90.0%</b></div></div><ul class="ws-nx"><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>This case counts toward your career progression.</span></li><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>A sample of reviews may be quality-audited.</span></li><li><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>The badge level is set by Credalio’s quality framework <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">The Course Excellence Index (CEI) sets Gold, Silver or Bronze after approval.</span></span></span></li></ul></div></div><div class="id-cta"><a class="ds-btn" href="WS-17-Report.dc.html"><span>View report</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="#">Back to My Validations</a></p></div></sc-if><sc-if value="{{c_vault}}" hint-placeholder-val="{{ false }}"><div class="ws-vlt"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Evidence vault</h1><p class="vd-sub">Everything you’ve captured on this case, in one place. Only your own evidence.</p></div><a class="ds-ghost sm" href="WS-01-Video.dc.html">Back to review</a></div><div class="ws-vf ob-in2"><div class="ws-chips"><a class="ds-chip on" href="#">All</a><a class="ds-chip" href="#">Video</a><a class="ds-chip" href="#">Reading</a><a class="ds-chip" href="#">Quiz</a><a class="ds-chip" href="#">Not linked</a></div><span class="ws-vc"><b>4</b> items · <b class="am">2</b> not linked to a question <span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Creator-visible evidence is shown to the creator only after the report is released. Evidence can’t be downloaded or shared outside Credalio.</span></span></span></div>
+<section class="ds-card ob-in3 ws-vt"><table class="ra-tb"><thead><tr><th>Evidence</th><th>Where · what</th><th>Question</th><th>Who can see it</th><th>Added</th><th><span class="ra-sr">Actions</span></th></tr></thead><tbody><tr><th scope="row"><span class="ws-vi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg></span><span><b>EV-001</b><small>Video moment</small></span></th><td><b>Lesson 1.3 · 06:32</b><small>Frame + transcript: loan repayment recorded as an expense</small></td><td>Question 1</td><td><span class="ws-who2">Creator + team</span></td><td>20 Nov · 14:20</td><td><a class="ds-ghost xs" href="#">Open</a></td></tr><tr><th scope="row"><span class="ws-vi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><span><b>EV-002</b><small>Reading highlight</small></span></th><td><b>Lesson 1.2 · page 1</b><small>“Rent is a variable cost because your landlord can raise it…”</small></td><td><span class="ds-tag amber">Not linked</span></td><td><span class="ws-who2">Validators only</span></td><td>20 Nov · 15:02</td><td><a class="ds-ghost xs" href="#">Link</a></td></tr><tr><th scope="row"><span class="ws-vi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><span><b>EV-003</b><small>Quiz question</small></span></th><td><b>Quiz 1 · question 4</b><small>Question, options and the creator’s answer key (C), shared with the team</small></td><td><span class="ds-tag amber">Not linked</span></td><td><span class="ws-who2">Validators only</span></td><td>21 Nov · 09:44</td><td><a class="ds-ghost xs" href="#">Link</a></td></tr><tr><th scope="row"><span class="ws-vi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg></span><span><b>EV-004</b><small>Video moment</small></span></th><td><b>Lesson 1.3 · 08:30</b><small>Worked example table: total operating expenses $4,550</small></td><td>Question 1</td><td><span class="ws-who2">Creator + team</span></td><td>21 Nov · 10:05</td><td><a class="ds-ghost xs" href="#">Open</a></td></tr></tbody></table></section></div></sc-if><sc-if value="{{c_vaultempty}}" hint-placeholder-val="{{ false }}"><div class="ws-vlt"><div class="ra-hrow ob-in"><div><h1 class="vd-h1">Evidence vault</h1><p class="vd-sub">Everything you’ve captured on this case, in one place. Only your own evidence.</p></div></div><section class="ds-card ws-empty ob-in2"><span class="ws-ei"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg></span><b>No evidence yet</b><p>Capture a video moment, highlight a reading or capture a quiz question while you review. It will appear here.</p><a class="ds-btn sm2" href="WS-01-Video.dc.html"><span>Go to review</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></section></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+function shellVals(self, v) {
+  var ov = self.state.ov !== undefined ? self.state.ov : (self.props.ov || '');
+  ['bell', 'me', 'cop', 'ask'].forEach(function (k) { v['o_'.concat(k)] = ov === k; });
+  v.bellOn = ov === 'bell' ? 'on' : ''; v.meOn = ov === 'me' ? 'on' : ''; v.copOn = ov === 'cop' || ov === 'ask' ? 'on' : '';
+  var flip = function (k) { return function () { self.setState({ ov: ov === k ? '' : k }); }; };
+  v.tBell = flip('bell'); v.tMe = flip('me'); v.tCop = flip('cop'); v.tAsk = flip('ask');
+  v.close = function () { self.setState({ ov: '' }); };
+  v.navCls = self.state.nav ? 'ds-open' : '';
+  v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
+  if (!v.tone) v.tone = 'cb';
+  if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
+  return v;
+}
+var CS = ["summary", "blocked", "submitted", "waiting", "report", "lead", "release", "resubmit", "final", "vault", "vaultempty"];
+class Component extends DCLogic {
+  renderVals() {
+    var c = this.props.c || 'summary', v = {};
+    CS.forEach(function (k) { v['c_'.concat(k)] = k === c; });
+    v.tone = {submitted: 'ok', final: 'ok', report: 'am', blocked: 'am', waiting: 'gy'}[c] || 'cb'; v.rootCls = '';
+    v.cSub = {summary: 'Subject quality review · course v1.0', blocked: 'Subject quality review · course v1.0', resubmit: 'Re-review · course v1.1', lead: 'Case Lead', release: 'Case Lead', vault: 'Evidence vault', vaultempty: 'Evidence vault'}[c] || 'VAL-2026-0084 · Standard validation';
+    shellVals(this, v);
+    return v;
+  }
+}
+</script>
+</body>
+</html>

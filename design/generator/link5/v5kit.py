@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'link4'))
 import l4kit
 from l4kit import ic, av, Toggles, doc, wrapper, tag, SPARK, kit, dash, ICON, I, COIN, btn, ghost, tip, nova_av, ck, ARROW
 
-OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'canvas5a', 'project'))
+CANVAS = os.environ.get('V5_CANVAS', '5a')  # '5b' writes the Link 5B canvas (batches 7–12) with its own blob ids
+OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'canvas' + CANVAS, 'project'))
 
 # Link 4 canvas ids -> Link 5A canvas ids (same files)
 L4_TO_L5 = {
@@ -24,6 +25,15 @@ L4_TO_L5 = {
     'a4f450d2ae86bf787d69075bfb298fd4': '8cf0170ad90087925ea872f066bee264',  # av-m2
     '7aeeb145ff0fc4be2a74ed8f5683de98': 'cfa28bc5045690d25dd1e4b09bc5b481',  # auth scene
 }
+# Link 5A canvas ids -> Link 5B canvas ids (same files, copied assets)
+L5A_TO_L5B = {
+    'f899d0ee53d72c915e15851b3926dd20': 'f888b7334f603737d4ea2a78b0700d33', '96d47c692448bd06f42d85ebe77d7be3': '13cdc66fd9f8426167a28a70ae01eb0b',
+    '22332982b36502fca09e259cbed9c8c7': '5e81aefe1d075233d420bdbaa49c88aa', 'a02d4bc26cd607eda43ad59820a3e76a': '3b6fdfd7d3bf9202cd5d8d38d36df66a',
+    '6e3944d17f697172fc70e75cebae4143': '4396328a7b50d5fdf7a77a4a39b07c98', '414dbf8f796a2db14356a7bc5b6c5197': '4bf190356e410ee8a8f5600ff05ca1a3',
+    'd7b2d0f2954a479d82d73ee0b59c2e53': '00574e35628b47dfe13dbd8123911f93', '8cf0170ad90087925ea872f066bee264': 'd2f27f2812378a2342dd01a69f10df57',
+    'cfa28bc5045690d25dd1e4b09bc5b481': 'abe738936e58d9555b7e74c447bf60ee', '4ca545925fe3e8e648d8a184fc1b320a': '33e7f1cef1fedf09453d50f32714fddf',
+    '30a9ad83be07516a8c048828338ee036': 'dc1fd571d1f7fe23689a707dc46faba4', '581ff95dbe10868440a96df52a8d8640': '43d46570964b8297972e0708d442e7f0',
+    'ccb164a0cb1992db026f30d31d99a2cc': '97ef834e10c5bf9f332d58a9dd6f18bc'}
 WORD, MARK = l4kit.WORD, l4kit.MARK
 F1, F2, M1, M2 = l4kit.F1, l4kit.F2, l4kit.M1, l4kit.M2
 ME = F2  # Ada Ononuju, the validator
@@ -35,6 +45,9 @@ def fix(s):
     s = l4kit.fixblobs(s)
     for a, b in L4_TO_L5.items():
         s = s.replace('/_blob/' + a, '/_blob/' + b)
+    if CANVAS == '5b':
+        for a, b in L5A_TO_L5B.items():
+            s = s.replace('/_blob/' + a, '/_blob/' + b)
     return s
 
 def write(name, s):

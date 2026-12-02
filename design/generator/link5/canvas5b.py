@@ -47,15 +47,21 @@ for n, (batch, codes, text) in enumerate(GROUPS):
     boards = [allb[c] for c in codes]
     H = json.load(open(os.path.join(HERE, batch + '_h.json')))
     nid = 'row-%s-%d' % (batch, n)
-    c['notes'][nid] = {'x': 0, 'y': y, 'text': text, 'kind': 'title1', 'maxW': 1910, 'page': 'main'}
+    c['notes'][nid] = {'x': 0, 'y': y, 'text': text, 'kind': 'title1', 'maxW': 4000, 'page': 'main'}
     c['noteOrder'].append(nid)
     y += 140
-    for code, title, _ in boards:
-        hd, hm = H[code + '.dc.html'], H[code + '-Mobile.dc.html']
-        c['boards'][code + '.dc.html'] = {'x': 0, 'y': y, 'w': 1440, 'h': hd, 'title': title + ' · Desktop', 'page': 'main', 'expand': 'fill', 'is_interactive': True}
-        c['boards'][code + '-Mobile.dc.html'] = {'x': 1520, 'y': y, 'w': 390, 'h': hm, 'title': title + ' · Mobile', 'page': 'main', 'is_interactive': True}
-        c['order'] += [code + '.dc.html', code + '-Mobile.dc.html']
-        y += max(hd, hm) + 160
+    # one row per section: each screen's desktop board with its mobile board beside it, wrapping after PER screens
+    PER = 10
+    for r in range(0, len(boards), PER):
+        x, rowh = 0, 0
+        for code, title, _ in boards[r:r + PER]:
+            hd, hm = H[code + '.dc.html'], H[code + '-Mobile.dc.html']
+            c['boards'][code + '.dc.html'] = {'x': x, 'y': y, 'w': 1440, 'h': hd, 'title': title + ' · Desktop', 'page': 'main', 'expand': 'fill', 'is_interactive': True}
+            c['boards'][code + '-Mobile.dc.html'] = {'x': x + 1520, 'y': y, 'w': 390, 'h': hm, 'title': title + ' · Mobile', 'page': 'main', 'is_interactive': True}
+            c['order'] += [code + '.dc.html', code + '-Mobile.dc.html']
+            x += 1440 + 80 + 390 + 240
+            rowh = max(rowh, hd, hm)
+        y += rowh + 160
     y += 200
 json.dump(c, open(os.path.join(OUT, 'canvas.json'), 'w'), indent=1, ensure_ascii=False)
 print('boards', len(c['boards']), 'files', len(os.listdir(OUT)))

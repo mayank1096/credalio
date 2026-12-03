@@ -499,7 +499,7 @@
 .vd-mrow:nth-child(1) .vd-seg i:nth-child(5n){animation-delay:.05s}
 .vd-mn{font-size:12.5px;color:#8A93AD}
 .vd-score-v{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
-.vd-score .vd-ring-c b{font-size:36px}
+.vd-score .vd-ring-c b{font-size:32px}
 .vd-pm{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:#5B6582}
 .vd-pm i{width:14px;height:2px;background:#8A93AD}
 .vd-bands{list-style:none;margin:18px 0 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -603,6 +603,8 @@
 .vd-wait,.vd-no,.vd-mark,.vd-score,.vd-ori{grid-template-columns:minmax(0,1fr);gap:22px}
 .vd-wait-v{height:200px;order:-1}
 .vd-wait-b h2,.vd-no-b h2,.vd-mark-b h2,.vd-score-b h2,.vd-rst-b h2{font-size:20px}
+.vd-score .vd-ring{width:132px !important;height:132px !important}
+.vd-score .vd-ring-c b{font-size:26px}
 .vd-again{max-width:none;justify-self:stretch;flex-direction:row;flex-wrap:wrap;text-align:left;padding:16px;gap:12px}
 .vd-again > .vd-k{width:100%}
 .vd-cald{width:64px}

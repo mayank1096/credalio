@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator sign-up · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-link.off{opacity:.45;pointer-events:none}
+.ds-tag .tip{margin-left:0}
+.ds-chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:border-color .2s ease,background .2s ease}
+.ds-chip:hover{border-color:#1652F0;background:#F5F8FF}
+.ds-chip .ck{display:none}
+.ds-chip.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-chip.on .ck{display:block}
+.ds-chip.sm{height:34px;padding:0 13px;font-size:13px}
+.ds-chip i{font-style:normal;font-size:12px;color:#8A93AD}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.blue{background:#EAF0FF;color:#0E3BB8}
+.ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-tag.line{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6EAF3}
+.ds-tag.glass{background:rgba(255,255,255,.14);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ds-tag.lg{height:30px;padding:0 12px;font-size:13px}
+.ds-opt-ck{width:22px;height:22px;border-radius:999px;border:1.5px solid #CBD3E6;background:#FFFFFF;box-sizing:border-box;flex-shrink:0;margin-left:auto;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.ds-opt-ck .ck{display:none}
+.ds-in{height:48px;width:100%;box-sizing:border-box;padding:0 14px;border-radius:12px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:15px;color:#0B1433;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.ds-in.lg{height:56px;padding:0 18px;border-radius:14px;font-size:17px}
+.ds-in::placeholder{color:#8A93AD}
+.ds-in:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.ds-x{width:44px;height:44px;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:border-color .2s ease}
+.ds-x:hover{border-color:#1652F0}
+.ko-v.cb{--k:#1652F0;--kb:#EAF0FF}
+.ds-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#F1F3F8}
+.ds-seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:#3A4566;cursor:pointer;transition:background .2s ease,color .2s ease}
+.ds-seg button.on{background:#FFFFFF;color:#0B1433;box-shadow:0 1px 2px rgba(11,20,51,.08),0 6px 14px -8px rgba(11,20,51,.25)}
+.ds-seg button i{font-style:normal;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.ds-seg button:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.ds-chip:focus-visible,.ds-x:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.ko-v{--k:#0F6B45;--kb:#E7F5EE}
+.ko-emb{position:relative;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.ko-halo{position:absolute;inset:0;border-radius:50%;background:var(--kb);z-index:1}
+.ko-disc{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--k);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(11,20,51,.16)}
+.ko-tick path{stroke-dasharray:1;stroke-dashoffset:1;animation:koDraw .6s ease .3s forwards}
+@keyframes koDraw{to{stroke-dashoffset:0}}
+.cf{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:0;--k:1}
+.cf i{position:absolute;left:0;top:0;display:block;opacity:0;animation:cfPath var(--d) var(--dl) both}
+.cf b{display:block;animation:cfSway var(--sd) ease-in-out infinite alternate}
+.cf s{display:block;transform:rotate(var(--r));animation:cfFlip var(--fd) linear infinite}
+@keyframes cfPath{0%{opacity:0;transform:translate(-50%,-50%);animation-timing-function:cubic-bezier(.1,.7,.25,1)}5%{opacity:1}24%{transform:translate(calc(var(--x) * var(--k) * 1px - 50%),calc(var(--y) * 1px - 50%));animation-timing-function:cubic-bezier(.42,.08,.7,.92)}86%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * var(--k) * 1.22px - 50%),calc((var(--y) + var(--f)) * 1px))}}
+@keyframes cfSway{from{transform:translateX(calc(var(--sw) * -1)) rotate(-12deg)}to{transform:translateX(var(--sw)) rotate(12deg)}}
+@keyframes cfFlip{from{transform:rotate(var(--r)) rotate3d(var(--rx),1,0,0deg)}to{transform:rotate(var(--r)) rotate3d(var(--rx),1,0,360deg)}}
+.nova-card{background:#FFFFFF url(/_blob/5dee9e9c4446ad5fa78f4223a6bde587) center / cover no-repeat}
+.nv-av{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#EAF0FF;display:block}
+.nv-av img{position:absolute;left:-87.5%;top:-57.81%;width:294.06%;max-width:none;height:auto;mix-blend-mode:multiply}
+.nv-av.lg{width:56px;height:56px;box-shadow:0 0 0 3px #FFFFFF,0 0 0 4.5px #D6DDEE}
+.nv-av.sm{width:28px;height:28px}
+@keyframes nvSpin{to{transform:rotate(360deg)}}
+@keyframes nvPulse{0%,100%{transform:scale(.65);opacity:.65}50%{transform:scale(1);opacity:1}}
+@keyframes nvShim{from{background-position:100% 0}to{background-position:-100% 0}}
+.nv-think{display:inline-flex;align-items:center;gap:10px;min-height:24px}
+.nv-orb{position:relative;width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nv-orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#1652F0,#6E96FF,#DCE5FB,#1652F0);-webkit-mask:radial-gradient(circle,transparent 6.5px,#000 7.5px);mask:radial-gradient(circle,transparent 6.5px,#000 7.5px);animation:nvSpin 1.1s linear infinite}
+.nv-orb i{width:7px;height:7px;border-radius:50%;background:#1652F0;animation:nvPulse 1.1s ease-in-out infinite}
+.nv-tt{font-size:15px;font-weight:400;line-height:1.4;background:linear-gradient(90deg,#5B6582 0%,#5B6582 35%,#1652F0 50%,#5B6582 65%,#5B6582 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nvShim 1.6s linear infinite}
+@media (max-width: 960px){
+.ds-chip{height:36px;font-size:13.5px;padding:0 14px}
+.ds-chip.sm{height:32px;font-size:12.5px;padding:0 12px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+.cf{--k:.56}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
+.ds-x{width:40px;height:40px}
+.ko-emb{width:72px;height:72px}
+.ko-disc{width:48px;height:48px}
+.ko-disc svg{width:24px;height:24px}
+}
+@media (prefers-reduced-motion: reduce){.cf{display:none}.ko-tick path{animation:none;stroke-dashoffset:0}.nv-orb::before,.nv-orb i,.nv-tt{animation:none}.nv-tt{color:#5B6582}}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-in{animation:obIn .5s ease both}.ob-in2{animation:obIn .5s ease .08s both}.ob-in3{animation:obIn .5s ease .16s both}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-chip{display:inline-flex;align-items:center;height:40px;padding:0 16px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-chip:hover{border-color:#1652F0;background:#F5F8FF}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-chip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ob-in,.ob-in2,.ob-in3{animation:none}}
+@media (max-width: 960px){
+.ds-chip{height:36px;font-size:13.5px;padding:0 14px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lg-word{display:block;height:26px;aspect-ratio:292/56;background:url(/_blob/3f03c7734b73448226382eb9faf0b002) left center/contain no-repeat}
+.av{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;background:#EAF0FF;color:#0E3BB8;font-size:11px;font-weight:600;box-sizing:border-box}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fl-l{display:flex;align-items:center;font-size:14px;font-weight:600;color:#0B1433}
+.fl-h{margin-top:-4px;font-size:13px;line-height:1.45;color:#5B6582}
+.sel{position:relative;display:block}
+.sel select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.sel svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#5B6582;pointer-events:none}
+textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;resize:vertical}
+.nw{white-space:nowrap}
+.ds-btn.sm2{height:44px;font-size:14.5px;padding-left:20px;gap:12px}
+.ds-btn.sm2 .ob-arrow{width:34px;height:34px}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-link.sm{font-size:13.5px}
+.lv-d{width:7px;height:7px;border-radius:50%;background:currentColor;animation:lvP 2s ease-out infinite}
+@keyframes lvP{0%{box-shadow:0 0 0 0 rgba(15,107,69,.5)}100%{box-shadow:0 0 0 7px rgba(15,107,69,0)}}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;color:#1652F0}
+.vd-ic.ok{background:#E7F5EE;color:#0F6B45}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes liIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion: reduce){
+.lv-d{animation:none}
+}
+.vd-chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.vd-chk li{display:flex;align-items:flex-start;gap:12px}
+.vd-chk li div{display:flex;flex-direction:column;gap:2px}
+.vd-chk b{font-size:14.5px;font-weight:600}
+.vd-chk small{font-size:13px;color:#5B6582}
+.vd-dot{width:8px;height:8px;border-radius:50%;background:#1652F0;margin-top:7px;flex-shrink:0;box-shadow:0 0 0 4px #EAF0FF}
+.jn-root{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;background:#FFFFFF;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.jn-head{display:flex;align-items:center;gap:14px;height:84px;padding:0 48px;box-sizing:border-box}
+.jn-logo{flex-grow:1;display:flex}
+.jn-logo .lg-word{height:26px}
+.jn-hq{font-size:14px;color:#5B6582}
+.jn-track{position:relative;display:flex;justify-content:center;align-items:center;min-height:48px;padding:0 48px}
+.jn-back{position:absolute;left:48px;top:50%;transform:translateY(-50%);height:40px;padding:0 14px;gap:6px}
+.jn-steps{display:flex;flex-direction:column;align-items:center;gap:8px;width:320px}
+.jn-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
+.jn-bar i{position:relative;height:4px;border-radius:4px;background:#E6EAF3;overflow:hidden}
+.jn-bar i.d{background:#1652F0}
+.jn-bar i.n::after{content:'';position:absolute;inset:0;width:55%;border-radius:inherit;background:#1652F0;animation:jnFill 1s cubic-bezier(.3,.8,.3,1) .2s both}
+@keyframes jnFill{from{width:0}}
+.jn-steps > span{font-size:12.5px;color:#8A93AD}
+.jn-steps b{color:#0B1433;font-weight:600}
+.jn-main{position:relative;z-index:2;max-width:560px;margin:20px auto 0 auto;padding:0 24px 64px 24px;text-align:center}
+.jn-main.wide{max-width:860px}
+.jn-main.start{margin-top:34px;max-width:600px}
+.jn-h1{margin:0;font-size:40px;line-height:1.12;font-weight:600;letter-spacing:-0.03em}
+.jn-sub{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:12px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
+.jn-eye{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#EAF0FF;color:#0E3BB8;font-size:13px;font-weight:500;margin-bottom:16px}
+.jn-form{display:flex;flex-direction:column;gap:22px;margin-top:30px;text-align:left}
+.jn-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.jn-cnt{font-style:normal;font-weight:500;font-size:12.5px;color:#1652F0;margin-left:8px}
+.jn-form .ds-seg button{height:40px}
+.jn-acts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px}
+.jn-acts.left{align-items:flex-start;margin-top:22px}
+.jn-note{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:#8A93AD;text-align:left}
+.jn-note svg{flex-shrink:0}
+.jn-why{list-style:none;margin:24px 0 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.jn-why li{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#F7F9FD;box-shadow:inset 0 0 0 1px #E6EAF3;font-size:13.5px;color:#3A4566}
+.jn-why svg{color:#1652F0}
+.jn-auth{display:flex;gap:10px;margin-top:30px}
+.jn-email{flex:1}
+.jn-auth .ds-btn{height:56px;flex-shrink:0}
+.jn-or{display:flex;align-items:center;gap:14px;margin:18px 0;font-size:13px;color:#8A93AD}
+.jn-or::before,.jn-or::after{content:'';flex:1;height:1.5px;background:#EEF1F7}
+.jn-sso{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jn-sso .ds-ghost{justify-content:center;gap:10px;height:50px}
+.jn-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;text-align:left}
+.jn-role{position:relative;display:flex;flex-direction:column;border-radius:18px;border:1.5px solid #D6DDEE;background:#FFFFFF;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.jn-role:hover{border-color:#9DB8F7}
+.jn-role.on{background:#F5F8FF;border-color:#1652F0;box-shadow:0 14px 28px -22px rgba(22,82,240,.6)}
+.jn-rsel{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px 18px 12px 18px;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:inherit}
+.jn-rsel .ds-opt-ck{position:absolute;right:16px;top:16px}
+.jn-role.on .ds-opt-ck{background:#1652F0;border-color:#1652F0}
+.jn-role.on .ds-opt-ck .ck{display:block}
+.jn-rt{display:flex;flex-direction:column;gap:6px}
+.jn-rt b{font-size:16px;font-weight:600}
+.jn-rt small{font-size:13.5px;line-height:1.5;color:#4A5578}
+.jn-more{display:flex;align-items:center;gap:6px;margin:0 18px 16px 18px;padding-top:12px;border-top:1.5px solid #EEF1F7;font-size:13.5px;font-weight:500;color:#1652F0;text-decoration:none}
+.jn-role.on .jn-more{border-top-color:#D6E0FA}
+.jn-more svg{transition:transform .2s ease}
+.jn-more:hover svg{transform:translateX(3px)}
+.jn-also{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:24px}
+.jn-also .jn-chips{justify-content:center}
+.jn-also small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#8A93AD}
+.jn-scrim{position:fixed;inset:0;z-index:40;background:rgba(11,20,51,.42);backdrop-filter:blur(2px);animation:fdIn .3s ease both}
+@keyframes fdIn{from{opacity:0}}
+.jn-dlg{position:fixed;left:50%;top:50%;z-index:41;width:680px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;transform:translate(-50%,-50%);border-radius:24px;background:#FFFFFF;box-shadow:0 40px 80px -30px rgba(11,20,51,.55);padding:20px 26px 24px 26px;text-align:left;animation:dlgIn .4s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes dlgIn{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}
+.jn-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.jn-dtabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#F1F3F8}
+.jn-dtabs a{height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font-size:13.5px;font-weight:500;color:#3A4566;text-decoration:none}
+.jn-dtabs a.on{background:#FFFFFF;color:#0B1433;box-shadow:0 1px 2px rgba(11,20,51,.08),0 6px 14px -8px rgba(11,20,51,.25)}
+.jn-dhero{display:flex;gap:16px;align-items:flex-start}
+.jn-dhero .vd-ic{width:52px;height:52px;border-radius:16px}
+.jn-dhero h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em}
+.jn-dhero p{margin:6px 0 0 0;font-size:15px;line-height:1.5;color:#4A5578}
+.jn-dfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;padding:14px 16px;border-radius:16px;background:#F7F9FD}
+.jn-dfacts div{display:flex;flex-direction:column;gap:3px}
+.jn-dfacts b{font-size:17px;font-weight:600}
+.jn-dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.jn-dg h3,.jn-dpath h3{margin:0 0 12px 0;font-size:14.5px;font-weight:600}
+.jn-dg .vd-chk{gap:10px}
+.jn-dg .vd-chk b{font-size:14px;font-weight:500;line-height:1.45}
+.jn-need{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.jn-need li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:#3A4566}
+.jn-need svg{color:#8A93AD;flex-shrink:0;margin-top:2px}
+.jn-dpath{margin-top:22px;padding-top:18px;border-top:1.5px solid #F0F2F8}
+.jn-dpath ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.jn-dpath li{position:relative;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.4;color:#3A4566}
+.jn-dpath li i{height:6px;border-radius:999px;background:#C8D6FA}
+.jn-dacts{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.jn-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px;text-align:left}
+.jn-area{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;border:1.5px solid #E6EAF3;background:#FFFFFF;box-shadow:0 18px 36px -30px rgba(11,20,51,.35)}
+.jn-ah{display:flex;align-items:center;gap:12px}
+.jn-ah b{flex:1;font-size:15.5px;font-weight:600}
+.jn-crumb{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0;font-size:13.5px;color:#5B6582}
+.jn-crumb svg{color:#AEB6CC}
+.jn-add{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:14px;border:1.5px dashed #CBD3E6;background:#FFFFFF;font-family:inherit;font-size:14px;font-weight:500;color:#1652F0;cursor:pointer}
+.jn-add:hover{border-color:#1652F0;background:#F5F8FF}
+.jn-cop{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:start;margin-top:30px;text-align:left}
+.jn-cr{display:flex;flex-direction:column;gap:18px}
+.jn-cps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.jn-cp{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 10px 8px;border-radius:16px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.jn-cp:hover{border-color:#9DB8F7}
+.jn-cp.on{background:#F5F8FF;border-color:#1652F0}
+.jn-cpi{width:56px;height:56px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#EEF3FF,#DCE6FF)}
+.jn-cpi img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.jn-cp b{font-size:14px;font-weight:600;color:#0B1433}
+.jn-cpk{position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:50%;background:#1652F0;color:#FFFFFF;display:none;align-items:center;justify-content:center}
+.jn-cp.on .jn-cpk{display:flex}
+.jn-stys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jn-sty{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;color:#0B1433}
+.jn-sty.on{background:#F5F8FF;border-color:#1652F0}
+.jn-sty > span:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.jn-sty b{font-size:13.5px;font-weight:600}
+.jn-sty small{font-size:11.5px;color:#5B6582;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jn-si{width:30px;height:30px;border-radius:9px;background:#EAF0FF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.jn-sty.on .jn-si{background:#1652F0;color:#FFFFFF}
+.jn-prev{display:flex;flex-direction:column;gap:8px}
+.jn-pb{position:relative;padding:14px 16px;border-radius:4px 18px 18px 18px;border:1.5px solid #C8D6FA;background:#FFFFFF;box-shadow:0 0 0 4px rgba(22,82,240,.06)}
+.jn-pb .nv-think{position:absolute;left:16px;top:14px;animation:thinkOut .4s ease 2.4s forwards}
+.jn-pb p{margin:0;font-size:14.5px;line-height:1.55;color:#0B1433;animation:replyIn .5s ease 2.6s both}
+@keyframes thinkOut{to{opacity:0;visibility:hidden}}
+@keyframes replyIn{from{opacity:0;transform:translateY(4px)}}
+.jn-prev small{font-size:12px;color:#8A93AD}
+.jn-pass{position:absolute;right:56px;top:176px;z-index:3;width:280px;border-radius:24px;background:#FFFFFF;border:1.5px solid #E6EAF3;box-shadow:0 40px 70px -40px rgba(11,20,51,.45);overflow:hidden;animation:passIn .7s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes passIn{from{opacity:0;transform:translateY(16px) rotate(1.5deg)}}
+.jp-top{display:flex;align-items:center;gap:8px;height:78px;padding:0 18px 18px 18px;box-sizing:border-box;background:linear-gradient(120deg,#0B1433,#1652F0 140%);color:#FFFFFF;position:relative;overflow:hidden}
+.jp-top::after{content:'';position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(92,134,255,.55),transparent 70%)}
+.jp-mk{display:block !important;width:22px;height:22px;filter:brightness(0) invert(1)}
+.jp-k{flex:1;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.jp-body{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:0 18px 18px 18px}
+.jp-av{margin-top:-32px;box-shadow:0 0 0 4px #FFFFFF;border-radius:50%}
+.jp-av.q{width:64px;height:64px;border-radius:50%;background:#F1F3F8;color:#AEB6CC;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600}
+.jp-id{display:flex;flex-direction:column;gap:2px}
+.jp-n{font-size:17px;font-weight:600}
+.jp-f{font-size:13px;color:#5B6582}
+.jp-n.ph,.jp-f.ph{color:#AEB6CC}
+.jp-roles{display:flex;flex-wrap:wrap;gap:6px}
+.jp-ph{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px dashed #D6DDEE;font-size:12.5px;color:#AEB6CC}
+.jp-cop{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#F5F8FF}
+.jp-cop div{flex:1;display:flex;flex-direction:column}
+.jp-cop b{font-size:13.5px;font-weight:600}
+.jp-cop small{font-size:11.5px;color:#5B6582}
+.jp-rdy{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:#0F6B45}
+.jn-pass .jp-roles,.jn-pass .jp-cop,.jn-pass .jp-id{animation:jpPop .5s cubic-bezier(.3,1.4,.5,1) .7s both}
+@keyframes jpPop{from{opacity:0;transform:scale(.94)}}
+.jn-scene{position:absolute;left:0;right:0;bottom:0;height:min(40vh,34vw);z-index:-1;pointer-events:none;background:url(/_blob/78a8d549aa072fdf052f4b3124541134) 50% 100% / cover no-repeat;opacity:.95}
+.jn-scene{display:none}
+.jn-root:has(.jn-page.start) .jn-scene,.jn-root:has(.jn-page.areas) .jn-scene{display:block;height:min(28vh,24vw)}
+@media (max-width: 1399px){.jn-pass{display:none}}
+@media (max-width: 960px){
+.jn-head{height:64px;padding:0 16px}
+.jn-logo .lg-word{height:22px}
+.jn-hq{display:none}
+.jn-track{justify-content:flex-start;gap:12px;padding:4px 16px 0 16px}
+.jn-back{position:static;transform:none;width:44px;height:44px;padding:0;justify-content:center;flex-shrink:0}
+.jn-back span{display:none}
+.jn-steps{flex:1;width:auto;align-items:flex-start}
+.jn-main,.jn-main.wide,.jn-main.start{margin-top:24px;padding:0 16px 48px 16px;text-align:left}
+.jn-h1{font-size:28px}
+.jn-sub{justify-content:flex-start;font-size:15px}
+.jn-g2,.jn-roles,.jn-areas,.jn-dg,.jn-sso{grid-template-columns:minmax(0,1fr)}
+.jn-auth{flex-direction:column}
+.jn-auth .ds-btn{justify-content:space-between}
+.jn-why{justify-content:flex-start}
+.jn-acts{align-items:stretch}
+.jn-acts .ds-btn{justify-content:space-between}
+.jn-also{align-items:flex-start}
+.jn-also .jn-chips{justify-content:flex-start}
+.jn-rsel{flex-direction:row;align-items:center;padding:14px 46px 10px 14px}
+.jn-rsel .vd-ic{align-self:flex-start}
+.jn-more{margin:0 14px 12px 14px}
+.jn-cop{grid-template-columns:minmax(0,1fr);gap:18px}
+.jn-cps{gap:8px}
+.jn-cpi{width:48px;height:48px}
+.jn-stys{grid-template-columns:minmax(0,1fr)}
+.jn-dlg{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:88vh;transform:none;border-radius:24px 24px 0 0;padding:16px 18px 20px 18px;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1) both}
+.jn-dtabs a{padding:0 10px;font-size:12.5px}
+.jn-dfacts{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px}
+.jn-dfacts b{font-size:15px}
+.jn-dpath ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+.jn-dacts{flex-direction:column-reverse}
+.jn-dacts .ds-btn{justify-content:space-between}
+.jn-dacts .ds-ghost{justify-content:center}
+.jn-scene{height:200px;background-size:260% auto;background-position:52% 100%}
+}
+@media (prefers-reduced-motion: reduce){.jn-pass,.jn-pass *,.jn-pb .nv-think,.jn-pb p,.jn-dlg,.jn-scrim,.jn-bar i.n::after{animation:none}.jn-pb .nv-think{display:none}}
+.jn-back svg{width:18px;height:18px;flex-shrink:0}
+.jn-cr .jn-g2{grid-template-columns:180px minmax(0,1fr);gap:16px}
+.jn-cr .jn-sty small{display:none}
+.jn-cr .jn-sty{padding:6px 8px}
+.jn-cr{gap:16px}
+.jn-acts.row{flex-direction:row;align-items:center;gap:16px;margin-top:6px}
+@media (max-width: 960px){
+.jn-acts.left{align-items:stretch}
+.jn-acts.row{flex-direction:column;align-items:stretch}
+.jn-cr .jn-g2{grid-template-columns:minmax(0,1fr)}
+.jn-root:has(.jn-page.start) .jn-scene{display:none}
+}
+@media (max-width: 960px){.jn-cr .jn-stys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jn-hq,.jn-login{display:none}
+.jn-root:has(.jn-page.start) .jn-hq{display:inline}
+.jn-root:has(.jn-page.start) .jn-login{display:inline-flex}
+.jn-bar i.n::after{width:100%}
+.jn-h1{font-size:44px}
+.jn-pass{width:248px;right:24px;top:150px}
+.jn-page.start .jn-pass{display:none}
+.jp-top{z-index:0}
+.jp-body{position:relative;z-index:1}
+.jp-k .tip{margin-left:6px;color:#FFFFFF;opacity:.8;text-transform:none;letter-spacing:0}
+.jn-why{gap:6px 22px}
+.jn-why li{height:auto;padding:0;background:none;box-shadow:none;font-size:14px;color:#4A5578}
+.jn-terms{margin:14px 0 0 0;font-size:12.5px;color:#8A93AD}
+.jn-terms a{color:#1652F0;font-weight:500}
+.jn-chips.full .ds-chip:not(.on){opacity:.5}
+.jn-more{position:relative;gap:8px}
+.jn-more::after{content:'';position:absolute;left:-8px;right:-8px;top:-4px;bottom:-12px}
+.jn-also .ds-tag{gap:6px;color:#5B6582}
+.jn-dlg{display:flex;flex-direction:column;top:48px;transform:translateX(-50%);max-height:calc(100vh - 96px);overflow:hidden;padding:20px 0 0 0;animation:dlgIn2 .4s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes dlgIn2{from{opacity:0;transform:translate(-50%,16px) scale(.98)}}
+.jn-dh{padding:0 26px}
+.jn-dbody{flex:1;min-height:0;overflow:auto;padding:0 26px 8px 26px}
+.jn-dacts{align-items:center;margin:0;padding:14px 26px;border-top:1.5px solid #F0F2F8;background:#FFFFFF}
+.jn-rm{color:#5B6582}
+.jn-dtabs a{gap:6px}
+.jn-dtabs a svg{color:#1652F0}
+.jn-dpath ol{position:relative}
+.jn-dpath ol::before{content:'';position:absolute;left:14px;right:calc(25% - 14px);top:13px;height:2px;background:linear-gradient(90deg,#1652F0,#9DB8F7);border-radius:2px}
+.jn-dpath li{z-index:1}
+.jn-pn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:2px solid #1652F0;color:#1652F0;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.jn-main.wide:has(.jn-cop){max-width:720px}
+.jn-cop{grid-template-columns:minmax(0,1fr)}
+.jn-cpi{width:72px;height:72px}
+.jn-cp{padding:14px 8px 12px 8px}
+.jn-sty{position:relative}
+.jn-sck{position:absolute;right:8px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#1652F0;color:#FFFFFF;display:none;align-items:center;justify-content:center}
+.jn-sty.on .jn-sck{display:flex}
+.jn-pb{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:18px;border:1.5px solid #D6E0FA}
+.jn-pb > div,.jn-pb > p{flex:1}
+.jn-pb .nv-think{left:62px;top:24px}
+.jn-pb small{display:block;margin-top:8px;font-size:12px;color:#5B6582}
+.jn-pb{flex-wrap:wrap}
+.jn-pb p{flex:1 1 calc(100% - 60px)}
+.jn-pb small{flex-basis:100%;padding-left:52px}
+@media (max-width: 960px){
+.jn-h1{font-size:28px}
+.jn-acts{position:sticky;bottom:0;z-index:5;margin:24px -16px -48px -16px;padding:28px 16px 16px 16px;background:linear-gradient(180deg,rgba(255,255,255,0),#FFFFFF 34%)}
+.jn-dlg{top:auto;transform:none;max-height:88vh;padding-top:22px;border-radius:24px 24px 0 0;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1) both}
+.jn-dlg::before{content:'';position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D6DDEE}
+.jn-dh,.jn-dbody{padding-left:18px;padding-right:18px}
+.jn-dacts{padding:12px 18px 16px 18px;flex-direction:row;justify-content:space-between}
+.jn-dacts .ds-btn{flex:1}
+.jn-dpath ol::before{display:none}
+.jn-cpi{width:52px;height:52px}
+.jn-pb small{padding-left:0}
+.jn-why{flex-wrap:nowrap;overflow-x:auto}
+.jn-why li{white-space:nowrap}
+}
+.jp-k{font-size:11px;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center}
+.jn-dtabs a{white-space:nowrap}
+@media (max-width: 960px){
+.jn-root:has(.jn-page.start) .jn-hq{display:none}
+.jn-dtabs{overflow-x:auto;max-width:calc(100% - 52px)}
+}
+.jn-root:has(.jn-page.email) .jn-hq,.jn-root:has(.jn-page.exists) .jn-hq,.jn-root:has(.jn-page.code) .jn-hq,.jn-root:has(.jn-page.codeerr) .jn-hq{display:inline}
+.jn-root:has(.jn-page.email) .jn-login,.jn-root:has(.jn-page.exists) .jn-login,.jn-root:has(.jn-page.code) .jn-login,.jn-root:has(.jn-page.codeerr) .jn-login{display:inline-flex}
+.jn-root:has(.jn-page.email) .jn-scene,.jn-root:has(.jn-page.exists) .jn-scene{display:block;height:min(28vh,24vw)}
+.jn-page.email .jn-pass,.jn-page.exists .jn-pass,.jn-page.code .jn-pass,.jn-page.codeerr .jn-pass,.jn-page.creating .jn-pass{display:none}
+.jn-email{position:relative}
+.ds-in.ok{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.jn-ok{position:absolute;right:16px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:#1652F0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;animation:jpPop .4s cubic-bezier(.3,1.4,.5,1) both}
+.jn-err{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0 0;font-size:13.5px;line-height:1.45;color:#B42318;text-align:left}
+.jn-err svg{flex-shrink:0;margin-top:2px}
+.jn-err a{color:#B42318;font-weight:600}
+.jn-err.c{justify-content:center;text-align:center}
+.jn-main.code{margin-top:8px}
+.jn-inbox{width:200px;height:auto;margin:0 auto 6px auto;display:block}
+.jn-sub b{color:#0B1433;font-weight:600}
+.jn-code{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.jn-dg{width:52px;height:60px;box-sizing:border-box;border-radius:14px;border:1.5px solid #D6DDEE;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;background:#FFFFFF}
+.jn-dg.f{border-color:#9DB8F7;background:#F5F8FF}
+.jn-dg.cur{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.jn-dg.cur::after{content:'';width:2px;height:24px;background:#1652F0;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.jn-dg.bad{border-color:#D92D20;background:#FEF3F2;color:#B42318;animation:shake .4s ease both}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.jn-dg:nth-child(3){margin-right:10px}
+.jn-resend{margin:0;font-size:13.5px;color:#5B6582}
+.jn-resend b{color:#0B1433}
+.jn-resend a{color:#1652F0;font-weight:500}
+.jn-pv{display:inline-flex;align-items:center;gap:4px;margin-left:8px;height:20px;padding:0 8px;border-radius:999px;background:#F1F3F8;font-size:11.5px;font-weight:500;color:#5B6582}
+.jn-sum{list-style:none;margin:28px 0 0 0;padding:6px 18px;border-radius:20px;border:1.5px solid #E6EAF3;text-align:left}
+.jn-sum li{display:flex;align-items:center;gap:14px;padding:12px 0}
+.jn-sum li + li{border-top:1.5px solid #F0F2F8}
+.jn-sum li div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.jn-sum b{font-size:14.5px;font-weight:500;line-height:1.4}
+.jn-sum .nv-av.sm{width:40px;height:40px}
+.jn-agree{display:flex;align-items:flex-start;gap:12px;margin-top:18px;text-align:left;font-size:14px;line-height:1.5;color:#3A4566}
+.jn-agree a{color:#1652F0;font-weight:500}
+.jn-cb{width:22px;height:22px;flex-shrink:0;margin-top:1px;padding:0;border-radius:7px;border:1.5px solid #CBD3E6;background:#FFFFFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.jn-cb::after{content:'';position:absolute;inset:-11px}
+.jn-cb svg{display:none}
+.jn-agree.on .jn-cb{background:#1652F0;border-color:#1652F0}
+.jn-agree.on .jn-cb svg{display:block}
+.jn-dlg.doc{width:720px}
+.jn-doch h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em}
+.jn-doch{margin-bottom:18px}
+.jn-terms-l{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:16px}
+.jn-terms-l li::marker{color:#1652F0;font-weight:600}
+.jn-terms-l b{font-size:15.5px;font-weight:600}
+.jn-terms-l p{margin:4px 0 0 0;font-size:14.5px;line-height:1.6;color:#3A4566}
+.jn-rd{display:flex;align-items:center;gap:6px;margin-right:auto;font-size:13px;color:#0F6B45}
+.jn-main.mid{margin-top:60px}
+.jn-orb{position:relative;width:132px;height:132px;margin:0 auto 26px auto;display:flex;align-items:center;justify-content:center}
+.jn-orb .nv-av.lg{width:88px;height:88px}
+.jn-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#1652F0;border-right-color:#9DB8F7;animation:sweep 1.4s linear infinite}
+.jn-ring.b{inset:14px;border-top-color:#5C86FF;border-right-color:transparent;border-left-color:#C8D6FA;animation-duration:2.2s;animation-direction:reverse}
+.jn-setup{list-style:none;margin:26px auto 0 auto;padding:0;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.jn-setup li{display:flex;align-items:center;gap:12px;font-size:15px;color:#3A4566}
+.jn-setup li > svg{width:22px;height:22px;padding:4px;box-sizing:border-box;border-radius:50%;background:#1652F0;color:#FFFFFF}
+.jn-setup li.d{animation:liIn .4s ease both}
+.jn-setup li.d + li.d{animation-delay:.5s}
+.jn-setup li.n{color:#0B1433;font-weight:500;animation:liIn .4s ease 1s both}
+.jn-wait{opacity:.45;cursor:default;box-shadow:none;padding:0 26px}
+.jn-main.out{margin-top:30px;max-width:720px}
+.jn-main.out .ko-emb{margin:0 auto 14px auto}
+.jn-stp{margin-bottom:14px}
+.jn-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:14px;margin-top:28px;text-align:left}
+.jn-rl{padding:16px 18px;border-radius:20px;border:1.5px solid #E6EAF3}
+.jn-rlh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.jn-rlh b{font-size:15px;font-weight:600}
+.jn-rl ol{list-style:none;margin:0;padding:0}
+.jn-rl li{display:flex;align-items:center;gap:12px;padding:9px 0}
+.jn-rl li + li{border-top:1px solid #F0F2F8}
+.jn-rl li div{flex:1;display:flex;flex-direction:column}
+.jn-rl li b{font-size:14px;font-weight:600}
+.jn-rl li small{font-size:12.5px;color:#8A93AD}
+.jn-rl .vd-ic{width:34px;height:34px;border-radius:10px}
+.jn-n{width:24px;height:24px;border-radius:50%;border:1.5px solid #D6DDEE;font-size:11.5px;font-weight:600;color:#8A93AD;display:flex;align-items:center;justify-content:center}
+.jn-gift{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border-radius:20px;border:1.5px solid #F4D98E;background:linear-gradient(135deg,#FFF1CF,#FFFAEB);color:#6B4A00}
+.jn-gift .vd-k{color:#8A5A00;margin-top:8px}
+.jn-gift b{font-size:26px;font-weight:600;color:#3D2700;letter-spacing:-0.02em}
+.jn-gift small{font-size:12.5px;line-height:1.45;color:#8A5A00}
+.jn-gc{animation:bob 4s ease-in-out infinite}
+@media (max-width: 960px){
+.jn-root:has(.jn-page.email) .jn-hq,.jn-root:has(.jn-page.exists) .jn-hq,.jn-root:has(.jn-page.code) .jn-hq,.jn-root:has(.jn-page.codeerr) .jn-hq{display:none}
+.jn-root:has(.jn-page.email) .jn-scene,.jn-root:has(.jn-page.exists) .jn-scene{display:none}
+.jn-inbox{width:150px;margin:0}
+.jn-code{justify-content:space-between;gap:6px}
+.jn-dg{width:46px;height:54px;font-size:21px}
+.jn-dg:nth-child(3){margin-right:4px}
+.jn-err.c{justify-content:flex-start;text-align:left}
+.jn-sum{padding:4px 14px}
+.jn-sum li{align-items:flex-start}
+.jn-in{grid-template-columns:minmax(0,1fr)}
+.jn-main.out .ko-emb{margin:0 0 14px 0}
+.jn-main.mid{margin-top:40px;text-align:center}
+.jn-main.mid .jn-sub{justify-content:center}
+.jn-dlg.doc{width:auto}
+.jn-rd{display:none}
+}
+@media (prefers-reduced-motion: reduce){.jn-ring,.jn-dg.cur::after,.jn-dg.bad,.jn-gc,.jn-setup li{animation:none}}
+.jn-inbox{width:auto;height:170px;max-width:100%;object-fit:contain}
+@media (max-width: 960px){.jn-inbox{height:130px}}
+.jn-sub{display:block;text-align:center}
+.jn-sub .tip{vertical-align:middle;margin-left:2px}
+.ds-in.info{border-color:#9DB8F7;background:#F5F8FF}
+.jn-info{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0 0;padding:12px 14px;border-radius:14px;background:#EAF0FF;text-align:left;font-size:14px;line-height:1.5;color:#3A4566}
+.jn-info svg{color:#1652F0;flex-shrink:0;margin-top:2px}
+.jn-info b{color:#0B1433;font-weight:600}
+.jn-exa{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+.jn-acts.row.c{justify-content:center}
+.jn-setup li > svg{background:#0F6B45}
+.jn-setup li.n .nv-think{gap:12px}
+.jn-note.c{justify-content:center;margin-top:22px}
+.jn-main.mid{max-width:760px}
+.jn-in{grid-template-columns:minmax(0,1fr);max-width:560px;margin-left:auto;margin-right:auto}
+.jn-rl li{gap:14px}
+.jn-rl{position:relative}
+.jn-rl ol{position:relative}
+.jn-rl ol::before{content:'';position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:repeating-linear-gradient(180deg,#C8D6FA 0 4px,transparent 4px 8px)}
+.jn-n{position:relative;z-index:1;background:#FFFFFF;flex-shrink:0}
+.jn-gift{flex-direction:row;align-items:center;gap:14px;padding:12px 18px}
+.jn-gift > div{display:flex;flex-direction:column}
+.jn-gift .vd-k{margin-top:0}
+.jn-gift b{font-size:20px}
+.jn-gift small{margin-left:auto;max-width:210px;text-align:right}
+.jp-stamp{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;background:#E7F5EE;color:#0F6B45;font-size:12px;font-weight:500;animation:jpPop .5s cubic-bezier(.3,1.4,.5,1) 1s both}
+.jn-dtabs a{flex-shrink:0}
+@media (max-height: 760px) and (min-width: 961px){
+.jn-head{height:68px}
+.jn-main{margin-top:8px}
+.jn-h1{font-size:38px}
+.jn-sum li{padding:8px 0}
+.jn-sum{margin-top:18px}
+.jn-acts{margin-top:18px}
+.jn-main.out .ko-emb{transform:scale(.8);margin-bottom:4px}
+.jn-in{margin-top:18px}
+.jn-rl li{padding:6px 0}
+}
+@media (max-width: 960px){
+.jn-sub{text-align:left}
+.jn-why{flex-wrap:wrap;overflow:visible}
+.jn-exa{flex-direction:column;align-items:stretch}
+.jn-exa .ds-btn{justify-content:space-between}
+.jn-exa .ds-link{text-align:center;padding:10px}
+.jn-acts.row.c{flex-direction:column}
+.jn-note.c{justify-content:center}
+.jn-dtabs{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.jn-gift{flex-wrap:wrap}
+.jn-gift small{margin-left:0;max-width:none;text-align:left;flex-basis:100%}
+}
+.jn-exa .ds-link{display:block}
+.jn-rl li.d .jn-n{background:#0F6B45;border-color:#0F6B45;color:#FFFFFF}
+.jn-rl li.d b{color:#3A4566}
+</style>
+</helmet>
+<div class="jn-root">
+<header class="jn-head"><a class="jn-logo" href="#" aria-label="Credalio"><span class="lg-word"></span></a><span class="jn-hq">Already have an account?</span><a class="ds-ghost sm jn-login" href="#">Log in</a></header>
+<sc-if value="{{s_start}}" hint-placeholder-val="{{ true }}"><div class="jn-page start"><main class="jn-main start">
+<span class="jn-eye ob-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Validator Studio</span>
+<h1 class="jn-h1 ob-in">Become a Credalio Validator</h1>
+<p class="jn-sub ob-in2">Review learning in your field, help creators improve and earn for expert work.</p>
+<ul class="jn-why ob-in2"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>About 5 minutes</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2"></path></svg><span>Qualify through training</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Your own AI Copilot</span></li></ul>
+<div class="jn-auth ob-in3"><label class="jn-email"><span class="sr-only">Email address</span><input class="ds-in lg" placeholder="Your email address"></label><a class="ds-btn" href="OB-04-Code.dc.html"><span>Continue with email</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+<div class="jn-or ob-in3"><span>or</span></div>
+<div class="jn-sso ob-in3"><a class="ds-ghost" href="#"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"></path><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.6H2.1v2.9C3.9 20.5 7.7 23 12 23z"></path><path fill="#FBBC05" d="M5.8 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V6.9H2.1C1.4 8.4 1 10.1 1 12s.4 3.6 1.1 5.1z"></path><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 6.9L5.8 9.8C6.7 7.2 9.1 5.4 12 5.4z"></path></svg><span>Continue with Google</span></a><a class="ds-ghost" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0B1433" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"></path></svg><span>Continue with Apple</span></a></div>
+<p class="jn-terms ob-in3">By continuing, you agree to Credalio’s <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+
+</main><aside class="jn-pass l0" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="jp-av q">?</span><div class="jp-id"><b class="jp-n ph">Your name</b><small class="jp-f ph">Your field · years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_email}}" hint-placeholder-val="{{ false }}"><div class="jn-page email"><main class="jn-main start">
+<span class="jn-eye ob-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Validator Studio</span>
+<h1 class="jn-h1 ob-in">Become a Credalio Validator</h1>
+<p class="jn-sub ob-in2">Review learning in your field, help creators improve and earn for expert work.</p>
+<ul class="jn-why ob-in2"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>About 5 minutes</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2"></path></svg><span>Qualify through training</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Your own AI Copilot</span></li></ul>
+<div class="jn-auth ob-in3"><label class="jn-email"><span class="sr-only">Email address</span><input class="ds-in lg ok" value="ada@ononuju.com" aria-label="Email address"><span class="jn-ok"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><a class="ds-btn" href="OB-04-Code.dc.html"><span>Continue with email</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+<div class="jn-or ob-in3"><span>or</span></div>
+<div class="jn-sso ob-in3"><a class="ds-ghost" href="#"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"></path><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.6H2.1v2.9C3.9 20.5 7.7 23 12 23z"></path><path fill="#FBBC05" d="M5.8 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V6.9H2.1C1.4 8.4 1 10.1 1 12s.4 3.6 1.1 5.1z"></path><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 6.9L5.8 9.8C6.7 7.2 9.1 5.4 12 5.4z"></path></svg><span>Continue with Google</span></a><a class="ds-ghost" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0B1433" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"></path></svg><span>Continue with Apple</span></a></div>
+<p class="jn-terms ob-in3">By continuing, you agree to Credalio’s <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+
+</main><aside class="jn-pass l0" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="jp-av q">?</span><div class="jp-id"><b class="jp-n ph">Your name</b><small class="jp-f ph">Your field · years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_exists}}" hint-placeholder-val="{{ false }}"><div class="jn-page exists"><main class="jn-main start">
+<span class="jn-eye ob-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Validator Studio</span>
+<h1 class="jn-h1 ob-in">Become a Credalio Validator</h1>
+<p class="jn-sub ob-in2">Review learning in your field, help creators improve and earn for expert work.</p>
+<ul class="jn-why ob-in2"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>About 5 minutes</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2"></path></svg><span>Qualify through training</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Your own AI Copilot</span></li></ul>
+<div class="jn-auth ob-in3 ex"><label class="jn-email"><span class="sr-only">Email address</span><input class="ds-in lg info" value="ada@ononuju.com"></label></div><p class="jn-info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span><b>You already have a Credalio account.</b> Log in and we’ll add Validator to it. One account for every studio.</span></p><div class="jn-exa"><a class="ds-btn" href="#"><span>Log in to add Validator</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><a class="ds-link sm" href="OB-01-Start.dc.html">Use a different email</a></div>
+<div class="jn-or ob-in3"><span>or</span></div>
+<div class="jn-sso ob-in3"><a class="ds-ghost" href="#"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.1z"></path><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.6H2.1v2.9C3.9 20.5 7.7 23 12 23z"></path><path fill="#FBBC05" d="M5.8 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V6.9H2.1C1.4 8.4 1 10.1 1 12s.4 3.6 1.1 5.1z"></path><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 6.9L5.8 9.8C6.7 7.2 9.1 5.4 12 5.4z"></path></svg><span>Continue with Google</span></a><a class="ds-ghost" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0B1433" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"></path></svg><span>Continue with Apple</span></a></div>
+<p class="jn-terms ob-in3">By continuing, you agree to Credalio’s <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+
+</main><aside class="jn-pass l0" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="jp-av q">?</span><div class="jp-id"><b class="jp-n ph">Your name</b><small class="jp-f ph">Your field · years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_code}}" hint-placeholder-val="{{ false }}"><div class="jn-page code"><main class="jn-main code">
+<img class="jn-inbox ob-in" src="/_blob/7bebd2f6698c2e22710617773bddc545" alt="">
+<h1 class="jn-h1 ob-in">Check your email</h1>
+<p class="jn-sub ob-in2">We sent a 6-digit code to <b>ada@ononuju.com</b>.</p>
+<div class="jn-code ob-in3" role="group" aria-label="6-digit code"><span class="jn-dg f">4</span><span class="jn-dg f">8</span><span class="jn-dg f">1</span><span class="jn-dg cur"></span><span class="jn-dg"></span><span class="jn-dg"></span></div>
+
+<div class="jn-acts ob-in3"><span class="ds-btn jn-wait" aria-disabled="true"><span>Verifies when all 6 digits are in</span></span><p class="jn-resend">New code in <b>0:42</b> · <a href="OB-02-Email.dc.html">Change email</a></p></div>
+</main><aside class="jn-pass l0" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="jp-av q">?</span><div class="jp-id"><b class="jp-n ph">Your name</b><small class="jp-f ph">Your field · years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_codeerr}}" hint-placeholder-val="{{ false }}"><div class="jn-page codeerr"><main class="jn-main code">
+<img class="jn-inbox ob-in" src="/_blob/7bebd2f6698c2e22710617773bddc545" alt="">
+<h1 class="jn-h1 ob-in">Check your email</h1>
+<p class="jn-sub ob-in2">We sent a 6-digit code to <b>ada@ononuju.com</b>.</p>
+<div class="jn-code ob-in3" role="group" aria-label="6-digit code"><span class="jn-dg cur bad"></span><span class="jn-dg bad"></span><span class="jn-dg bad"></span><span class="jn-dg bad"></span><span class="jn-dg bad"></span><span class="jn-dg bad"></span></div>
+<p class="jn-err c"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg><span>That code didn’t work. Type it again, or send a new one.</span></p>
+<div class="jn-acts ob-in3"><span class="ds-btn jn-wait" aria-disabled="true"><span>Verifies when all 6 digits are in</span></span><p class="jn-resend"><a href="#">Send a new code</a> · <a href="OB-02-Email.dc.html">Change email</a></p></div>
+</main><aside class="jn-pass l0" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="jp-av q">?</span><div class="jp-id"><b class="jp-n ph">Your name</b><small class="jp-f ph">Your field · years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_about}}" hint-placeholder-val="{{ false }}"><div class="jn-page about"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 1 of 5, About you"><div class="jn-bar"><i class="n"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span>Step 1 of 5 · <b>About you</b></span></div></div><main class="jn-main">
+<h1 class="jn-h1 ob-in">What should we call you?</h1>
+<p class="jn-sub ob-in2">Only your display name is shown to creators.</p>
+<div class="jn-form ob-in3">
+<div class="jn-g2"><div class="fl"><span class="fl-l">Full legal name <span class="jn-pv"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Private</span><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Used only to verify your identity. Never shown to creators.</span></span></span><input class="ds-in" value="Ada Ononuju" aria-label="Full legal name"></div><div class="fl"><span class="fl-l">Display name<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Creators and teams see this name.</span></span></span><input class="ds-in" value="Ada O." aria-label="Display name"></div></div>
+<div class="jn-g2"><div class="fl"><span class="fl-l">Language</span><label class="sel"><span class="sr-only">Language</span><select class="ds-in"><option>English</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></label></div><div class="fl"><span class="fl-l">Country</span><label class="sel"><span class="sr-only">Country</span><select class="ds-in"><option>Nigeria</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></label></div></div>
+<div class="fl"><span class="fl-l">Time zone<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Detected from your device. It sets your deadlines and meeting times.</span></span></span><label class="sel"><span class="sr-only">Time zone</span><select class="ds-in"><option>Africa/Lagos · WAT (UTC+1)</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></label></div>
+<div class="fl"><span class="fl-l">Do you also create courses on Credalio?<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">We use this to keep you off cases for your own courses.</span></span></span><div class="ds-seg"><button type="button" class="{{ct21}}" aria-pressed="{{at21}}" onClick="{{xt21}}">Yes</button><button type="button" class="{{ct22}}" aria-pressed="{{at22}}" onClick="{{xt22}}">No</button></div></div>
+</div>
+<div class="jn-acts"><a class="ds-btn" href="OB-07-Expertise.dc.html"><span>Add my expertise</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+</main><aside class="jn-pass l0" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f ph">Your field · years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_expertise}}" hint-placeholder-val="{{ false }}"><div class="jn-page expertise"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 2 of 5, Expertise"><div class="jn-bar"><i class="d"></i><i class="n"></i><i class=""></i><i class=""></i><i class=""></i></div><span>Step 2 of 5 · <b>Expertise</b></span></div></div><main class="jn-main">
+<h1 class="jn-h1 ob-in">What’s your expertise?</h1>
+<p class="jn-sub ob-in2">Tell us where you’re strongest. You can add more areas later.</p>
+<div class="jn-form ob-in3">
+<div class="jn-g2"><div class="fl"><span class="fl-l">Industry</span><label class="sel"><span class="sr-only">Industry</span><select class="ds-in"><option>Technology</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></label></div><div class="fl"><span class="fl-l">Domain</span><label class="sel"><span class="sr-only">Domain</span><select class="ds-in"><option>Data &amp; Analytics</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></label></div></div>
+<div class="fl"><span class="fl-l">Specialisation <i class="jn-cnt">3 of 3</i></span><span class="fl-h">Pick up to 3. The first one leads your profile. Untick one to swap.</span><div class="jn-chips full"><button type="button" class="ds-chip {{ct1}}" aria-pressed="{{at1}}" onClick="{{xt1}}"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Data Analysis</span></button><button type="button" class="ds-chip {{ct2}}" aria-pressed="{{at2}}" onClick="{{xt2}}"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>SQL</span></button><button type="button" class="ds-chip {{ct3}}" aria-pressed="{{at3}}" onClick="{{xt3}}"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Business Intelligence</span></button><button type="button" class="ds-chip {{ct4}}" aria-pressed="{{at4}}" onClick="{{xt4}}"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Data Visualisation</span></button><button type="button" class="ds-chip {{ct5}}" aria-pressed="{{at5}}" onClick="{{xt5}}"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Statistics</span></button><button type="button" class="ds-chip {{ct6}}" aria-pressed="{{at6}}" onClick="{{xt6}}"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Machine Learning</span></button></div></div>
+<div class="fl"><span class="fl-l">Years in this field<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">What you add here is claimed, not approved yet. Evidence and assessments check it later.</span></span></span><div class="ds-seg"><button type="button" class="{{ct7}}" aria-pressed="{{at7}}" onClick="{{xt7}}">Under 3</button><button type="button" class="{{ct8}}" aria-pressed="{{at8}}" onClick="{{xt8}}">3–7</button><button type="button" class="{{ct9}}" aria-pressed="{{at9}}" onClick="{{xt9}}">8+</button></div></div>
+</div>
+<div class="jn-acts"><a class="ds-btn" href="OB-08-Roles.dc.html"><span>Choose my roles</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+</main><aside class="jn-pass l1" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-ph">Roles appear here</div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_roles}}" hint-placeholder-val="{{ false }}"><div class="jn-page roles"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 3 of 5, Roles"><div class="jn-bar"><i class="d"></i><i class="d"></i><i class="n"></i><i class=""></i><i class=""></i></div><span>Step 3 of 5 · <b>Roles</b></span></div></div><main class="jn-main wide">
+<h1 class="jn-h1 ob-in">Which roles do you want?</h1>
+<p class="jn-sub ob-in2">Choose one or more. Each role is qualified <span class="nw">separately.<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Who leads a case is decided per case by the roles assigned. It isn’t a role you pick here.</span></span></span></p>
+<div class="jn-roles ob-in3"><div class="jn-role {{ct10}}"><button type="button" class="jn-rsel" aria-pressed="{{at10}}" onClick="{{xt10}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><span class="jn-rt"><b>Subject Matter Validator</b><small>Is the content accurate, current and deep enough?</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><a class="jn-more" href="OB-08b-RoleDetailsSMV.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>What this role involves</span></a></div><div class="jn-role {{ct11}}"><button type="button" class="jn-rsel" aria-pressed="{{at11}}" onClick="{{xt11}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><span class="jn-rt"><b>Educational Validator</b><small>Does the course help people learn: outcomes, structure, activities?</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><a class="jn-more" href="OB-08b-RoleDetailsEV.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>What this role involves</span></a></div><div class="jn-role {{ct12}}"><button type="button" class="jn-rsel" aria-pressed="{{at12}}" onClick="{{xt12}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><span class="jn-rt"><b>Assessment Validator</b><small>Do quizzes and projects really measure the outcomes?</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><a class="jn-more" href="OB-08b-RoleDetailsAV.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>What this role involves</span></a></div></div>
+<div class="jn-also ob-in3"><span class="vd-k">Later, after you qualify in a core role</span><div class="jn-chips"><span class="ds-tag line lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>AI Review</span><span class="ds-tag line lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Security &amp; Privacy Review</span></div></div>
+<div class="jn-acts ob-in3"><a class="ds-btn" href="OB-09-RoleAreas.dc.html"><span>Set my areas</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+</main><aside class="jn-pass l2" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_areas}}" hint-placeholder-val="{{ false }}"><div class="jn-page areas"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 3 of 5, Roles · areas"><div class="jn-bar"><i class="d"></i><i class="d"></i><i class="n"></i><i class=""></i><i class=""></i></div><span>Step 3 of 5 · <b>Roles · areas</b></span></div></div><main class="jn-main wide">
+<h1 class="jn-h1 ob-in">Your areas for each role</h1>
+<p class="jn-sub ob-in2">We copied your expertise to each role. Change any role on its <span class="nw">own.<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">You might explain a topic well but assess it differently, so each role keeps its own areas.</span></span></span></p>
+<div class="jn-areas ob-in3"><section class="jn-area"><div class="jn-ah"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b><a class="ds-link sm" href="#">Edit</a></div>
+<p class="jn-crumb">Technology <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg> Data &amp; Analytics · 8+ years</p>
+<div class="jn-chips"><span class="ds-tag blue lg">Data Analysis</span><span class="ds-tag blue lg">SQL</span><span class="ds-tag blue lg">Business Intelligence</span></div>
+<button type="button" class="jn-add"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Add another area</span></button></section><section class="jn-area"><div class="jn-ah"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><b>Educational Validator</b><a class="ds-link sm" href="#">Edit</a></div>
+<p class="jn-crumb">Technology <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg> Data &amp; Analytics · 8+ years</p>
+<div class="jn-chips"><span class="ds-tag blue lg">Data Analysis</span><span class="ds-tag blue lg">SQL</span><span class="ds-tag blue lg">Business Intelligence</span></div>
+<button type="button" class="jn-add"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Add another area</span></button></section></div>
+<div class="jn-acts ob-in3"><a class="ds-btn" href="OB-10-Copilot.dc.html"><span>Choose my Copilot</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+</main><aside class="jn-pass l2" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_copilot}}" hint-placeholder-val="{{ false }}"><div class="jn-page copilot"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 4 of 5, Copilot"><div class="jn-bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i class=""></i></div><span>Step 4 of 5 · <b>Copilot</b></span></div></div><main class="jn-main wide">
+<h1 class="jn-h1 ob-in">Choose your Copilot</h1>
+<p class="jn-sub ob-in2">It explains and organises your work. Decisions are always yours.</p>
+<div class="jn-cop ob-in3">
+<div class="jn-cr">
+<div class="jn-cps" role="radiogroup" aria-label="Copilot"><button type="button" class="jn-cp {{ct13}}" aria-pressed="{{at13}}" onClick="{{xt13}}"><span class="jn-cpi"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><b>Nova</b><span class="jn-cpk"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="jn-cp {{ct14}}" aria-pressed="{{at14}}" onClick="{{xt14}}"><span class="jn-cpi"><img src="/_blob/5cba0cc0c0e284b8b758253dbb1f7049" alt=""></span><b>Maya</b><span class="jn-cpk"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="jn-cp {{ct15}}" aria-pressed="{{at15}}" onClick="{{xt15}}"><span class="jn-cpi"><img src="/_blob/9c72b2cb3caeaa7f2c136dd53353b994" alt=""></span><b>Alex</b><span class="jn-cpk"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="jn-cp {{ct16}}" aria-pressed="{{at16}}" onClick="{{xt16}}"><span class="jn-cpi"><img src="/_blob/8d6bfd200d6e1b79ad21878384f40b55" alt=""></span><b>Sage</b><span class="jn-cpk"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div>
+<div class="jn-g2"><div class="fl"><span class="fl-l">Name<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Up to 30 characters. Change it any time in Settings.</span></span></span><input class="ds-in" value="Nova" maxlength="30" aria-label="Copilot name"></div><div class="fl"><span class="fl-l">Style</span><div class="jn-stys"><button type="button" class="jn-sty {{ct17}}" aria-pressed="{{at17}}" onClick="{{xt17}}"><span class="jn-si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span><span><b>Concise</b><small>Short, direct answers</small></span><span class="jn-sck"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="jn-sty {{ct18}}" aria-pressed="{{at18}}" onClick="{{xt18}}"><span class="jn-si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><b>Collaborative</b><small>Thinks it through with you</small></span><span class="jn-sck"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="jn-sty {{ct19}}" aria-pressed="{{at19}}" onClick="{{xt19}}"><span class="jn-si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><span><b>Detailed</b><small>Explains the why</small></span><span class="jn-sck"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="jn-sty {{ct20}}" aria-pressed="{{at20}}" onClick="{{xt20}}"><span class="jn-si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><span><b>Proactive</b><small>Flags gaps you can check</small></span><span class="jn-sck"><svg class="ck" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div></div></div>
+<div class="jn-prev"><div class="jn-pb nova-card"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><span class="nv-think" role="status"><span class="nv-orb" aria-hidden="true"><i></i></span><span class="nv-tt">Nova is reading your roles…</span></span><p>Hi Ada. Shall we look at what Subject Matter validators check first? I’ll keep notes as we go, and you decide what matters.</p><small>Preview only. No Creio used.</small></div></div>
+<div class="jn-acts left row"><a class="ds-btn" href="OB-11-Review.dc.html"><span>Review and finish</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><p class="jn-note">Same Copilot in every studio<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">If you also create on Credalio, you can keep this Copilot or pick one just for validation.</span></span></p></div>
+</div></div>
+</main><aside class="jn-pass l3" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-cop"><span class="nv-av sm"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_review}}" hint-placeholder-val="{{ false }}"><div class="jn-page review"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 5 of 5, Review"><div class="jn-bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></div><span>Step 5 of 5 · <b>Review</b></span></div></div><main class="jn-main">
+<h1 class="jn-h1 ob-in">Almost there</h1>
+<p class="jn-sub ob-in2">Check your details, then create your validator profile.</p>
+<ul class="jn-sum ob-in3"><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><span class="vd-k">About you</span><b>Ada Ononuju · English · Nigeria · WAT (UTC+1)</b></div><a class="ds-link sm" href="OB-06-About.dc.html">Edit</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><div><span class="vd-k">Expertise</span><b>Data &amp; Analytics · 8+ years · Data Analysis, SQL, BI</b></div><a class="ds-link sm" href="OB-07-Expertise.dc.html">Edit</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg></span><div><span class="vd-k">Roles</span><b>Subject Matter · Educational</b></div><a class="ds-link sm" href="OB-08-Roles.dc.html">Edit</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" fill="currentColor" stroke="none"></path></svg></span><div><span class="vd-k">Copilot</span><b>Nova · Collaborative</b></div><a class="ds-link sm" href="OB-10-Copilot.dc.html">Edit</a></li></ul>
+<div class="jn-agree {{ct23}} ob-in3"><button type="button" class="jn-cb" role="checkbox" aria-checked="{{at23}}" onClick="{{xt23}}" aria-label="I agree"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button><span>I agree to the <a href="OB-11b-TermsView.dc.html">Validator Terms</a> and <a href="OB-11b-TermsView.dc.html">Code of Conduct</a>, and I’ve read the <a href="OB-11b-TermsView.dc.html">Privacy Policy</a>.</span></div>
+<div class="jn-acts row c"><a class="ds-btn" href="OB-12-Creating.dc.html"><span>Create my validator profile</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><p class="jn-note">Nothing is sent for review yet<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Next, your Readiness list has 4 items. Profile and agreements are done at sign-up; then your identity check and your evidence, at your own pace.</span></span></p></div>
+</main><aside class="jn-pass l3" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-cop"><span class="nv-av sm"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_creating}}" hint-placeholder-val="{{ false }}"><div class="jn-page creating"><main class="jn-main mid">
+<div class="jn-orb ob-in"><span class="jn-ring"></span><span class="jn-ring b"></span><span class="nv-av lg"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span></div>
+<h1 class="jn-h1 ob-in2">Setting up your Validator Studio</h1>
+<p class="jn-sub ob-in2">This takes a few seconds.</p>
+<ul class="jn-setup ob-in3"><li class="d"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Creating your validator profile</span></li><li class="d"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Preparing your Readiness list</span></li><li class="n"><span class="nv-think" role="status"><span class="nv-orb" aria-hidden="true"><i></i></span><span class="nv-tt">Waking up Nova…</span></span></li></ul>
+<p class="jn-note c ob-in3">You’ll go straight on when it’s ready.</p>
+</main><aside class="jn-pass l3" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-cop"><span class="nv-av sm"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div></div>
+</aside></div></sc-if>
+<sc-if value="{{s_in}}" hint-placeholder-val="{{ false }}"><div class="jn-page in"><main class="jn-main out">
+<div class="ko-emb ko-v ob-in" aria-hidden="true"><span class="cf" aria-hidden="true"><i style="--x:271;--y:-84;--f:438;--d:2.82s;--dl:0.34s;--sw:12px;--sd:0.81s;--fd:0.62s;--rx:-0.39;--r:-57deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:61;--y:-94;--f:453;--d:3.38s;--dl:0.38s;--sw:14px;--sd:0.48s;--fd:0.58s;--rx:0.76;--r:73deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:177;--y:-104;--f:399;--d:2.88s;--dl:0.27s;--sw:6px;--sd:0.49s;--fd:1.04s;--rx:-0.19;--r:61deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:132;--y:-105;--f:408;--d:2.68s;--dl:0.43s;--sw:10px;--sd:0.83s;--fd:0.84s;--rx:0.92;--r:-80deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-185;--y:-22;--f:478;--d:3.08s;--dl:0.20s;--sw:12px;--sd:0.80s;--fd:0.75s;--rx:-0.83;--r:5deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:297;--y:-43;--f:404;--d:2.72s;--dl:0.20s;--sw:13px;--sd:0.53s;--fd:0.97s;--rx:-0.11;--r:-32deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#AFC1F5"></s></b></i><i style="--x:-67;--y:-11;--f:466;--d:3.77s;--dl:0.37s;--sw:15px;--sd:0.46s;--fd:0.69s;--rx:0.99;--r:74deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-293;--y:-129;--f:380;--d:3.33s;--dl:0.45s;--sw:9px;--sd:0.48s;--fd:0.71s;--rx:0.27;--r:-77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-82;--y:-86;--f:428;--d:3.29s;--dl:0.46s;--sw:7px;--sd:0.52s;--fd:1.23s;--rx:0.64;--r:-17deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-218;--y:-61;--f:448;--d:3.07s;--dl:0.33s;--sw:6px;--sd:0.47s;--fd:0.63s;--rx:0.02;--r:-15deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:153;--y:-95;--f:470;--d:3.19s;--dl:0.35s;--sw:15px;--sd:0.89s;--fd:0.64s;--rx:-0.04;--r:77deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-140;--y:-21;--f:381;--d:2.92s;--dl:0.32s;--sw:6px;--sd:0.53s;--fd:0.83s;--rx:0.14;--r:-47deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#6E96FF"></s></b></i><i style="--x:-88;--y:-25;--f:445;--d:3.43s;--dl:0.37s;--sw:7px;--sd:0.47s;--fd:0.56s;--rx:0.82;--r:-1deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-306;--y:-60;--f:453;--d:2.98s;--dl:0.50s;--sw:6px;--sd:0.70s;--fd:1.10s;--rx:0.80;--r:-47deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#3BB273"></s></b></i><i style="--x:-94;--y:-54;--f:467;--d:3.10s;--dl:0.43s;--sw:14px;--sd:0.71s;--fd:1.02s;--rx:-0.24;--r:69deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:69;--y:-138;--f:479;--d:3.66s;--dl:0.41s;--sw:9px;--sd:0.78s;--fd:0.99s;--rx:-0.12;--r:58deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:-121;--y:-137;--f:475;--d:2.74s;--dl:0.43s;--sw:12px;--sd:0.67s;--fd:1.22s;--rx:-0.26;--r:-44deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-100;--y:-19;--f:404;--d:3.09s;--dl:0.26s;--sw:12px;--sd:0.81s;--fd:1.12s;--rx:-0.60;--r:-26deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-179;--y:-21;--f:393;--d:3.02s;--dl:0.47s;--sw:6px;--sd:0.48s;--fd:1.29s;--rx:0.64;--r:-52deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:211;--y:-96;--f:447;--d:3.46s;--dl:0.45s;--sw:12px;--sd:0.59s;--fd:1.17s;--rx:-0.44;--r:75deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:114;--y:-110;--f:444;--d:3.28s;--dl:0.39s;--sw:10px;--sd:0.54s;--fd:1.13s;--rx:-0.47;--r:-44deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:309;--y:-133;--f:433;--d:3.37s;--dl:0.30s;--sw:6px;--sd:0.54s;--fd:1.17s;--rx:-0.49;--r:-78deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#F6C343"></s></b></i><i style="--x:-175;--y:-40;--f:474;--d:3.20s;--dl:0.50s;--sw:7px;--sd:0.83s;--fd:1.07s;--rx:-0.55;--r:25deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-236;--y:-86;--f:470;--d:3.05s;--dl:0.36s;--sw:14px;--sd:0.81s;--fd:1.26s;--rx:-0.07;--r:-28deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:142;--y:-35;--f:451;--d:2.86s;--dl:0.47s;--sw:15px;--sd:0.89s;--fd:0.95s;--rx:0.58;--r:2deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#0F6B45"></s></b></i><i style="--x:262;--y:-30;--f:388;--d:3.13s;--dl:0.36s;--sw:13px;--sd:0.67s;--fd:0.57s;--rx:0.62;--r:-64deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:191;--y:-125;--f:458;--d:2.77s;--dl:0.23s;--sw:11px;--sd:0.78s;--fd:1.18s;--rx:0.38;--r:46deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#6E96FF"></s></b></i><i style="--x:165;--y:-88;--f:463;--d:3.27s;--dl:0.23s;--sw:11px;--sd:0.86s;--fd:0.74s;--rx:0.34;--r:76deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-125;--y:-130;--f:407;--d:3.20s;--dl:0.31s;--sw:7px;--sd:0.45s;--fd:0.83s;--rx:0.08;--r:-69deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-241;--y:-136;--f:473;--d:3.15s;--dl:0.47s;--sw:14px;--sd:0.63s;--fd:0.73s;--rx:-0.01;--r:6deg"><b><s style="width:7px;height:7px;border-radius:50%;background:#1652F0"></s></b></i><i style="--x:256;--y:-19;--f:432;--d:2.73s;--dl:0.31s;--sw:6px;--sd:0.57s;--fd:1.08s;--rx:0.95;--r:-71deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i><i style="--x:-220;--y:-148;--f:452;--d:2.89s;--dl:0.34s;--sw:10px;--sd:0.71s;--fd:1.19s;--rx:0.25;--r:-30deg"><b><s style="width:5px;height:12px;border-radius:1.5px;background:#1652F0"></s></b></i><i style="--x:-305;--y:-61;--f:441;--d:3.25s;--dl:0.46s;--sw:11px;--sd:0.55s;--fd:0.71s;--rx:0.09;--r:70deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#AFC1F5"></s></b></i><i style="--x:-171;--y:-46;--f:470;--d:2.98s;--dl:0.28s;--sw:15px;--sd:0.55s;--fd:1.30s;--rx:0.78;--r:-46deg"><b><s style="width:8px;height:10px;border-radius:1.5px;background:#F6C343"></s></b></i></span><span class="ko-halo"></span><span class="ko-disc"><svg class="ko-tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1"></path></svg></span></div>
+<span class="ds-tag green lg jn-stp ob-in"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Profile created</span>
+<h1 class="jn-h1 ob-in2">Ada, you’re on your way to becoming a Validator.</h1>
+<p class="jn-sub ob-in2">Your Readiness list shows what to finish before your application is reviewed.</p>
+<div class="jn-in ob-in3">
+<section class="jn-rl"><div class="jn-rlh"><b>Your Readiness list</b><span class="vd-k">2 of 4 done · about 45 min to go</span></div><ol><li class="d"><span class="jn-n"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span class="vd-ic ok"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><b>Profile basics</b><small>Done at sign-up</small></div></li><li class="d"><span class="jn-n"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span class="vd-ic ok"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><div><b>Agreements &amp; declarations</b><small>Signed just now</small></div></li><li class=""><span class="jn-n">3</span><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div><b>Verify your identity</b><small>About 5 min</small></div></li><li class=""><span class="jn-n">4</span><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>Credentials &amp; evidence</b><small>About 20 min per role</small></div></li></ol></section>
+<section class="jn-gift"><span class="jn-gc"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0; display: block"><defs><linearGradient id="jgifta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"></stop><stop offset="0.45" stop-color="#F6C343"></stop><stop offset="1" stop-color="#D08A12"></stop></linearGradient><linearGradient id="jgiftb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"></stop><stop offset="1" stop-color="#E2A024"></stop></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity="0.35"></circle><circle cx="32" cy="32" r="29" fill="url(#jgifta)"></circle><circle cx="32" cy="32" r="22" fill="url(#jgiftb)" stroke="#FFF1C2" stroke-opacity="0.7" stroke-width="1.5"></circle><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"></path><ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 23 19)"></ellipse></svg></span><div><span class="vd-k">Starter gift</span><b>200 Creio</b></div><small>For your work with Nova. The cost is always shown first.</small></section>
+</div>
+<div class="jn-acts"><a class="ds-btn" href="D-01-NewJoined.dc.html"><span>Enter Validator Studio</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><p class="jn-note">You can explore now. Assignments start once you’re qualified.</p></div>
+</main><aside class="jn-pass l4" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-cop"><span class="nv-av sm"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div><span class="jp-stamp"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Profile created · Readiness 2 of 4</span></div>
+</aside></div></sc-if>
+
+<sc-if value="{{s_roledetail}}" hint-placeholder-val="{{ false }}"><div class="jn-page roles"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 3 of 5, Roles"><div class="jn-bar"><i class="d"></i><i class="d"></i><i class="n"></i><i class=""></i><i class=""></i></div><span>Step 3 of 5 · <b>Roles</b></span></div></div><main class="jn-main wide">
+<h1 class="jn-h1 ob-in">Which roles do you want?</h1>
+<p class="jn-sub ob-in2">Choose one or more. Each role is qualified <span class="nw">separately.<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Who leads a case is decided per case by the roles assigned. It isn’t a role you pick here.</span></span></span></p>
+<div class="jn-roles ob-in3"><div class="jn-role {{ct10}}"><button type="button" class="jn-rsel" aria-pressed="{{at10}}" onClick="{{xt10}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><span class="jn-rt"><b>Subject Matter Validator</b><small>Is the content accurate, current and deep enough?</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><a class="jn-more" href="OB-08b-RoleDetailsSMV.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>What this role involves</span></a></div><div class="jn-role {{ct11}}"><button type="button" class="jn-rsel" aria-pressed="{{at11}}" onClick="{{xt11}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><span class="jn-rt"><b>Educational Validator</b><small>Does the course help people learn: outcomes, structure, activities?</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><a class="jn-more" href="OB-08b-RoleDetailsEV.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>What this role involves</span></a></div><div class="jn-role {{ct12}}"><button type="button" class="jn-rsel" aria-pressed="{{at12}}" onClick="{{xt12}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><span class="jn-rt"><b>Assessment Validator</b><small>Do quizzes and projects really measure the outcomes?</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><a class="jn-more" href="OB-08b-RoleDetailsAV.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>What this role involves</span></a></div></div>
+<div class="jn-also ob-in3"><span class="vd-k">Later, after you qualify in a core role</span><div class="jn-chips"><span class="ds-tag line lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>AI Review</span><span class="ds-tag line lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Security &amp; Privacy Review</span></div></div>
+<div class="jn-acts ob-in3"><a class="ds-btn" href="OB-09-RoleAreas.dc.html"><span>Set my areas</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div>
+</main><aside class="jn-pass l2" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-ph">Your Copilot appears here</div></div>
+</aside></div><sc-if value="{{r_sm}}" hint-placeholder-val="{{ false }}"><a class="jn-scrim" href="OB-08-Roles.dc.html" aria-label="Close"></a>
+<div class="jn-dlg" role="dialog" aria-modal="true" aria-label="Subject Matter Validator">
+<div class="jn-dh"><div class="jn-dtabs" role="tablist"><a href="OB-08b-RoleDetailsSMV.dc.html" class="on" role="tab" aria-selected="true"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Subject Matter</a><a href="OB-08b-RoleDetailsEV.dc.html" class="" role="tab" aria-selected="false"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Educational</a><a href="OB-08b-RoleDetailsAV.dc.html" class="" role="tab" aria-selected="false">Assessment</a></div><a class="ds-x sm" href="OB-08-Roles.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+<div class="jn-dbody"><div class="jn-dhero"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><div><h2>Subject Matter Validator</h2><p>Checks the course is accurate, current and deep enough for its level.</p></div></div>
+<div class="jn-dfacts"><div><span class="vd-k">Typical case</span><b>4–6 hours</b></div><div><span class="vd-k">Pay per case</span><b>₦45,000</b></div><div><span class="vd-k">Pass mark</span><b>80%</b></div></div>
+<div class="jn-dg"><section><h3>What you’ll review</h3><ul class="vd-chk"><li><span class="vd-dot"></span><div><b>Facts, examples and terminology are correct and up to date</b></div></li><li><span class="vd-dot"></span><div><b>Depth matches the stated level and outcomes</b></div></li><li><span class="vd-dot"></span><div><b>Sources, tools and versions are current</b></div></li></ul></section><section><h3>What you’ll need to qualify</h3><ul class="jn-need"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>5+ years of hands-on work in the area</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>Evidence of recent practice: work samples, portfolio or publications</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>At least one credential or reference for the area</span></li></ul></section></div>
+<section class="jn-dpath"><h3>Before you get assignments</h3><ol><li><span class="jn-pn">1</span><span>Application approved</span></li><li><span class="jn-pn">2</span><span>Orientation</span></li><li><span class="jn-pn">3</span><span>Role training</span></li><li><span class="jn-pn">4</span><span>Workspace assessment</span></li></ol></section></div>
+<div class="jn-dacts"><span class="ds-tag blue lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Selected</span><a class="ds-link sm jn-rm" href="OB-08-Roles.dc.html">Remove this role</a></div></div></sc-if><sc-if value="{{r_ev}}" hint-placeholder-val="{{ false }}"><a class="jn-scrim" href="OB-08-Roles.dc.html" aria-label="Close"></a>
+<div class="jn-dlg" role="dialog" aria-modal="true" aria-label="Educational Validator">
+<div class="jn-dh"><div class="jn-dtabs" role="tablist"><a href="OB-08b-RoleDetailsSMV.dc.html" class="" role="tab" aria-selected="false"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Subject Matter</a><a href="OB-08b-RoleDetailsEV.dc.html" class="on" role="tab" aria-selected="true"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Educational</a><a href="OB-08b-RoleDetailsAV.dc.html" class="" role="tab" aria-selected="false">Assessment</a></div><a class="ds-x sm" href="OB-08-Roles.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+<div class="jn-dbody"><div class="jn-dhero"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><div><h2>Educational Validator</h2><p>Checks the course helps people learn: clear outcomes, sensible structure, useful activities.</p></div></div>
+<div class="jn-dfacts"><div><span class="vd-k">Typical case</span><b>3–5 hours</b></div><div><span class="vd-k">Pay per case</span><b>₦40,000</b></div><div><span class="vd-k">Pass mark</span><b>80%</b></div></div>
+<div class="jn-dg"><section><h3>What you’ll review</h3><ul class="vd-chk"><li><span class="vd-dot"></span><div><b>Learning outcomes are clear and measurable</b></div></li><li><span class="vd-dot"></span><div><b>Lessons build in a sensible order</b></div></li><li><span class="vd-dot"></span><div><b>Activities and examples help learners practise</b></div></li></ul></section><section><h3>What you’ll need to qualify</h3><ul class="jn-need"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>5+ years in training, facilitation or instructional design</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>Evidence of programmes you designed or delivered</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>A training qualification or reference (recommended)</span></li></ul></section></div>
+<section class="jn-dpath"><h3>Before you get assignments</h3><ol><li><span class="jn-pn">1</span><span>Application approved</span></li><li><span class="jn-pn">2</span><span>Orientation</span></li><li><span class="jn-pn">3</span><span>Role training</span></li><li><span class="jn-pn">4</span><span>Workspace assessment</span></li></ol></section></div>
+<div class="jn-dacts"><span class="ds-tag blue lg"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Selected</span><a class="ds-link sm jn-rm" href="OB-08-Roles.dc.html">Remove this role</a></div></div></sc-if><sc-if value="{{r_av}}" hint-placeholder-val="{{ false }}"><a class="jn-scrim" href="OB-08-Roles.dc.html" aria-label="Close"></a>
+<div class="jn-dlg" role="dialog" aria-modal="true" aria-label="Assessment Validator">
+<div class="jn-dh"><div class="jn-dtabs" role="tablist"><a href="OB-08b-RoleDetailsSMV.dc.html" class="" role="tab" aria-selected="false"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Subject Matter</a><a href="OB-08b-RoleDetailsEV.dc.html" class="" role="tab" aria-selected="false"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Educational</a><a href="OB-08b-RoleDetailsAV.dc.html" class="on" role="tab" aria-selected="true">Assessment</a></div><a class="ds-x sm" href="OB-08-Roles.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+<div class="jn-dbody"><div class="jn-dhero"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><div><h2>Assessment Validator</h2><p>Checks quizzes, assignments and projects really measure the outcomes.</p></div></div>
+<div class="jn-dfacts"><div><span class="vd-k">Typical case</span><b>3–4 hours</b></div><div><span class="vd-k">Pay per case</span><b>₦40,000</b></div><div><span class="vd-k">Pass mark</span><b>80%</b></div></div>
+<div class="jn-dg"><section><h3>What you’ll review</h3><ul class="vd-chk"><li><span class="vd-dot"></span><div><b>Questions match the outcomes they claim to test</b></div></li><li><span class="vd-dot"></span><div><b>Marking criteria are fair and clear</b></div></li><li><span class="vd-dot"></span><div><b>Difficulty fits the level, with no trick questions</b></div></li></ul></section><section><h3>What you’ll need to qualify</h3><ul class="jn-need"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>5+ years writing or marking assessments</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>Examples of assessments or rubrics you created</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>An assessment or training credential (recommended)</span></li></ul></section></div>
+<section class="jn-dpath"><h3>Before you get assignments</h3><ol><li><span class="jn-pn">1</span><span>Application approved</span></li><li><span class="jn-pn">2</span><span>Orientation</span></li><li><span class="jn-pn">3</span><span>Role training</span></li><li><span class="jn-pn">4</span><span>Workspace assessment</span></li></ol></section></div>
+<div class="jn-dacts"><a class="ds-btn sm2" href="OB-08-Roles.dc.html"><span>Choose this role</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></sc-if></sc-if>
+<sc-if value="{{s_terms}}" hint-placeholder-val="{{ false }}"><div class="jn-page review"><div class="jn-track"><a class="ds-ghost sm jn-back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg><span>Back</span></a><div class="jn-steps" aria-label="Step 5 of 5, Review"><div class="jn-bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></div><span>Step 5 of 5 · <b>Review</b></span></div></div><main class="jn-main">
+<h1 class="jn-h1 ob-in">Almost there</h1>
+<p class="jn-sub ob-in2">Check your details, then create your validator profile.</p>
+<ul class="jn-sum ob-in3"><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><span class="vd-k">About you</span><b>Ada Ononuju · English · Nigeria · WAT (UTC+1)</b></div><a class="ds-link sm" href="OB-06-About.dc.html">Edit</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><div><span class="vd-k">Expertise</span><b>Data &amp; Analytics · 8+ years · Data Analysis, SQL, BI</b></div><a class="ds-link sm" href="OB-07-Expertise.dc.html">Edit</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg></span><div><span class="vd-k">Roles</span><b>Subject Matter · Educational</b></div><a class="ds-link sm" href="OB-08-Roles.dc.html">Edit</a></li><li><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" fill="currentColor" stroke="none"></path></svg></span><div><span class="vd-k">Copilot</span><b>Nova · Collaborative</b></div><a class="ds-link sm" href="OB-10-Copilot.dc.html">Edit</a></li></ul>
+<div class="jn-agree {{ct23}} ob-in3"><button type="button" class="jn-cb" role="checkbox" aria-checked="{{at23}}" onClick="{{xt23}}" aria-label="I agree"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button><span>I agree to the <a href="OB-11b-TermsView.dc.html">Validator Terms</a> and <a href="OB-11b-TermsView.dc.html">Code of Conduct</a>, and I’ve read the <a href="OB-11b-TermsView.dc.html">Privacy Policy</a>.</span></div>
+<div class="jn-acts row c"><a class="ds-btn" href="OB-12-Creating.dc.html"><span>Create my validator profile</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><p class="jn-note">Nothing is sent for review yet<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Next, your Readiness list has 4 items. Profile and agreements are done at sign-up; then your identity check and your evidence, at your own pace.</span></span></p></div>
+</main><aside class="jn-pass l3" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
+<div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-cop"><span class="nv-av sm"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div></div>
+</aside></div><a class="jn-scrim" href="OB-11-Review.dc.html" aria-label="Close"></a>
+<div class="jn-dlg doc" role="dialog" aria-modal="true" aria-label="Validator Terms">
+<div class="jn-dh"><div class="jn-dtabs" role="tablist"><a class="on" role="tab" aria-selected="true" href="#">Validator Terms</a><a role="tab" aria-selected="false" href="#">Code of Conduct</a><a role="tab" aria-selected="false" href="#">Privacy Policy</a></div><a class="ds-x sm" href="OB-11-Review.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+<div class="jn-dbody"><div class="jn-doch"><h2>Validator Terms</h2><span class="vd-k">v1.0 · 1 Nov 2026 · 4 min read</span></div>
+<ol class="jn-terms-l"><li><b>Your role</b><p>You review independently, only within your approved roles and areas. Your recommendation is yours; the final decision is made by an authorised decision-maker.</p></li><li><b>Confidentiality</b><p>Creator content and case data stay inside the secure workspace. You don’t copy, share or reuse them, during a case or after it.</p></li><li><b>Conduct</b><p>You declare conflicts of interest before you accept a case, decline gifts from creators, and report anything that could affect a fair review.</p></li><li><b>Your AI Copilot</b><p>Nova helps you understand and organise. It never makes or changes a validation decision, and it pauses during knowledge checks and assessments.</p></li><li><b>Payment</b><p>Fees are set per case and shown before you accept. Earnings are paid out to your verified account; you’re responsible for your own taxes.</p></li></ol></div>
+<div class="jn-dacts"><span class="jn-rd"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>You’ve reached the end</span><a class="ds-ghost sm" href="OB-11-Review.dc.html">Back to review</a></div></div></sc-if>
+<div class="jn-scene" aria-hidden="true"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var T0 = {"t1": true, "t2": true, "t3": true, "t4": false, "t5": false, "t6": false, "t7": false, "t8": false, "t9": true, "t10": true, "t11": true, "t12": false, "t13": true, "t14": false, "t15": false, "t16": false, "t17": false, "t18": true, "t19": false, "t20": false, "t21": false, "t22": true, "t23": true}, G = {"t7": "g7", "t8": "g7", "t9": "g7", "t13": "cop", "t14": "cop", "t15": "cop", "t16": "cop", "t17": "sty", "t18": "sty", "t19": "sty", "t20": "sty", "t21": "g21", "t22": "g21"};
+function togVals(self) {
+  var t = self.state.t || T0, v = {};
+  Object.keys(T0).forEach(function (k) {
+    v['c'.concat(k)] = t[k] ? 'on' : ''; v['a'.concat(k)] = t[k] ? 'true' : 'false';
+    v['x'.concat(k)] = function () {
+      var n = Object.assign({}, t);
+      if (G[k]) { Object.keys(G).forEach(function (j) { if (G[j] === G[k]) n[j] = false; }); n[k] = true; } else n[k] = !t[k];
+      self.setState({ t: n });
+    };
+  });
+  return v;
+}
+var ST = ["start", "email", "exists", "code", "codeerr", "about", "expertise", "roles", "areas", "copilot", "review", "creating", "in", "roledetail", "terms"];
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.props.step || 'start', r = this.props.role || 'sm', v = togVals(this);
+    ST.forEach(function (k) { v['s_'.concat(k)] = k === s; });
+    ['sm', 'ev', 'av'].forEach(function (k) { v['r_'.concat(k)] = k === r; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

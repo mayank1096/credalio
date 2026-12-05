@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator · orientation · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-link.off{opacity:.45;pointer-events:none}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.blue{background:#EAF0FF;color:#0E3BB8}
+.ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-tag.lg{height:30px;padding:0 12px;font-size:13px}
+.ko-v.am{--k:#B97A10;--kb:#FFF4E0}
+.ko-v.cb{--k:#1652F0;--kb:#EAF0FF}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.ko-v{--k:#0F6B45;--kb:#E7F5EE}
+.ko-emb{position:relative;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.ko-halo{position:absolute;inset:0;border-radius:50%;background:var(--kb);z-index:1}
+.ko-disc{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--k);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(11,20,51,.16)}
+.nv-av{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#EAF0FF;display:block}
+.nv-av img{position:absolute;left:-87.5%;top:-57.81%;width:294.06%;max-width:none;height:auto;mix-blend-mode:multiply}
+.nv-av.lg{width:56px;height:56px;box-shadow:0 0 0 3px #FFFFFF,0 0 0 4.5px #D6DDEE}
+.nv-av.sm{width:28px;height:28px}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+}
+@media (max-width: 760px){
+.ko-emb{width:72px;height:72px}
+.ko-disc{width:48px;height:48px}
+.ko-disc svg{width:24px;height:24px}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-in{animation:obIn .5s ease both}.ob-in2{animation:obIn .5s ease .08s both}.ob-in3{animation:obIn .5s ease .16s both}
+.ds-root{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh;background:#F7F9FD;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.ds-side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px 24px 14px;background:#FFFFFF;border-right:1.5px solid #E6EAF3;display:flex;flex-direction:column;gap:2px;z-index:20}
+.ds-glab{display:block;margin:16px 12px 6px 12px;font-size:12px;font-weight:600;color:#8A93AD}
+.ds-item{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:12px;color:#3A4566;font-size:14.5px;font-weight:500;text-decoration:none;transition:background .2s ease,color .2s ease}
+.ds-item svg{flex-shrink:0;color:#5B6582}
+.ds-item:hover{background:#F5F8FF;color:#0B1433}
+.ds-on{background:#EAF0FF !important;color:#0E3BB8 !important;font-weight:600}
+.ds-on svg{color:#1652F0}
+.ds-top{position:sticky;top:0;z-index:10;height:72px;box-sizing:border-box;padding:0 clamp(20px,3vw,40px);display:flex;align-items:center;gap:12px;background:rgba(247,249,253,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ds-search{flex:1 1 auto;max-width:440px;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:999px;background:#FFFFFF;border:1.5px solid #E6EAF3;color:#8A93AD;font-size:14px}
+.ds-search input{border:0;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#0B1433;flex-grow:1;min-width:0}
+.ds-search input::placeholder{color:#8A93AD}
+.ds-icon-btn{width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:1.5px solid #E6EAF3;background:#FFFFFF;color:#3A4566;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;text-decoration:none}
+.ds-icon-btn:hover{border-color:#AFC1F5}
+.ds-main{box-sizing:border-box;width:100%;max-width:1200px;padding:12px clamp(20px,3vw,40px) 56px clamp(20px,3vw,40px)}
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-menu,.ds-scrim,.ds-mlogo,.ds-close{display:none}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-item:focus-visible,.ds-icon-btn:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ob-in,.ob-in2,.ob-in3{animation:none}}
+@media (max-width: 1180px){.ds-root{grid-template-columns:232px minmax(0,1fr)}}
+@media (max-width: 960px){
+.ds-root{grid-template-columns:minmax(0,1fr)}
+.ds-side{position:fixed;left:0;top:0;width:288px;max-width:86vw;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 64px rgba(11,20,51,.18)}
+.ds-side.ds-open{transform:none}
+.ds-scrim.ds-open{display:block;position:fixed;inset:0;background:rgba(11,20,51,.32);z-index:15}
+.ds-menu,.ds-mlogo{display:flex}
+.ds-close{display:flex;position:absolute;right:12px;top:16px}
+.ds-top{height:64px;padding:0 16px;gap:8px}
+.ds-search,.ds-hide-sm{display:none !important}
+.ds-icon-btn{width:40px;height:40px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-root{overflow-x:hidden}
+.ds-main{padding:12px 16px 32px 16px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lg-word{display:block;height:26px;aspect-ratio:292/56;background:url(/_blob/3f03c7734b73448226382eb9faf0b002) left center/contain no-repeat}
+.av{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;background:#EAF0FF;color:#0E3BB8;font-size:11px;font-weight:600;box-sizing:border-box}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ds-lk{display:none;color:#AEB6CC}
+.v-app .ds-item.gt{color:#8A93AD}
+.v-app .ds-item.gt svg{opacity:.55}
+.v-app .ds-lk{display:flex}
+.nw{white-space:nowrap}
+@media (min-width: 961px){.v-root{grid-template-columns:264px minmax(0,1fr)}}
+.cr-lg{display:flex;align-items:center;gap:10px;padding:4px 10px 16px 10px;text-decoration:none}
+.cr-lg .lg-word{height:24px}
+.v-studio{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#0B1433;color:#FFFFFF;font-size:11px;font-weight:500;letter-spacing:.02em}
+.ci-t{flex-grow:1;min-width:0}
+.ds-mlogo{flex-grow:1}
+.ds-mlogo .lg-word{height:20px}
+.bl-c{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#E5484D;color:#FFFFFF;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF}
+.cw-me{display:flex;border-radius:50%;padding:0;border:0;background:none;cursor:pointer}
+.cw-me.on{box-shadow:0 0 0 3px rgba(22,82,240,.25)}
+.v-bell{position:relative;border:0;cursor:pointer;font-family:inherit}
+.v-bell.on{background:#EAF0FF;color:#1652F0}
+.v-cop{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 5px;border-radius:999px;border:1.5px solid #F4D98E;background:linear-gradient(135deg,#FFF1CF,#FFFAEB);color:#6B4A00;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:box-shadow .2s ease,transform .2s ease}
+.v-cop:hover,.v-cop.on{box-shadow:0 8px 20px -10px rgba(176,120,0,.6);transform:translateY(-1px)}
+.v-cop .nv-av{width:30px;height:30px}
+.nv-av.xs{width:30px;height:30px}
+.v-cop-n{font-weight:500;color:#3D2700}
+.v-cop-d{width:1px;height:18px;background:#EBCB7A}
+.v-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:48px;padding:20px 0 4px 0;border-top:1.5px solid #E9EDF5;font-size:13px;color:#8A93AD}
+.v-foot-l{display:flex;gap:20px}
+.v-foot a{color:#5B6582;text-decoration:none}
+.v-foot a:hover{color:#1652F0}
+.v-main{position:relative;isolation:isolate;max-width:1180px;width:100%;box-sizing:border-box;padding:32px 40px 32px 40px;margin:0 auto}
+.v-main::before{content:'';position:absolute;z-index:-1;left:-40px;right:-40px;top:-80px;height:340px;pointer-events:none;background:radial-gradient(60% 100% at 30% 0,rgba(22,82,240,.08),transparent 70%)}
+.ds-root:has(.v-ov) .ds-top{position:relative;z-index:40}
+@media (max-width: 960px){
+.v-main{padding:28px 16px 28px 16px}
+.v-cop{padding:0 10px 0 4px;gap:6px;font-size:13px}
+.v-cop .nv-av{width:26px;height:26px}
+.v-cop-n,.v-cop-d{display:none}
+.v-foot{flex-direction:column;align-items:flex-start;gap:10px}
+.cr-lg .v-studio{display:none}
+}
+.ds-btn.sm2{height:44px;font-size:14.5px;padding-left:20px;gap:12px}
+.ds-btn.sm2 .ob-arrow{width:34px;height:34px}
+.ds-btn.xs{height:36px;padding:0 16px;font-size:13.5px;gap:0;box-shadow:0 6px 14px rgba(22,82,240,.22)}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-ghost.xs{height:36px;padding:0 14px;font-size:13.5px;border-width:1.5px}
+.ds-link.sm{font-size:13.5px}
+.lv-d{width:7px;height:7px;border-radius:50%;background:currentColor;animation:lvP 2s ease-out infinite}
+@keyframes lvP{0%{box-shadow:0 0 0 0 rgba(15,107,69,.5)}100%{box-shadow:0 0 0 7px rgba(15,107,69,0)}}
+.vd-pul{position:relative;width:8px;height:8px;border-radius:50%;background:#1652F0}
+.vd-pul::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:vdPing 1.8s ease-out infinite}
+.vd-pul.am{background:#D68C14}
+@keyframes vdPing{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;color:#1652F0}
+.vd-ic.ok{background:#E7F5EE;color:#0F6B45}
+.vd-ic.am{background:#FFF4E0;color:#B0730A}
+.vd-ic.gy{background:#F1F3F8;color:#8A93AD}
+.vd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.vd-hl{min-width:0;max-width:620px}
+.vd-eye{display:block;font-size:13.5px;font-weight:500;color:#8A93AD;margin-bottom:8px}
+.vd-eye.ok{color:#0F6B45;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}
+.vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
+.vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
+.vd-strip{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex-shrink:0;max-width:460px}
+.vd-focus{padding:28px 30px 30px 30px;margin-bottom:20px}
+.vd-card{padding:24px 26px 24px 26px;margin-bottom:20px}
+.vd-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.vd-ch h3{margin:0;display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.vd-fa{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.vp{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0 0 26px 0;padding:0}
+.vp::before{content:'';position:absolute;left:10%;right:10%;top:17px;height:3px;border-radius:3px;background:#E6EAF3}
+.vp::after{content:'';position:absolute;left:10%;top:17px;height:3px;border-radius:3px;width:20%;background:linear-gradient(90deg,#1652F0,#5C86FF);animation:vpGrow 1.2s cubic-bezier(.3,.8,.3,1) .3s both}
+@keyframes vpGrow{from{width:0}}
+.vp-s{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:0 6px}
+.vp-n{width:36px;height:36px;box-sizing:border-box;border-radius:50%;border:2px solid #D6DDEE;background:#FFFFFF;color:#8A93AD;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.vp-s b{font-size:14px;font-weight:600;color:#3A4566}
+.vp-s small{font-size:12.5px;color:#8A93AD}
+.vp-s.done .vp-n{background:#1652F0;border-color:#1652F0;color:#FFFFFF}
+.vp-s.now .vp-n{border-color:#1652F0;color:#1652F0;box-shadow:0 0 0 6px rgba(22,82,240,.12);animation:vpNow 2.4s ease-in-out infinite}
+.vp-s.now b{color:#0B1433}
+.vp-s.now small{color:#1652F0;font-weight:500}
+@keyframes vpNow{0%,100%{box-shadow:0 0 0 6px rgba(22,82,240,.12)}50%{box-shadow:0 0 0 10px rgba(22,82,240,.04)}}
+.vd-ring{position:relative;flex-shrink:0}
+.vd-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vd-ring-t{fill:none;stroke:#EEF2FB;stroke-width:10}
+.vd-ring-f{fill:none;stroke-width:10;stroke-linecap:round;stroke-dashoffset:var(--off);animation:ringIn 1.4s cubic-bezier(.3,.8,.3,1) .2s both}
+@keyframes ringIn{from{stroke-dashoffset:326.7}}
+.vd-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vd-ring-c b{font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.vd-ring-c small{font-size:12.5px;color:#8A93AD;margin-top:4px}
+.vd-bar{height:8px;border-radius:999px;background:#EEF2FB;overflow:hidden;margin:-6px 0 20px 0}
+.vd-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0F6B45,#2BB673);animation:barIn 1.1s cubic-bezier(.3,.8,.3,1) .2s both}
+.vd-bar.gold i{background:linear-gradient(90deg,#E9B949,#F6C343)}
+@keyframes barIn{from{width:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.v-ov{position:absolute;inset:0;z-index:50;pointer-events:none}
+.v-pop{position:absolute;top:66px;pointer-events:auto;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3;box-shadow:0 30px 60px -20px rgba(11,20,51,.35),0 2px 6px rgba(11,20,51,.06);overflow:hidden;animation:popIn .28s cubic-bezier(.3,1.2,.5,1) both;transform-origin:top right}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.v-bellp{right:72px;width:400px}
+.v-ph{display:flex;align-items:center;gap:10px;padding:18px 20px 12px 20px}
+.v-ph b{font-size:16px;font-weight:600}
+.v-ph .ds-link{margin-left:auto;background:none;border:0;font-family:inherit;cursor:pointer}
+.v-nl{list-style:none;margin:0;padding:4px 8px}
+.v-nl li a{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;color:#0B1433;text-decoration:none}
+.v-nl li a:hover{background:#F5F8FF}
+.v-nl li.new a{background:#F5F8FF}
+.v-nl li a > span:not(.vd-ic){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v-nl b{font-size:14px;font-weight:500}
+.v-nl li.new b{font-weight:600}
+.v-nl small{font-size:12.5px;color:#8A93AD}
+.v-nl .vd-ic{width:36px;height:36px;border-radius:11px}
+.v-dot{position:absolute;right:14px;top:18px;width:8px;height:8px;border-radius:50%;background:#1652F0}
+.v-nl li{animation:liIn .4s ease both}
+.v-nl li:nth-child(2){animation-delay:.04s}.v-nl li:nth-child(3){animation-delay:.08s}.v-nl li:nth-child(4){animation-delay:.12s}.v-nl li:nth-child(5){animation-delay:.16s}
+@keyframes liIn{from{opacity:0;transform:translateY(6px)}}
+.v-pf{display:flex;justify-content:center;align-items:center;min-height:48px;border-top:1.5px solid #F0F2F8;font-size:14px;font-weight:600;color:#1652F0;text-decoration:none}
+.v-pf:hover{background:#F5F8FF}
+.v-mep{right:24px;width:320px}
+.v-meh{display:flex;gap:14px;align-items:flex-start;padding:20px 20px 16px 20px;border-bottom:1.5px solid #F0F2F8}
+.v-meh > div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.v-meh b{font-size:15.5px;font-weight:600}
+.v-meh small{font-size:13px;color:#8A93AD;margin-bottom:6px}
+.v-ml{display:flex;flex-direction:column;padding:8px}
+.v-ml a,.v-out{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:#0B1433;text-decoration:none;font-size:14.5px;font-weight:500}
+.v-ml a svg,.v-out svg{color:#5B6582}
+.v-ml a:hover{background:#F5F8FF}
+.v-sw{padding:12px 20px 16px 20px;border-top:1.5px solid #F0F2F8;display:flex;flex-direction:column;gap:10px}
+.v-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:999px;background:#F1F3F8}
+.v-seg a{height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#3A4566;text-decoration:none}
+.v-seg a.on{background:#FFFFFF;color:#0E3BB8;box-shadow:0 2px 8px rgba(11,20,51,.1)}
+.v-out{margin:0 8px 8px 8px;border-top:1.5px solid #F0F2F8;border-radius:0 0 12px 12px;color:#B42318}
+.v-out svg{color:#B42318}
+.v-copp{right:180px;width:340px}
+.v-coph{display:flex;gap:14px;align-items:center;padding:20px 20px 0 20px}
+.v-coph b{display:block;font-size:16px;font-weight:600}
+.v-coph small{font-size:13px;color:#5B6582}
+.v-copb{margin:16px 20px 0 20px;padding:16px;border-radius:16px;border:1.5px solid #F4D98E;background:linear-gradient(135deg,#FFF1CF,#FFFAEB);display:flex;flex-direction:column;gap:6px}
+.v-copb .vd-k{color:#8A5A00}
+.v-copv{display:flex;align-items:center;gap:10px}
+.v-copv b{font-size:32px;font-weight:600;letter-spacing:-0.02em;color:#3D2700}
+.v-copb .vd-bar{margin:4px 0 2px 0;background:rgba(176,120,0,.15)}
+.v-copb small{font-size:12.5px;color:#8A5A00}
+.v-copa{display:flex;gap:10px;padding:16px 20px}
+.v-copa .ds-btn{flex:1;justify-content:space-between}
+.v-scrim{position:absolute;inset:0;background:rgba(11,20,51,.28);pointer-events:auto;animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0}}
+.v-ask{position:absolute;right:0;top:0;width:440px;height:900px;max-height:100%;pointer-events:auto;display:flex;flex-direction:column;background:#FFFFFF;box-shadow:-30px 0 60px -20px rgba(11,20,51,.35);animation:askIn .35s cubic-bezier(.3,1,.4,1) both}
+@keyframes askIn{from{transform:translateX(40px);opacity:0}}
+.v-askh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1.5px solid #F0F2F8}
+.v-askh > div{flex:1;min-width:0}
+.v-askh b{display:block;font-size:16px;font-weight:600}
+.v-askh small{font-size:12.5px;color:#5B6582}
+.v-cre2{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;border-radius:999px;border:1.5px solid #F4D98E;background:linear-gradient(135deg,#FFF1CF,#FFFAEB);font-size:13px;font-weight:600;color:#6B4A00}
+.v-ctx{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:14px 20px 0 20px;height:28px;padding:0 12px;border-radius:999px;background:#F1F3F8;font-size:12.5px;font-weight:500;color:#3A4566}
+.v-askb{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.v-bub{display:flex;gap:10px;align-items:flex-start}
+.v-bub p{margin:0;padding:14px 16px;border-radius:4px 18px 18px 18px;background:#F5F8FF;border:1.5px solid #E1E8FA;font-size:14.5px;line-height:1.55;color:#3A4566}
+.v-bub p b{color:#0B1433;font-weight:600}
+.v-sugs{display:flex;flex-direction:column;gap:8px;padding-left:38px}
+.v-sug{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:14px;font-weight:500;color:#0B1433;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.v-sug svg{color:#1652F0;flex-shrink:0}
+.v-sug:hover{border-color:#1652F0;background:#F5F8FF}
+.v-askf{display:flex;gap:10px;padding:14px 20px 6px 20px;border-top:1.5px solid #F0F2F8}
+.v-in{flex:1;display:flex}
+.v-in input{flex:1;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #D6DDEE;font-family:inherit;font-size:14.5px;outline:none}
+.v-in input:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.v-send{width:48px;height:48px;border-radius:50%;border:0;background:#1652F0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v-askn{display:block;padding:0 20px 16px 20px;font-size:12px;color:#8A93AD}
+@media (max-width: 960px){
+.vd-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:20px}
+.vd-strip{justify-content:flex-start}
+.vd-h1{font-size:26px}
+.vd-sub{font-size:14.5px;margin-top:8px}
+.vd-focus{padding:22px 18px 22px 18px}
+.vd-card{padding:20px 18px}
+.vp{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}
+.vp::before{left:17px;right:auto;top:18px;bottom:18px;width:3px;height:auto}
+.vp::after{left:17px;top:18px;width:3px;height:22%;animation:none}
+.vp-s{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:0 0 12px 0}
+.vp-n{grid-row:span 2;margin:0}
+.vd-ring{width:104px !important;height:104px !important}
+.vd-ring-c b{font-size:22px}
+.vd-fa{margin-top:18px}
+.vd-fa .ds-btn{width:100%;justify-content:space-between}
+.vd-fa .ds-ghost{width:100%;justify-content:center}
+.v-bellp,.v-mep,.v-copp{left:12px;right:12px;width:auto;top:64px}
+.v-ask{width:100%;height:844px}
+}
+@media (prefers-reduced-motion: reduce){
+.vp::after,.vd-ring-f,.vd-bar i,.v-pop,.v-ask,.v-nl li{animation:none}
+.vp-s.now .vp-n,.vd-pul::after,.lv-d{animation:none}
+}
+.vp::after{width:var(--p,20%)}
+.vp.all::after{width:80%;background:linear-gradient(90deg,#0F6B45,#2BB673)}
+.vp.all .vp-s.done .vp-n{background:#0F6B45;border-color:#0F6B45}
+.vp-s.am .vp-n{border-color:#D68C14;color:#B0730A;background:#FFF8EC;box-shadow:0 0 0 6px rgba(214,140,20,.12)}
+.vp-s.am b{color:#0B1433}
+.vp-s.am small{color:#8A5A00;font-weight:500}
+.vp-s.x .vp-n{border-color:#CBD3E6;background:#F1F3F8;color:#5B6582}
+.vp-s.x b{color:#0B1433}
+.vp-s.lock .vp-n{border-style:dashed;color:#AEB6CC}
+.vp-s.lock b{color:#8A93AD;font-weight:500}
+.vd-pathc .vp{margin-bottom:4px}
+.vd-pul.gy{background:#8A93AD}
+@media (max-width: 960px){
+.vp::after,.vp.all::after{width:3px;height:var(--p,20%)}
+.vp.all::after{height:80%;background:linear-gradient(180deg,#0F6B45,#2BB673)}
+.vd-pathc .vd-ch{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (min-width: 961px){.vd-head{align-items:center}}
+.vd-hl{max-width:780px}
+.vd-eye.out{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:14px}
+.vd-bar i{background:linear-gradient(90deg,#1652F0,#5C86FF)}
+.rq-mini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
+.rq-mini li{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4;color:#8A93AD}
+.rq-mini i{width:28px;height:28px;border-radius:50%;border:2px dashed #D6DDEE;font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;color:#AEB6CC;background:#FFFFFF}
+.rq-mini li.now{color:#0B1433;font-weight:500}
+.rq-mini li.now i{border:2px solid #1652F0;color:#1652F0;box-shadow:0 0 0 5px rgba(22,82,240,.12)}
+.id-out{position:relative;z-index:2;max-width:620px;margin:20px auto 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.id-out .vd-h1{font-size:34px}
+.id-out .vd-sub{margin:0}
+.ko-v.cb .ko-disc{background:#1652F0}
+.ko-v.am .ko-disc{background:#FFF1D6;color:#B0730A}
+.id-oc{width:100%;margin-top:10px;text-align:left}
+.id-cta{margin-top:12px}
+.id-links{display:flex;gap:22px;margin:4px 0 0 0;font-size:13.5px}
+.id-links a{color:#5B6582;font-weight:500;text-decoration:none}
+.id-links a:hover{color:#1652F0}
+@media (max-width: 960px){
+.rq-mini{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+.id-out{align-items:flex-start;text-align:left;margin-top:8px}
+.id-out .vd-h1{font-size:26px}
+.id-cta{width:100%}
+.id-cta .ds-btn{width:100%;justify-content:space-between}
+}
+.rq-mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rq-mini::before{content:'';position:absolute;left:14px;right:calc(25% - 14px);top:13px;height:2px;background:repeating-linear-gradient(90deg,#C8D6FA 0 5px,transparent 5px 10px)}
+.rq-mini li{position:relative;z-index:1;gap:4px}
+.rq-mini i{margin-bottom:6px}
+.rq-mini b{font-size:14px;font-weight:500;color:#0B1433}
+.rq-mini small{font-size:12.5px;color:#8A93AD}
+.ko-v.gy .ko-disc{background:#EEF0F5;color:#5B6582}
+@media (max-width: 960px){
+.rq-mini{grid-template-columns:minmax(0,1fr);row-gap:12px}
+.rq-mini::before{display:none}
+.rq-mini li{flex-direction:row;align-items:center;gap:12px}
+.rq-mini i{margin:0;flex-shrink:0}
+.rq-mini small{margin-left:auto}
+}
+.vo-wel{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;padding:36px 40px;margin-bottom:20px;border-radius:26px;background:linear-gradient(135deg,#FFFFFF 40%,#EEF3FF);border:1.5px solid #E1E8FA;position:relative;overflow:hidden}
+.vo-wl .vd-h1{margin-top:14px;font-size:38px}
+.vo-wl .vd-sub{max-width:520px}
+.vo-wp{margin-top:20px;max-width:360px}
+.vo-wp .vd-bar{margin:0 0 6px 0}
+.vo-wp small{font-size:12.5px;color:#5B6582}
+.vo-wv{position:relative;height:280px}
+.vo-card{position:absolute;left:8%;top:30px;width:230px;padding:18px;border-radius:18px;background:#FFFFFF;box-shadow:0 30px 60px -30px rgba(11,20,51,.4);display:flex;flex-direction:column;gap:8px;animation:bob 6s ease-in-out infinite}
+.vo-card b{font-size:16px;font-weight:600}
+.vo-card i{display:block;height:7px;border-radius:5px;background:#EEF2F8}
+.vo-card i.s{width:60%}
+.vo-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#FFFFFF;box-shadow:0 14px 30px -16px rgba(11,20,51,.4);font-size:13px;font-weight:500;animation:bob 5s ease-in-out infinite}
+.vo-chip.k1{right:4%;top:46px;color:#0F6B45;animation-delay:-1.5s}
+.vo-chip.k1 svg{width:20px;height:20px;padding:4px;box-sizing:border-box;border-radius:50%;background:#0F6B45;color:#FFFFFF}
+.vo-chip.k2{right:12%;top:150px;color:#8A5A00;animation-delay:-3s}
+.vo-nv{position:absolute;left:30%;bottom:6px;animation:bob 4.5s ease-in-out infinite -2s}
+.vo-nv .nv-av.lg{width:72px;height:72px;box-shadow:0 0 0 6px rgba(255,255,255,.8),0 14px 30px -12px rgba(22,82,240,.5)}
+.vo-j3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px;position:relative}
+.vo-js{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.vo-js div{display:flex;flex-direction:column;gap:2px}
+.vo-js b{font-size:15.5px;font-weight:600}
+.vo-js small{font-size:13px;color:#5B6582}
+.vo-hub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.vo-hr{display:flex;align-items:center;gap:20px}
+.vo-hr > div{display:flex;flex-direction:column;gap:4px}
+.vo-hr b{font-size:19px;font-weight:600}
+.vo-hr small{font-size:13.5px;color:#5B6582}
+.vo-up{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:18px 20px;border-radius:18px;background:#F5F8FF;border:1.5px solid #C8D6FA}
+.vo-up b{font-size:17px;font-weight:600}
+.vo-up small{font-size:13.5px;color:#5B6582;margin-bottom:12px}
+.vo-hg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.vo-hg .vd-card{margin-bottom:0}
+.vo-side{display:flex;flex-direction:column;gap:20px}
+.vo-mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
+.vo-mlist::before{content:'';position:absolute;left:21px;top:30px;bottom:30px;width:2px;background:repeating-linear-gradient(180deg,#C8D6FA 0 4px,transparent 4px 8px)}
+.vo-ml{position:relative;display:flex;align-items:center;gap:16px;padding:14px 0}
+.vo-ml + .vo-ml{border-top:1.5px solid #F0F2F8}
+.vo-mi{position:relative;z-index:1;width:44px;height:44px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:#F1F3F8;color:#8A93AD;box-shadow:0 0 0 4px #FFFFFF}
+.vo-ml.done .vo-mi{background:#0F6B45;color:#FFFFFF}
+.vo-ml.now .vo-mi{background:#1652F0;color:#FFFFFF;box-shadow:0 0 0 4px #FFFFFF,0 0 0 8px rgba(22,82,240,.14)}
+.vo-mb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vo-mb b{font-size:15.5px;font-weight:600}
+.vo-mb small{font-size:13px;color:#5B6582}
+.vo-ml.lock .vo-mb b{color:#5B6582;font-weight:500}
+.vo-ml.now{margin:4px -14px;padding:14px;border-radius:16px;background:#F5F8FF;border-top:0 !important;box-shadow:inset 0 0 0 1.5px #C8D6FA}
+.vo-ml.now + .vo-ml{border-top:0}
+.vo-lk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#8A93AD;white-space:nowrap}
+.rq-mini.v{grid-template-columns:minmax(0,1fr);gap:14px}
+.rq-mini.v::before{display:none}
+.rq-mini.v li{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.rq-mini.v li i{margin:0}
+.rq-mini.v li small{flex-basis:100%;padding-left:40px;margin-top:-10px}
+.vo-help{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vo-help div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:160px}
+.vo-help b{font-size:14.5px;font-weight:600}
+.vo-help small{font-size:12.5px;color:#5B6582}
+.vo-lockd .vd-pathc{margin:0}
+@media (max-width: 960px){
+.vo-wel{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:10px}
+.vo-wv{height:180px;order:-1}
+.vo-card{width:180px;padding:12px;left:0;top:10px}
+.vo-chip.k1{top:20px;right:0}
+.vo-chip.k2{top:110px;right:6%}
+.vo-nv{left:40%}
+.vo-wl .vd-h1{font-size:26px}
+.vo-j3,.vo-hub,.vo-hg{grid-template-columns:minmax(0,1fr)}
+.vo-ml{flex-wrap:wrap}
+.vo-mb{flex-basis:calc(100% - 64px)}
+.vo-ml > .ds-btn,.vo-ml > .ds-ghost,.vo-ml > .vo-lk{margin-left:60px}
+.vo-ml.now{margin:4px -8px;padding:12px 8px}
+.vo-up .ds-btn{align-self:stretch;justify-content:space-between}
+}
+@media (prefers-reduced-motion: reduce){.vo-card,.vo-chip,.vo-nv{animation:none}}
+@media (max-width: 960px){.vo-nv{left:auto;right:4%;bottom:0}.vo-chip.k2{right:auto;left:30%;top:128px}}
+.vo-js{position:relative}
+.vo-js > .ds-tag,.vo-js > .vo-lk{margin-left:auto;align-self:flex-start}
+.vo-js.now{border-color:#C8D6FA;background:#F5F8FF}
+@media (max-width: 960px){
+.vo-up{background:none;border:0;padding:0}
+}
+</style>
+</helmet>
+<div class="ds-root v-root {{rootCls}}">
+<div class="ds-scrim {{navCls}}" onClick="{{toggleNav}}"></div>
+<nav class="ds-side {{navCls}}" aria-label="Main"><a class="cr-lg" href="D-06-ActiveWork.dc.html" aria-label="Credalio"><span class="lg-word"></span><span class="v-studio">Validator</span></a>
+<button type="button" class="ds-icon-btn ds-close" onClick="{{toggleNav}}" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><a href="D-06-ActiveWork.dc.html" class="ds-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect></svg><span class="ci-t">Dashboard</span></a><span class="ds-glab">Work</span><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg><span class="ci-t">Assignment Requests</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><a href="UPD-001-Updates.dc.html" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg><span class="ci-t">Appeals & Revalidation</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 3.5h6v3H9zM9 12h6M9 16h4"></path></svg><span class="ci-t">My Validations</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><span class="ds-glab">Coordination</span><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span class="ci-t">Discussions</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span class="ci-t">Calendar</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><span class="ds-glab">Insight</span><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6.5 16v-5M11.5 16V6M16.5 16v-8"></path></svg><span class="ci-t">Performance & Feedback</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg><span class="ci-t">Career Progression</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><span class="ds-glab">Economy</span><a href="#" class="ds-item gt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"></path></svg><span class="ci-t">Earnings & Payout</span><span class="ds-lk" title="Opens once you’re approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></a><a href="#" class="ds-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><path d="M3 10h18M16 15h2"></path></svg><span class="ci-t">Credit Wallet</span></a><span class="ds-glab">Validator</span><a href="#" class="ds-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" fill="currentColor" stroke="none"></path></svg><span class="ci-t">Your Assistant</span></a><a href="#" class="ds-item ds-on" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path></svg><span class="ci-t">Validation Centre</span></a><a href="#" class="ds-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span class="ci-t">Validator Profile</span></a><a href="#" class="ds-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.3 1.7 2.9-.1.9 2.7 2.3 1.7-.9 2.7.9 2.7-2.3 1.7-.9 2.7-2.9-.1L12 21l-2.3-1.7-2.9.1-.9-2.7L3.6 15l.9-2.7-.9-2.7 2.3-1.7.9-2.7 2.9.1z"></path><path d="m9 12 2 2 4-4"></path></svg><span class="ci-t">Readiness</span></a></nav>
+<div style="min-width: 0; display: flex; flex-direction: column; position: relative">
+<header class="ds-top">
+<button type="button" class="ds-icon-btn ds-menu" onClick="{{toggleNav}}" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<span class="ds-mlogo"><span class="lg-word"></span></span>
+<label class="ds-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="sr-only">Search</span><input placeholder="Search cases, courses and discussions"></label>
+<span style="flex-grow: 1"></span>
+<button type="button" class="v-cop {{copOn}}" onClick="{{tCop}}" aria-label="Nova, your Copilot. {{creioV}} Creio available"><span class="nv-av xs" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><span class="v-cop-n">Nova</span><span class="v-cop-d"></span><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0; display: block"><defs><linearGradient id="vtpa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"></stop><stop offset="0.45" stop-color="#F6C343"></stop><stop offset="1" stop-color="#D08A12"></stop></linearGradient><linearGradient id="vtpb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"></stop><stop offset="1" stop-color="#E2A024"></stop></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity="0.35"></circle><circle cx="32" cy="32" r="29" fill="url(#vtpa)"></circle><circle cx="32" cy="32" r="22" fill="url(#vtpb)" stroke="#FFF1C2" stroke-opacity="0.7" stroke-width="1.5"></circle><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"></path><ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 23 19)"></ellipse></svg><span class="v-cop-v">{{creioV}}</span></button>
+<a href="#" class="ds-icon-btn ds-hide-sm" aria-label="Help"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></a>
+<button type="button" class="ds-icon-btn v-bell {{bellOn}}" onClick="{{tBell}}" aria-label="Notifications, 1 new"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16z"></path><path d="M10 21h4"></path></svg><span class="bl-c">1</span></button>
+<button type="button" class="cw-me v-me {{meOn}}" onClick="{{tMe}}" aria-label="Your account"><span class="av" style="width: 40px; height: 40px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span></button>
+</header>
+<sc-if value="{{o_bell}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-bell"><div class="v-pop v-bellp" role="dialog" aria-label="Notifications"><div class="v-ph"><b>Notifications</b><span class="ds-tag blue">1 new</span><button type="button" class="ds-link sm">Mark all as read</button></div>
+<ul class="v-nl"><li class="new"><a href="#"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><b>Creator responded to Finding F-012</b><small>Data Analysis with SQL · 34m ago</small></span><i class="v-dot"></i></a></li><li class=""><a href="#"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span><span><b>New assignment offer</b><small>Excel for Analysts · 2h ago</small></span></a></li><li class=""><a href="#"><span class="vd-ic ok"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><span><b>Meeting confirmed</b><small>Rubric clarification · Thu 15:00 · 1d ago</small></span></a></li><li class=""><a href="#"><span class="vd-ic ok"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"></path></svg></span><span><b>Payout sent</b><small>₦184,500 · 18 Nov</small></span></a></li><li class=""><a href="#"><span class="vd-ic gy"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg></span><span><b>Orientation updated to v1.1</b><small>About 10 minutes to catch up · 16 Nov</small></span></a></li></ul><a class="v-pf" href="#">See all notifications</a></div></div></sc-if><sc-if value="{{o_me}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-me"><div class="v-pop v-mep" role="dialog" aria-label="Account"><div class="v-meh"><span class="av" style="width: 48px; height: 48px">AO<img src="/_blob/55b182a265a3dfb534c65838d66a7e9a" alt=""></span><div><b>Ada Ononuju</b><small>a•••@ononuju.com</small><span class="ds-tag green"><i class="lv-d"></i>Active validator</span></div></div>
+<nav class="v-ml"><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Validator Profile</span></a><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path></svg><span>Settings</span></a><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg><span>Help &amp; Support</span></a></nav>
+<div class="v-sw"><span class="vd-k">Switch studio</span><div class="v-seg"><a href="#">Learner</a><a href="#">Creator</a><a class="on" href="#" aria-current="page">Validator</a></div></div>
+<a class="v-out" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg><span>Sign out</span></a></div></div></sc-if><sc-if value="{{o_cop}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-cop"><div class="v-pop v-copp" role="dialog" aria-label="Nova quick view"><div class="v-coph"><span class="nv-av lg" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div></div>
+<div class="v-copb"><span class="vd-k">Creio available</span><span class="v-copv"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0; display: block"><defs><linearGradient id="vcpa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"></stop><stop offset="0.45" stop-color="#F6C343"></stop><stop offset="1" stop-color="#D08A12"></stop></linearGradient><linearGradient id="vcpb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"></stop><stop offset="1" stop-color="#E2A024"></stop></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity="0.35"></circle><circle cx="32" cy="32" r="29" fill="url(#vcpa)"></circle><circle cx="32" cy="32" r="22" fill="url(#vcpb)" stroke="#FFF1C2" stroke-opacity="0.7" stroke-width="1.5"></circle><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"></path><ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 23 19)"></ellipse></svg><b>{{creioV}}</b></span><div class="vd-bar gold"><i style="width: 62%"></i></div><small>About 60 replies from Nova</small></div>
+<div class="v-copa"><button class="ds-btn sm2" type="button" onClick="{{tAsk}}"><span>Ask Nova</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></button><a class="ds-ghost sm" href="#">Get more Creio</a></div><a class="v-pf" href="#">Open Your Assistant</a></div></div></sc-if><sc-if value="{{o_ask}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-ask"><div class="v-scrim" onClick="{{close}}"></div><aside class="v-ask" aria-label="Ask Nova">
+<div class="v-askh"><span class="nv-av" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot</small></div><span class="v-cre2"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0; display: block"><defs><linearGradient id="vaka" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"></stop><stop offset="0.45" stop-color="#F6C343"></stop><stop offset="1" stop-color="#D08A12"></stop></linearGradient><linearGradient id="vakb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"></stop><stop offset="1" stop-color="#E2A024"></stop></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity="0.35"></circle><circle cx="32" cy="32" r="29" fill="url(#vaka)"></circle><circle cx="32" cy="32" r="22" fill="url(#vakb)" stroke="#FFF1C2" stroke-opacity="0.7" stroke-width="1.5"></circle><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"></path><ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 23 19)"></ellipse></svg>{{creioV}}</span><button type="button" class="ds-icon-btn" onClick="{{close}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<span class="v-ctx"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Context: Orientation</span>
+<div class="v-askb"><div class="v-bub"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><p>Hi Ada. I can explain requirements, find guides and help you organise your notes. <b>I never make validation decisions.</b></p></div>
+<div class="v-sugs"><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Summarise Amara’s response to F-012</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>What’s due this week?</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Explain the clarification stage</span></button></div></div>
+<div class="v-askf"><label class="v-in"><span class="sr-only">Message Nova</span><input placeholder="Message Nova"></label><button type="button" class="v-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
+<small class="v-askn">Cost shown before anything is charged.</small></aside></div></sc-if>
+<main class="ds-main v-main tn-{{tone}}">
+<sc-if value="{{o_locked}}" hint-placeholder-val="{{ false }}"><div class="id-out vo-lockd ob-in"><div class="ko-emb ko-v gy" aria-hidden="true"><span class="ko-halo"></span><span class="ko-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></div><span class="ds-tag"><i class="vd-pul gy"></i>Application in review</span>
+<h1 class="vd-h1">Training opens once you’re approved</h1><p class="vd-sub">We’ll send a notification and an email, then orientation, role training and the workspace assessment open.</p>
+<div class="id-oc"><section class="ds-card vd-card vd-pathc"><ol class="vp" style="--p: 20%"><li class="vp-s done"><span class="vp-n"><svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><b>Apply</b><small>Readiness done</small></li><li class="vp-s now"><span class="vp-n">2</span><b>Review</b><small>Usually 3–5 days</small></li><li class="vp-s to"><span class="vp-n">3</span><b>Training</b><small>Orientation, roles</small></li><li class="vp-s to"><span class="vp-n">4</span><b>Assessment</b><small>Practice, then test</small></li><li class="vp-s to"><span class="vp-n">5</span><b>Live</b><small>Your first case</small></li></ol></section></div><div class="id-cta"><a class="ds-btn" href="D-03-UnderReview.dc.html"><span>Back to dashboard</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="D-03-UnderReview.dc.html">View my application</a></p></div></sc-if><sc-if value="{{o_welcome}}" hint-placeholder-val="{{ true }}"><section class="vo-wel ob-in"><div class="vo-wl"><span class="ds-tag green"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Application approved</span><h1 class="vd-h1">Your expertise helps build trust in learning.</h1><p class="vd-sub">Before your first case, you’ll learn how validation works and practise on a sample course in a safe training workspace.</p><div class="vd-fa"><a class="ds-btn sm2" href="VO-M1-1-Overview.dc.html"><span>Start orientation</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><a class="ds-ghost sm" href="VO-04-Overview.dc.html">See all modules</a></div></div>
+<div class="vo-wv" aria-hidden="true"><div class="vo-card c1"><span class="vd-k">Lesson 3 · Budgeting</span><b>Saving goals</b><i></i><i></i><i class="s"></i></div><div class="vo-chip k1"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Outcome supported</div><div class="vo-chip k2"><i class="vd-pul am"></i>Evidence needed</div><span class="vo-nv"><span class="nv-av lg" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span></span></div></section>
+<div class="vo-j3 ob-in3"><div class="vo-js now"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg></span><div><span class="vd-k">Step 1</span><b>Orientation</b><small>6 modules · about 45 min</small></div><span class="ds-tag blue"><i class="vd-pul"></i>Start here</span></div><div class="vo-js"><span class="vd-ic gy"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><div><span class="vd-k">Step 2</span><b>Role training</b><small>Lessons for your approved role</small></div><span class="vo-lk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></div><div class="vo-js"><span class="vd-ic gy"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg></span><div><span class="vd-k">Step 3</span><b>Workspace assessment</b><small>Practice, then the timed test</small></div><span class="vo-lk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></div></div></sc-if><sc-if value="{{o_back}}" hint-placeholder-val="{{ false }}"><section class="vo-wel ob-in"><div class="vo-wl"><span class="ds-tag blue"><i class="vd-pul"></i>Orientation in progress · 2 of 6</span><h1 class="vd-h1">Welcome back, Ada.</h1><p class="vd-sub">You’re making good progress. Pick up where you left off: Module 3, How Course Validation Works.</p><div class="vo-wp"><div class="vd-bar"><i style="width: 33%"></i></div><small>2 of 6 modules · saved 18 Nov</small></div><div class="vd-fa"><a class="ds-btn sm2" href="#"><span>Continue orientation</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><a class="ds-ghost sm" href="VO-05-OverviewProgress.dc.html">See all modules</a></div></div>
+<div class="vo-wv" aria-hidden="true"><div class="vo-card c1"><span class="vd-k">Lesson 3 · Budgeting</span><b>Saving goals</b><i></i><i></i><i class="s"></i></div><div class="vo-chip k1"><svg class="ck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Outcome supported</div><div class="vo-chip k2"><i class="vd-pul am"></i>Evidence needed</div><span class="vo-nv"><span class="nv-av lg" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span></span></div></section>
+<div class="vo-j3 ob-in3"><div class="vo-js now"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg></span><div><span class="vd-k">Step 1</span><b>Orientation</b><small>6 modules · about 45 min</small></div><span class="ds-tag blue"><i class="vd-pul"></i>2 of 6</span></div><div class="vo-js"><span class="vd-ic gy"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"></path></svg></span><div><span class="vd-k">Step 2</span><b>Role training</b><small>Lessons for your approved role</small></div><span class="vo-lk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></div><div class="vo-js"><span class="vd-ic gy"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg></span><div><span class="vd-k">Step 3</span><b>Workspace assessment</b><small>Practice, then the timed test</small></div><span class="vo-lk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></div></div></sc-if><sc-if value="{{o_restricted}}" hint-placeholder-val="{{ false }}"><div class="id-out ob-in"><div class="ko-emb ko-v gy" aria-hidden="true"><span class="ko-halo"></span><span class="ko-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></div><span class="ds-tag"><i class="vd-pul gy"></i>Paused</span>
+<h1 class="vd-h1">Orientation is paused on your account</h1><p class="vd-sub">A review on your account is open, so training and assessments are unavailable for now. Your saved progress isn’t lost.</p>
+<div class="id-oc"><div class="vq-dec"><span class="vd-k">Review <span class="nw">RV-0031</span> · from 18 Nov</span><p>A finding on a recent case is being double-checked.</p></div></div>
+<div class="id-cta"><a class="ds-btn" href="#"><span>Contact support</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div><p class="id-links"><a href="D-09-Restricted.dc.html">Back to dashboard</a></p></div></sc-if><sc-if value="{{o_overview}}" hint-placeholder-val="{{ false }}"><div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye ">Validation Centre · Orientation</span><h1 class="vd-h1">Learn to validate with confidence</h1><p class="vd-sub">Credalio’s standards, how a review works, and what to expect in your first case.</p></div><div class="vd-strip"></div></div>
+<section class="ds-card vd-focus vo-hub ob-in2"><div class="vo-hr"><div class="vd-ring" style="width: 104px; height: 104px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="voh0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#voh0)" style="stroke-dasharray: 326.7; --off: 326.7"></circle></svg><span class="vd-ring-c"><b>0%</b><small>done</small></span></div><div><b>0 of 6 modules</b><small>About 47 minutes left · progress saved</small></div></div>
+<div class="vo-up"><span class="vd-k">Start here</span><b>Module 1 · Welcome to Credalio Validation</b><small>Your role in building trusted learning. · about 5 min</small><a class="ds-btn sm2" href="VO-M1-1-Overview.dc.html"><span>Begin Module 1</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section>
+<div class="vo-hg ob-in3"><section class="ds-card vd-card"><div class="vd-ch"><h3>Your modules</h3><span class="vd-k">Each: overview, short video, key points, 5-question check</span></div><ol class="vo-mlist"><li class="vo-ml now"><span class="vo-mi">01</span><div class="vo-mb"><span class="vd-k">Module 1 · 5 min</span><b>Welcome to Credalio Validation</b><small>Your role in building trusted learning.</small></div><a class="ds-ghost xs" href="VO-M1-1-Overview.dc.html">Open</a></li><li class="vo-ml lock"><span class="vo-mi">02</span><div class="vo-mb"><span class="vd-k">Module 2 · 7 min</span><b>Understanding Your Validator Role</b><small>Your responsibilities and review boundaries.</small></div><span class="vo-lk" title="Opens after Module 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li><li class="vo-ml lock"><span class="vo-mi">03</span><div class="vo-mb"><span class="vd-k">Module 3 · 7 min</span><b>How Course Validation Works</b><small>From assignment to final decision.</small></div><span class="vo-lk" title="Opens after Module 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li><li class="vo-ml lock"><span class="vo-mi">04</span><div class="vo-mb"><span class="vd-k">Module 4 · 8 min</span><b>Validation Standards & Scoring</b><small>Evidence, CEI and quality tiers.</small></div><span class="vo-lk" title="Opens after Module 3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li><li class="vo-ml lock"><span class="vo-mi">05</span><div class="vo-mb"><span class="vd-k">Module 5 · 7 min</span><b>Collaboration & AI Assistance</b><small>Clarifications, meetings and responsible AI use.</small></div><span class="vo-lk" title="Opens after Module 4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li><li class="vo-ml lock"><span class="vo-mi">06</span><div class="vo-mb"><span class="vd-k">Module 6 · 8 min</span><b>Ethics & Validator Readiness</b><small>Integrity, confidentiality and conduct.</small></div><span class="vo-lk" title="Opens after Module 5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li></ol></section>
+<aside class="vo-side"><section class="ds-card vd-card vo-next"><div class="vd-ch"><h3>After orientation</h3></div><ol class="rq-mini v"><li><i>1</i><b>Role training</b><small>Your approved roles</small></li><li><i>2</i><b>Workspace assessment</b><small>Walkthrough, practice, timed test</small></li><li><i>3</i><b>Live</b><small>After final authorization</small></li></ol></section>
+<section class="ds-card vd-card vo-help"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></span><div><b>Need help?</b><small>Our support team can help with anything in orientation.</small></div><a class="ds-ghost xs" href="#">Contact support</a></section></aside></div></sc-if><sc-if value="{{o_progress}}" hint-placeholder-val="{{ false }}"><div class="vd-head ob-in"><div class="vd-hl"><span class="vd-eye ">Validation Centre · Orientation</span><h1 class="vd-h1">Learn to validate with confidence</h1><p class="vd-sub">Credalio’s standards, how a review works, and what to expect in your first case.</p></div><div class="vd-strip"></div></div>
+<section class="ds-card vd-focus vo-hub ob-in2"><div class="vo-hr"><div class="vd-ring" style="width: 104px; height: 104px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="voh2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C86FF"></stop><stop offset="1" stop-color="#1652F0"></stop></linearGradient></defs><circle cx="60" cy="60" r="52" class="vd-ring-t"></circle><circle cx="60" cy="60" r="52" class="vd-ring-f" stroke="url(#voh2)" style="stroke-dasharray: 326.7; --off: 218.9"></circle></svg><span class="vd-ring-c"><b>33%</b><small>done</small></span></div><div><b>2 of 6 modules</b><small>About 35 minutes left · progress saved</small></div></div>
+<div class="vo-up"><span class="vd-k">Up next</span><b>Module 3 · How Course Validation Works</b><small>From assignment to final decision. · about 7 min</small><a class="ds-btn sm2" href="#"><span>Continue Module 3</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section>
+<div class="vo-hg ob-in3"><section class="ds-card vd-card"><div class="vd-ch"><h3>Your modules</h3><span class="vd-k">Each: overview, short video, key points, 5-question check</span></div><ol class="vo-mlist"><li class="vo-ml done"><span class="vo-mi"><svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><div class="vo-mb"><span class="vd-k">Module 1 · 5 min</span><b>Welcome to Credalio Validation</b><small>Your role in building trusted learning.</small></div><a class="ds-ghost xs" href="VO-M1-1-Overview.dc.html">Review</a></li><li class="vo-ml done"><span class="vo-mi"><svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><div class="vo-mb"><span class="vd-k">Module 2 · 7 min</span><b>Understanding Your Validator Role</b><small>Your responsibilities and review boundaries.</small></div><a class="ds-ghost xs" href="VO-M2-1-Overview.dc.html">Review</a></li><li class="vo-ml now"><span class="vo-mi">03</span><div class="vo-mb"><span class="vd-k">Module 3 · 7 min</span><b>How Course Validation Works</b><small>From assignment to final decision.</small></div><a class="ds-ghost xs" href="#">Open</a></li><li class="vo-ml lock"><span class="vo-mi">04</span><div class="vo-mb"><span class="vd-k">Module 4 · 8 min</span><b>Validation Standards & Scoring</b><small>Evidence, CEI and quality tiers.</small></div><span class="vo-lk" title="Opens after Module 3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li><li class="vo-ml lock"><span class="vo-mi">05</span><div class="vo-mb"><span class="vd-k">Module 5 · 7 min</span><b>Collaboration & AI Assistance</b><small>Clarifications, meetings and responsible AI use.</small></div><span class="vo-lk" title="Opens after Module 4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li><li class="vo-ml lock"><span class="vo-mi">06</span><div class="vo-mb"><span class="vd-k">Module 6 · 8 min</span><b>Ethics & Validator Readiness</b><small>Integrity, confidentiality and conduct.</small></div><span class="vo-lk" title="Opens after Module 5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span></li></ol></section>
+<aside class="vo-side"><section class="ds-card vd-card vo-next"><div class="vd-ch"><h3>After orientation</h3></div><ol class="rq-mini v"><li><i>1</i><b>Role training</b><small>Your approved roles</small></li><li><i>2</i><b>Workspace assessment</b><small>Walkthrough, practice, timed test</small></li><li><i>3</i><b>Live</b><small>After final authorization</small></li></ol></section>
+<section class="ds-card vd-card vo-help"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></span><div><b>Need help?</b><small>Our support team can help with anything in orientation.</small></div><a class="ds-ghost xs" href="#">Contact support</a></section></aside></div></sc-if>
+<footer class="v-foot"><span>© 2026 Credalio</span><span class="v-foot-l"><a href="#">Help &amp; Support</a><a href="#">Privacy</a><a href="#">Terms</a></span></footer>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+function shellVals(self, v) {
+  var ov = self.state.ov !== undefined ? self.state.ov : (self.props.ov || '');
+  ['bell', 'me', 'cop', 'ask'].forEach(function (k) { v['o_'.concat(k)] = ov === k; });
+  v.bellOn = ov === 'bell' ? 'on' : ''; v.meOn = ov === 'me' ? 'on' : ''; v.copOn = ov === 'cop' || ov === 'ask' ? 'on' : '';
+  var flip = function (k) { return function () { self.setState({ ov: ov === k ? '' : k }); }; };
+  v.tBell = flip('bell'); v.tMe = flip('me'); v.tCop = flip('cop'); v.tAsk = flip('ask');
+  v.close = function () { self.setState({ ov: '' }); };
+  v.navCls = self.state.nav ? 'ds-open' : '';
+  v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
+  if (!v.tone) v.tone = 'cb';
+  if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
+  return v;
+}
+var OS = ["locked", "welcome", "back", "restricted", "overview", "progress"];
+class Component extends DCLogic {
+  renderVals() {
+    var o = this.props.o || 'welcome', v = {};
+    OS.forEach(function (k) { v['o_'.concat(k)] = k === o; });
+    v.tone = {locked: 'gy', restricted: 'gy'}[o] || 'cb'; v.rootCls = 'v-app';
+    shellVals(this, v);
+    return v;
+  }
+}
+</script>
+</body>
+</html>

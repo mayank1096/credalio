@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator · lesson with Ask Nova · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-tag .tip{margin-left:0}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.blue{background:#EAF0FF;color:#0E3BB8}
+.ds-tag.line{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6EAF3}
+.ds-opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-opt:hover{border-color:#9DB8F7}
+.ds-opt.on{background:#EAF0FF;border-color:#1652F0}
+.ds-x{width:44px;height:44px;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:border-color .2s ease}
+.ds-x:hover{border-color:#1652F0}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.ds-opt:focus-visible,.ds-x:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.nv-av{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#EAF0FF;display:block}
+.nv-av img{position:absolute;left:-87.5%;top:-57.81%;width:294.06%;max-width:none;height:auto;mix-blend-mode:multiply}
+.nv-av.sm{width:28px;height:28px}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
+.ds-x{width:40px;height:40px}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ds-icon-btn{width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:1.5px solid #E6EAF3;background:#FFFFFF;color:#3A4566;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;text-decoration:none}
+.ds-icon-btn:hover{border-color:#AFC1F5}
+.ds-card{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;box-shadow:0 1px 2px rgba(11,20,51,.03)}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-icon-btn:focus-visible,.ds-opt:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (max-width: 960px){
+.ds-icon-btn{width:40px;height:40px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.av{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;background:#EAF0FF;color:#0E3BB8;font-size:11px;font-weight:600;box-sizing:border-box}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nv-av.xs{width:30px;height:30px}
+.ds-btn.sm2{height:44px;font-size:14.5px;padding-left:20px;gap:12px}
+.ds-btn.sm2 .ob-arrow{width:34px;height:34px}
+.ds-btn.xs{height:36px;padding:0 16px;font-size:13.5px;gap:0;box-shadow:0 6px 14px rgba(22,82,240,.22)}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-ghost.xs{height:36px;padding:0 14px;font-size:13.5px;border-width:1.5px}
+.ds-link.sm{font-size:13.5px}
+.vd-pul{position:relative;width:8px;height:8px;border-radius:50%;background:#1652F0}
+.vd-pul::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:vdPing 1.8s ease-out infinite}
+@keyframes vdPing{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
+.vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
+.vd-card{padding:24px 26px 24px 26px;margin-bottom:20px}
+.vd-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.vd-ch h3{margin:0;display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+@keyframes barIn{from{width:0}}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.v-ov{position:absolute;inset:0;z-index:50;pointer-events:none}
+.v-scrim{position:absolute;inset:0;background:rgba(11,20,51,.28);pointer-events:auto;animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0}}
+.v-ask{position:absolute;right:0;top:0;width:440px;height:900px;max-height:100%;pointer-events:auto;display:flex;flex-direction:column;background:#FFFFFF;box-shadow:-30px 0 60px -20px rgba(11,20,51,.35);animation:askIn .35s cubic-bezier(.3,1,.4,1) both}
+@keyframes askIn{from{transform:translateX(40px);opacity:0}}
+.v-askh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1.5px solid #F0F2F8}
+.v-askh > div{flex:1;min-width:0}
+.v-askh b{display:block;font-size:16px;font-weight:600}
+.v-askh small{font-size:12.5px;color:#5B6582}
+.v-cre2{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;border-radius:999px;border:1.5px solid #F4D98E;background:linear-gradient(135deg,#FFF1CF,#FFFAEB);font-size:13px;font-weight:600;color:#6B4A00}
+.v-ctx{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:14px 20px 0 20px;height:28px;padding:0 12px;border-radius:999px;background:#F1F3F8;font-size:12.5px;font-weight:500;color:#3A4566}
+.v-askb{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.v-bub{display:flex;gap:10px;align-items:flex-start}
+.v-bub p{margin:0;padding:14px 16px;border-radius:4px 18px 18px 18px;background:#F5F8FF;border:1.5px solid #E1E8FA;font-size:14.5px;line-height:1.55;color:#3A4566}
+.v-bub p b{color:#0B1433;font-weight:600}
+.v-sugs{display:flex;flex-direction:column;gap:8px;padding-left:38px}
+.v-sug{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:14px;font-weight:500;color:#0B1433;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.v-sug svg{color:#1652F0;flex-shrink:0}
+.v-sug:hover{border-color:#1652F0;background:#F5F8FF}
+.v-askf{display:flex;gap:10px;padding:14px 20px 6px 20px;border-top:1.5px solid #F0F2F8}
+.v-in{flex:1;display:flex}
+.v-in input{flex:1;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #D6DDEE;font-family:inherit;font-size:14.5px;outline:none}
+.v-in input:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.v-send{width:48px;height:48px;border-radius:50%;border:0;background:#1652F0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v-askn{display:block;padding:0 20px 16px 20px;font-size:12px;color:#8A93AD}
+@media (max-width: 960px){
+.vd-h1{font-size:26px}
+.vd-sub{font-size:14.5px;margin-top:8px}
+.vd-card{padding:20px 18px}
+.v-ask{width:100%;height:844px}
+}
+@media (prefers-reduced-motion: reduce){
+.v-ask{animation:none}
+.vd-pul::after{animation:none}
+}
+.vl-wrap{display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-template-areas:'main nova';gap:24px;align-items:start}
+.vl-main{grid-area:main;min-width:0}
+.vl-nova{grid-area:nova;position:sticky;top:88px;display:flex;flex-direction:column;height:calc(100vh - 120px);min-height:640px;max-height:860px;border-radius:22px;background:#FFFFFF;border:1.5px solid #E1E8FA;box-shadow:0 30px 60px -40px rgba(22,82,240,.5);overflow:hidden;animation:nvIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nvIn{from{transform:translateX(18px)}}
+.vl-wrap:has(.vl-nova.shut){grid-template-columns:minmax(0,1fr)}
+.vl-nova.shut{display:none}
+.vl-ask{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C8D6FA;background:#F5F8FF;color:#0E3BB8;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vl-ask{white-space:nowrap}
+.vl-ask.on{display:none}
+.vl-ask svg{width:16px;height:16px}
+.vl-h{margin-bottom:20px}
+.vl-k{display:block;font-size:13px;font-weight:500;color:#1652F0;margin-bottom:8px}
+.vl-h .vd-h1{font-size:32px}
+.vl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.vl-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1.5px solid #E6EAF3;overflow-x:auto}
+.vl-tabs a{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;font-size:14px;font-weight:500;color:#5B6582;text-decoration:none;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;white-space:nowrap}
+.vl-tabs a.done svg{color:#0F6B45}
+.vl-tabs a.now{color:#0B1433;border-bottom-color:#1652F0}
+.vl-tabs a.lock{color:#AEB6CC}
+.vl-video{margin-bottom:20px}
+.vl-frame{position:relative;aspect-ratio:16 / 9;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#22346F,#0B1433 70%);color:#FFFFFF}
+.vl-scene{position:absolute;inset:0}
+.vl-sc{position:absolute;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);animation:bob 6s ease-in-out infinite}
+.vl-sc b{font-size:15px;font-weight:600}
+.vl-sc small{font-size:12px;color:#C5D2F5}
+.vl-sc i{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.22);width:180px}
+.vl-sc i.s{width:110px}
+.vl-sc.s1{left:9%;top:16%}
+.vl-sc.s2{right:10%;top:22%;flex-direction:column;align-items:flex-start;animation-delay:-2s;background:rgba(43,182,115,.18);box-shadow:inset 0 0 0 1px rgba(43,182,115,.45)}
+.vl-sc.s2 > svg{width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:#2BB673;color:#FFFFFF}
+.vl-sc.s3{left:40%;top:52%;flex-direction:row;align-items:center;gap:10px;font-size:13px;font-weight:500;animation-delay:-4s}
+.vl-cap{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:10px;background:rgba(11,20,51,.75);font-size:14px;width:max-content;max-width:80%;text-align:center}
+.vl-ctl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;background:rgba(11,20,51,.55);backdrop-filter:blur(8px)}
+.vl-play{width:36px;height:36px;border-radius:50%;border:0;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.vl-t{font-size:12.5px;font-variant-numeric:tabular-nums;color:#DDE3F2}
+.vl-prog{position:relative;flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.25)}
+.vl-prog i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:#5C86FF;animation:barIn 1.2s ease both}
+.vl-prog b{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 4px rgba(92,134,255,.35)}
+.vl-prog s{position:absolute;top:-4px;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:#F6C343}
+.vl-cc{font-size:12px;font-weight:600;color:#DDE3F2;display:flex}
+.vl-vt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.vl-vt div{display:flex;flex-direction:column;gap:2px}
+.vl-vt b{font-size:17px;font-weight:600}
+.vl-vt small{font-size:13.5px;color:#5B6582}
+.vl-gate{display:flex;align-items:center;gap:8px;margin:12px 0 0 0;padding:10px 14px;border-radius:12px;background:#F5F8FF;font-size:13.5px;color:#3A4566}
+.vl-gate svg{color:#1652F0}
+.vl-covers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.vl-covers li{display:flex;gap:12px;font-size:14.5px;line-height:1.45;color:#3A4566}
+.vl-covers li span{font-size:12.5px;font-weight:600;color:#1652F0;padding-top:2px}
+.vl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.vl-lp{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:#5B6582}
+.vl-lp i{width:22px;height:6px;border-radius:999px;background:#E6EAF3}
+.vl-lp i.d{background:#0F6B45}
+.vl-lp i.n{background:#1652F0}
+.vl-lp span{margin-left:6px}
+.vl-lp.q i{width:34px}
+.vl-sec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:26px 28px;margin-bottom:16px}
+.vl-sec.kc{grid-template-columns:minmax(0,1fr);padding:32px}
+.vl-n{width:44px;height:44px;border-radius:14px;background:#EAF0FF;color:#1652F0;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.vl-sec h2{margin:8px 0 10px 0;font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.vl-sec p{margin:0 0 10px 0;font-size:15px;line-height:1.6;color:#3A4566}
+.vl-warn{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#FFF8EC;color:#6B4A00 !important;font-size:14px !important}
+.vl-warn svg{color:#B0730A;flex-shrink:0}
+.vl-ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:12px 0 14px 0}
+.vl-gap{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:16px;background:#F8F9FC}
+.vl-lvl{display:grid;grid-template-columns:100px minmax(0,1fr) 80px;align-items:center;gap:12px}
+.vl-lvl b{font-size:14px;font-weight:600;text-align:right}
+.vl-sc5{display:flex;gap:4px}
+.vl-sc5 i{flex:1;height:10px;border-radius:3px;background:#E6EAF3}
+.vl-sc5 i.on{background:#1652F0}
+.vl-sc5.got i.on{background:#D68C14;animation:barIn .8s ease both}
+.vl-gapl{align-self:flex-end;font-size:12px;font-weight:600;color:#8A5A00;padding:3px 10px;border-radius:999px;background:#FFF4E0}
+.vl-tocx{list-style:none;margin:0;padding:18px;border-radius:16px;border:1.5px dashed #D6DDEE;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#3A4566}
+.vl-tocx li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#AEB6CC;margin-right:10px;vertical-align:middle}
+.vl-find{padding:16px 18px;border-radius:16px;background:#F5F8FF;border-left:3px solid #1652F0}
+.vl-find p{margin:6px 0 8px 0;font-size:14.5px;line-height:1.55;color:#0B1433}
+.vl-find small{font-size:13.5px;line-height:1.5;color:#3A4566}
+.vl-find small b{font-weight:600}
+.vl-big{font-size:22px !important;line-height:1.35 !important;font-weight:500;color:#0B1433 !important;letter-spacing:-0.01em;margin:0 !important}
+.vl-q{font-size:18px !important;font-weight:600;color:#0B1433 !important;line-height:1.4 !important;margin:4px 0 16px 0 !important}
+.vl-opts{display:flex;flex-direction:column;gap:10px}
+.vl-opts .ds-opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;box-sizing:border-box;border-radius:14px;cursor:pointer}
+.vl-l{width:30px;height:30px;border-radius:9px;background:#F1F3F8;color:#3A4566;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vl-opts .ds-opt > span:not(.vl-ya){flex:1;font-size:15px}
+.vl-opts .ds-opt.on .vl-l{background:#1652F0;color:#FFFFFF}
+.vl-ya{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#0E3BB8;white-space:nowrap}
+.vl-fb{display:flex;gap:14px;margin-top:14px;padding:16px 18px;border-radius:16px;background:#E7F5EE;animation:msgIn .5s ease .3s both}
+.vl-fb b{font-size:15px;font-weight:600;color:#0F6B45}
+.vl-fb p{margin:3px 0 0 0 !important;font-size:14px !important;color:#0B1433 !important}
+.vl-fbi{width:32px;height:32px;border-radius:50%;background:#0F6B45;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vl-nh{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;border-bottom:1.5px solid #F0F2F8;background:linear-gradient(180deg,#F5F8FF,#FFFFFF)}
+.vl-nh > div{flex:1;min-width:0;display:flex;flex-direction:column}
+.vl-nh b{font-size:15.5px;font-weight:600}
+.vl-nh small{font-size:12.5px;line-height:1.35;color:#5B6582}
+.vl-free{font-size:11.5px;font-weight:500;color:#3A4566;background:#F1F3F8;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.vl-nb{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.vl-qm{align-self:flex-end;max-width:85%;padding:12px 14px;border-radius:16px 16px 4px 16px;background:#1652F0;color:#FFFFFF;animation:msgIn .4s ease both}
+.vl-qm p{margin:0;font-size:14px;line-height:1.5}
+.vl-am{display:flex;gap:10px;align-items:flex-start;animation:msgIn .5s ease .5s both}
+.vl-am > div{padding:12px 14px;border-radius:4px 16px 16px 16px;background:#F5F8FF;border:1.5px solid #E1E8FA}
+.vl-am p{margin:0;font-size:14px;line-height:1.55;color:#0B1433}
+.vl-src{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E1E8FA;font-size:12px;font-weight:500;color:#0E3BB8}
+.vl-sugs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}
+.vl-nf{display:flex;gap:10px;padding:14px 16px 8px 16px;border-top:1.5px solid #F0F2F8}
+.vl-nn{display:block;padding:0 16px 14px 16px;font-size:12px;color:#8A93AD}
+@media (max-width: 1180px){
+.vl-wrap{grid-template-columns:minmax(0,1fr) 340px}
+.vl-ex{grid-template-columns:minmax(0,1fr)}
+.vl-nh{flex-wrap:wrap;row-gap:8px}
+.vl-nh > div{flex-basis:calc(100% - 110px)}
+.vl-free{order:3;margin-left:52px}
+}
+@media (max-width: 960px){
+.vl-h .vd-h1{font-size:24px}
+.vl-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'main'}
+.vl-nova{position:absolute;left:0;right:0;top:86px;z-index:45;height:694px;min-height:0;max-height:none;border-radius:24px 24px 0 0;border-bottom:0;animation:sheetUp .5s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 0 100vmax rgba(11,20,51,.38),0 -20px 60px -10px rgba(11,20,51,.35)}
+.vl-nova::before{content:'';position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D6DDEE}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+.vl-ask{flex:1;justify-content:center}
+.vl-frame{border-radius:16px}
+.vl-sc.s1{left:5%;top:8%;padding:10px 12px}
+.vl-sc i{width:100px}
+.vl-sc.s2{right:5%;top:40%;padding:10px 12px}
+.vl-sc.s3{display:none}
+.vl-cap{display:none}
+.vl-ctl{left:8px;right:8px;bottom:8px;gap:8px;padding:6px 8px}
+.vl-ctl .vl-cc{display:none}
+.vl-play{width:30px;height:30px}
+.vl-vt{flex-direction:column;align-items:flex-start;gap:8px}
+.vl-covers ol{grid-template-columns:minmax(0,1fr)}
+.vl-foot{flex-direction:column-reverse;align-items:stretch}
+.vl-foot .ds-btn{justify-content:space-between}
+.vl-foot .ds-ghost{justify-content:center}
+.vl-sec{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 18px}
+.vl-n{width:36px;height:36px;border-radius:12px}
+.vl-ex{grid-template-columns:minmax(0,1fr)}
+.vl-lvl{grid-template-columns:90px minmax(0,1fr) 70px}
+.vl-big{font-size:19px !important}
+.vl-opts .ds-opt{flex-wrap:wrap}
+.vl-ya{width:100%;padding-left:44px}
+}
+@media (prefers-reduced-motion: reduce){
+.vl-sc,.vl-nova,.vl-qm,.vl-am,.vl-fb{animation:none}
+}
+.vl-wrap.solo{grid-template-columns:minmax(0,1fr);grid-template-areas:'main'}
+.vl-wrap.solo .vl-main{max-width:820px;width:100%;margin:0 auto}
+.vl-nova{top:96px}
+.vl-pzc{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 5px;border-radius:999px;background:#F1F3F8;color:#5B6582;font-size:13px;font-weight:500}
+.vl-pzc .nv-av{width:30px;height:30px;filter:grayscale(.7);opacity:.8}
+.vf-bar .vl-ask{height:40px}
+@media (max-width: 960px){
+.vl-pzc span{display:none}
+.vl-pzc{padding:0 5px}
+.vf-bar .vl-ask span{display:none}
+.vf-bar .vl-ask{width:40px;padding:0;justify-content:center}
+.vf-bar .ds-ghost.sm{height:40px;padding:0 14px}
+.vl-nova{top:0}
+}
+.vl-nh{flex-wrap:wrap;row-gap:8px}
+.vl-nh > div{flex-basis:calc(100% - 110px)}
+.vl-free{order:3;margin-left:52px}
+.vf-root{min-height:100vh;background:#F7F9FD;position:relative;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.vf-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;height:68px;padding:0 28px;box-sizing:border-box;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid #E6EAF3}
+.vf-t{display:flex;flex-direction:column;min-width:0}
+.vf-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-t small{font-size:12.5px;color:#8A93AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-main{position:relative;isolation:isolate;max-width:1240px;width:100%;box-sizing:border-box;padding:28px 40px 40px 40px;margin:0 auto}
+.vf-main::before{content:'';position:absolute;z-index:-1;left:-40px;right:-40px;top:-60px;height:320px;pointer-events:none;background:radial-gradient(60% 100% at 30% 0,rgba(22,82,240,.07),transparent 70%)}
+@media (max-width: 960px){
+.vf-bar{height:60px;padding:0 14px;gap:10px}
+.vf-main{padding:20px 16px 32px 16px}
+}
+</style>
+</helmet>
+<div class="vf-root {{rootCls}}">
+<header class="vf-bar"><a class="ds-x sm" href="#" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div class="vf-t"><b>{{lTitle}}</b><small>{{lSub}}</small></div><span style="flex-grow: 1"></span><sc-if value="{{l_kc}}" hint-placeholder-val="{{ false }}"><span class="vl-pzc" tabindex="0"><span class="nv-av xs" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><span>Nova pauses during checks</span><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Nova isn’t available while you answer knowledge checks or the qualification assessment, so your answers are your own. It’s back as soon as you finish.</span></span></span></sc-if><sc-if value="{{l_kcn}}" hint-placeholder-val="{{ true }}"><button type="button" class="vl-ask {{askCls}}" onClick="{{tPanel}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Ask Nova</span></button></sc-if><a class="ds-ghost sm" href="#">Save &amp; exit</a></header>
+<sc-if value="{{o_ask}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-ask"><div class="v-scrim" onClick="{{close}}"></div><aside class="v-ask" aria-label="Ask Nova">
+<div class="v-askh"><span class="nv-av" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot</small></div><span class="v-cre2"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0; display: block"><defs><linearGradient id="vaka" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"></stop><stop offset="0.45" stop-color="#F6C343"></stop><stop offset="1" stop-color="#D08A12"></stop></linearGradient><linearGradient id="vakb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"></stop><stop offset="1" stop-color="#E2A024"></stop></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity="0.35"></circle><circle cx="32" cy="32" r="29" fill="url(#vaka)"></circle><circle cx="32" cy="32" r="22" fill="url(#vakb)" stroke="#FFF1C2" stroke-opacity="0.7" stroke-width="1.5"></circle><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"></path><ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 23 19)"></ellipse></svg>{{creioV}}</span><button type="button" class="ds-icon-btn" onClick="{{close}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<span class="v-ctx"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Context: {{lTitle}}</span>
+<div class="v-askb"><div class="v-bub"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><p>Hi Ada. I can explain requirements, find guides and help you organise your notes. <b>I never make validation decisions.</b></p></div>
+<div class="v-sugs"><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Summarise Amara’s response to F-012</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>What’s due this week?</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Explain the clarification stage</span></button></div></div>
+<div class="v-askf"><label class="v-in"><span class="sr-only">Message Nova</span><input placeholder="Message Nova"></label><button type="button" class="v-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
+<small class="v-askn">Cost shown before anything is charged.</small></aside></div></sc-if>
+<main class="vf-main tn-{{tone}}">
+<sc-if value="{{l_ori}}" hint-placeholder-val="{{ true }}"><div class="vl-wrap"><aside class="vl-nova {{panelCls}}" aria-label="Ask Nova about this lesson"><div class="vl-nh"><span class="nv-av" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Ask Nova</b><small>Module 1 · Video lesson</small></div><span class="vl-free">Free · no Creio used</span><button type="button" class="ds-icon-btn" onClick="{{tPanel}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="vl-nb"><div class="vl-qm"><p>What’s the difference between Credalio’s validation decision and my recommendation?</p></div>
+<div class="vl-am"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><p>Your recommendation covers only your role’s scope. The lead brings the team’s reports together, and an authorised decision-maker makes the final call, including any Gold, Silver or Bronze result.</p><span class="vl-src"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg>From: Module 1 · Video lesson · 03:20</span></div></div>
+<div class="vl-sugs"><span class="vd-k">Ask next</span><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Explain this in simpler words</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Give me an example</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>How does this apply to my role?</span></button></div></div>
+<div class="vl-nf"><label class="v-in"><span class="sr-only">Ask about this lesson</span><input placeholder="Ask about this lesson…"></label><button type="button" class="v-send" aria-label="Ask Nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
+<small class="vl-nn">Nova explains the lesson. It pauses during knowledge checks and assessments.</small></aside><div class="vl-main"><div class="vl-h"><span class="vl-k">Module 1 of 6 · Getting started</span><h1 class="vd-h1">Welcome to Credalio Validation</h1><p class="vd-sub">Understand the purpose of validation and the part you play in building trust in learning.</p><div class="vl-meta"><span class="ds-tag line"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>5–8 min</span><span class="ds-tag blue"><i class="vd-pul"></i>In progress</span></div></div>
+<div class="vl-tabs" role="tablist"><a role="tab" href="#" class="done" aria-selected="false"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Overview</a><a role="tab" href="#" class="now" aria-selected="true">Video lesson</a><a role="tab" href="#" class="to" aria-selected="false">What to remember</a><a role="tab" href="#" class="lock" aria-selected="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Knowledge check</a></div>
+<section class="vl-video" aria-label="Video lesson">
+<div class="vl-frame"><div class="vl-scene" aria-hidden="true"><span class="vl-sc s1"><b>Personal Budgeting</b><small>Lesson 3 · Saving goals</small><i></i><i></i><i class="s"></i></span><span class="vl-sc s2"><svg class="ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><b>Outcome met?</b><small>Lesson supports outcome 2</small></span><span class="vl-sc s3"><span class="av" style="width: 26px; height: 26px">EV<img src="/_blob/82afe38c1b9e2ebaac47c3dc769c4524" alt=""></span>Educational Validator</span></div>
+<p class="vl-cap">An Educational Validator considers whether the lessons support the learning outcomes.</p>
+<div class="vl-ctl"><button type="button" class="vl-play" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"></rect><rect x="14" y="5" width="4" height="14" rx="1.2"></rect></svg></button><span class="vl-t">2:10 / 5:00</span><div class="vl-prog"><i style="width: 43%"></i><b style="left: 43%"></b><s style="left: 68%" title="03:20 · Nova’s answer"></s></div><span class="vl-cc">CC</span><span class="vl-cc">1×</span><span class="vl-cc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 13 9 5 9-5"></path></svg></span></div></div>
+<div class="vl-vt"><div><b>Building Trust Through Validation</b><small>Your role in making learning more credible · about 5 minutes</small></div><a class="ds-link sm" href="#">Show transcript</a></div>
+<p class="vl-gate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Watched 43%. The knowledge check unlocks when the video finishes.</p>
+</section>
+<section class="ds-card vd-card vl-covers"><div class="vd-ch"><h3>This video covers</h3></div><ol><li><span>01</span>What Credalio is building and why trusted learning matters</li><li><span>02</span>Why learning content needs independent quality review</li><li><span>03</span>How Educational, Subject Matter and Assessment validators contribute</li><li><span>04</span>Why validators use evidence and established standards</li><li><span>05</span>How validation helps creators and learners</li><li><span>06</span>What you’ll learn throughout orientation</li></ol></section>
+<div class="vl-foot"><a class="ds-ghost sm" href="#">Back to Overview</a><a class="ds-btn sm2" href="#"><span>Next: What to remember</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></div></sc-if><sc-if value="{{l_rt}}" hint-placeholder-val="{{ false }}"><div class="vl-wrap"><aside class="vl-nova {{panelCls}}" aria-label="Ask Nova about this lesson"><div class="vl-nh"><span class="nv-av" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Ask Nova</b><small>Subject Matter training · Lesson 2</small></div><span class="vl-free">Free · no Creio used</span><button type="button" class="ds-icon-btn" onClick="{{tPanel}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="vl-nb"><div class="vl-qm"><p>Can you give me an example of a “technically accurate but too shallow” lesson?</p></div>
+<div class="vl-am"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><p>A lesson correctly defines cash flow but never shows a business working one out. Nothing is wrong, but an Intermediate learner can’t apply it. That’s a depth issue, not an accuracy issue.</p><span class="vl-src"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"></path></svg>From: SMV Lesson 2 · Depth and completeness</span></div></div>
+<div class="vl-sugs"><span class="vd-k">Ask next</span><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Explain this in simpler words</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Give me an example</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>How does this apply to my role?</span></button></div></div>
+<div class="vl-nf"><label class="v-in"><span class="sr-only">Ask about this lesson</span><input placeholder="Ask about this lesson…"></label><button type="button" class="v-send" aria-label="Ask Nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
+<small class="vl-nn">Nova explains the lesson. It pauses during knowledge checks and assessments.</small></aside><div class="vl-main"><div class="vl-h"><span class="vl-k">Lesson 2 of 4 · Subject Matter Validator</span><h1 class="vd-h1">Depth &amp; Difficulty</h1><p class="vd-sub">Does the content match its declared learning level?</p><div class="vl-meta"><span class="ds-tag line"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>About 4 min</span><span class="vl-lp" aria-label="1 of 4 lessons completed"><i class="d"></i><i class="n"></i><i></i><i></i><span>1 of 4 done</span></span></div></div>
+<section class="ds-card vl-sec"><span class="vl-n">01</span><div><h2>What you need to know</h2>
+<p>Different learning levels need different amounts of explanation, complexity and practical depth. A beginner course should give enough foundations; an advanced course should go well beyond introductions.</p>
+<p>Creators declare their course difficulty first. Your job is to check whether the actual subject content supports that declaration.</p>
+<p class="vl-warn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Don’t judge difficulty by the number of lessons or the length of the videos.</p></div></section>
+<section class="ds-card vl-sec"><span class="vl-n">02</span><div><h2>See it in practice</h2><span class="vd-k">Worked example · Introduction to Personal Budgeting</span>
+<div class="vl-ex"><div class="vl-gap"><div class="vl-lvl"><span class="vd-k">Declared level</span><div class="vl-sc5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><b>Advanced</b></div><div class="vl-lvl"><span class="vd-k">Content shows</span><div class="vl-sc5 got"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><b>Beginner</b></div><span class="vl-gapl">Gap</span></div>
+<ul class="vl-tocx"><li>What is a budget?</li><li>Understanding income</li><li>Identifying expenses</li><li>Introduction to saving</li></ul></div>
+<div class="vl-find"><span class="vd-k">Example validator finding</span><p>The course is declared Advanced, but the submitted lessons mainly introduce basic budgeting concepts. The content doesn’t yet show enough advanced subject depth for the selected difficulty.</p><small><b>Suggested improvement:</b> expand the content to meet the declared difficulty, or follow the approved process to reclassify the course level.</small></div></div></section>
+<section class="ds-card vl-sec"><span class="vl-n">03</span><div><h2>What to remember</h2><p class="vl-big">Difficulty should reflect the knowledge and skills actually taught.</p></div></section>
+<section class="ds-card vl-sec"><span class="vl-n">04</span><div><h2>Quick reflection</h2><p class="vl-q">An Advanced course only covers introductory concepts. What should the Subject Matter Validator do?</p>
+<div class="vl-opts" role="radiogroup"><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">A</b><span>Approve it, because advanced courses can be short</span></span><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">B</b><span>Change the difficulty without documenting the reason</span></span><span class="ds-opt on" role="radio" aria-checked="true"><b class="vl-l">C</b><span>Record the mismatch and apply the relevant difficulty standards</span><span class="vl-ya"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Your answer</span></span></div>
+<div class="vl-fb"><span class="vl-fbi"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><div><b>Correct</b><p>Subject depth must support the declared difficulty. Any mismatch is documented and handled through the approved validation process.</p></div></div></div></section>
+<div class="vl-foot"><a class="ds-ghost sm" href="#">Previous</a><a class="ds-btn sm2" href="#"><span>Complete lesson &amp; continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></div></sc-if><sc-if value="{{l_kc}}" hint-placeholder-val="{{ false }}"><div class="vl-wrap solo"><div class="vl-main"><div class="vl-h"><span class="vl-k">Module 1 · Knowledge check</span><h1 class="vd-h1">Question 1 of 5</h1><p class="vd-sub">Select one answer.</p><div class="vl-meta"><span class="vl-lp q" aria-label="Question 1 of 5"><i class="n"></i><i></i><i></i><i></i><i></i></span></div></div>
+<section class="ds-card vl-sec kc"><div><p class="vl-q">What is the main purpose of validating a learning experience on Credalio?</p>
+<div class="vl-opts" role="radiogroup"><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">A</b><span>To approve the creator’s preferred selling price</span></span><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">B</b><span>To decide how prominently the course appears in search</span></span><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">C</b><span>To decide how many learners should enrol</span></span><span class="ds-opt on" role="radio" aria-checked="true"><b class="vl-l">D</b><span>To confirm the course meets established learning-quality standards</span><span class="vl-ya"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Your answer</span></span></div>
+<div class="vl-fb"><span class="vl-fbi"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><div><b>Correct</b><p>Validation checks a course against established learning-quality standards. Price, search ranking and enrolment numbers are never part of it.</p></div></div></div></section>
+<div class="vl-foot"><a class="ds-ghost sm" href="#">Back</a><a class="ds-btn sm2" href="#"><span>Next question</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></div></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+var T0 = {}, G = {};
+function togVals(self) {
+  var t = self.state.t || T0, v = {};
+  Object.keys(T0).forEach(function (k) {
+    v['c'.concat(k)] = t[k] ? 'on' : ''; v['a'.concat(k)] = t[k] ? 'true' : 'false';
+    v['x'.concat(k)] = function () {
+      var n = Object.assign({}, t);
+      if (G[k]) { Object.keys(G).forEach(function (j) { if (G[j] === G[k]) n[j] = false; }); n[k] = true; } else n[k] = !t[k];
+      self.setState({ t: n });
+    };
+  });
+  return v;
+}
+function shellVals(self, v) {
+  var ov = self.state.ov !== undefined ? self.state.ov : (self.props.ov || '');
+  ['bell', 'me', 'cop', 'ask'].forEach(function (k) { v['o_'.concat(k)] = ov === k; });
+  v.bellOn = ov === 'bell' ? 'on' : ''; v.meOn = ov === 'me' ? 'on' : ''; v.copOn = ov === 'cop' || ov === 'ask' ? 'on' : '';
+  var flip = function (k) { return function () { self.setState({ ov: ov === k ? '' : k }); }; };
+  v.tBell = flip('bell'); v.tMe = flip('me'); v.tCop = flip('cop'); v.tAsk = flip('ask');
+  v.close = function () { self.setState({ ov: '' }); };
+  v.navCls = self.state.nav ? 'ds-open' : '';
+  v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
+  if (!v.tone) v.tone = 'cb';
+  if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, v = togVals(this);
+    var l = this.props.lesson || 'ori';
+    ['ori', 'rt', 'kc'].forEach(function (k) { v['l_'.concat(k)] = k === l; });
+    var open = this.state.panel !== undefined ? this.state.panel : true;
+    v.panelCls = open ? '' : 'shut'; v.askCls = open ? 'on' : '';
+    v.l_kcn = l !== 'kc';
+    v.lTitle = {ori: 'Validator Orientation', rt: 'Role training · Subject Matter', kc: 'Validator Orientation'}[l];
+    v.lSub = {ori: 'Module 1 · Video lesson', rt: 'Lesson 2 of 4 · Depth & Difficulty', kc: 'Module 1 · Knowledge check'}[l];
+    v.tPanel = function () { self.setState({ panel: !open }); };
+    shellVals(this, v);
+    return v;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Validator · add a certificate · shared source</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-btn.sm{height:44px;padding:0 5px 0 18px;font-size:14.5px;gap:10px}
+.ds-btn.sm .ob-arrow{width:34px;height:34px}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14.5px}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-family:inherit;font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ds-link:hover{color:#0E3BB8}
+.ds-ghost.on{background:#EAF0FF;border-color:#1652F0;color:#0E3BB8}
+.ds-tag .tip{margin-left:0}
+.ds-in.err{border-color:#D92D20}
+.ds-in.err:focus{box-shadow:0 0 0 4px rgba(217,45,32,.12)}
+.ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;background:#F1F3F8;color:#3A4566}
+.ds-tag.blue{background:#EAF0FF;color:#0E3BB8}
+.ds-tag.green{background:#E7F5EE;color:#0F6B45}
+.ds-opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-opt:hover{border-color:#9DB8F7}
+.ds-opt.on{background:#EAF0FF;border-color:#1652F0}
+.ds-opt-ck{width:22px;height:22px;border-radius:999px;border:1.5px solid #CBD3E6;background:#FFFFFF;box-sizing:border-box;flex-shrink:0;margin-left:auto;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.ds-opt-ck .ck{display:none}
+.ds-opt.on .ds-opt-ck{background:#1652F0;border-color:#1652F0}
+.ds-opt.on .ds-opt-ck .ck{display:block}
+.ds-in{height:48px;width:100%;box-sizing:border-box;padding:0 14px;border-radius:12px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:15px;color:#0B1433;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.ds-in::placeholder{color:#8A93AD}
+.ds-in:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.ds-x{width:44px;height:44px;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;transition:border-color .2s ease}
+.ds-x:hover{border-color:#1652F0}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-link:focus-visible,.ds-opt:focus-visible,.ds-x:focus-visible,.tip:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+.tip{position:relative;display:inline-flex;align-items:center;vertical-align:-2px;margin-left:6px;color:#8A93AD;cursor:default;outline:none}
+.tip:hover,.tip:focus{color:#1652F0}
+.tip-b{position:absolute;bottom:calc(100% + 10px);left:-12px;width:250px;padding:12px 14px;border-radius:12px;background:#0B1433;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 14px 34px rgba(11,20,51,.22);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;z-index:30;pointer-events:none}
+.tip-b.r{left:auto;right:-12px}
+.tip:hover .tip-b,.tip:focus .tip-b{opacity:1;visibility:visible;transform:none}
+.nv-av{position:relative;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#EAF0FF;display:block}
+.nv-av img{position:absolute;left:-87.5%;top:-57.81%;width:294.06%;max-width:none;height:auto;mix-blend-mode:multiply}
+.nv-av.sm{width:28px;height:28px}
+@media (max-width: 960px){
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-btn.sm{height:42px;font-size:14px}
+.ds-btn.sm .ob-arrow{width:32px;height:32px}
+.ds-ghost{height:44px;font-size:14.5px}
+}
+@media (max-width: 760px){
+.tip-b{display:none;width:min(250px,calc(100vw - 48px))}
+.tip:hover .tip-b,.tip:focus .tip-b{display:block}
+.ds-x{width:40px;height:40px}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-in{animation:obIn .5s ease both}.ob-in2{animation:obIn .5s ease .08s both}
+.ds-icon-btn{width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:1.5px solid #E6EAF3;background:#FFFFFF;color:#3A4566;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;text-decoration:none}
+.ds-icon-btn:hover{border-color:#AFC1F5}
+.ds-btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;box-sizing:border-box;border-radius:999px;background:#1652F0;color:#FFFFFF;font-family:inherit;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px rgba(22,82,240,.24);transition:background .2s ease,transform .2s ease}
+.ds-btn:hover{background:#0E3BB8;color:#FFFFFF;transform:translateY(-1px)}
+.ds-btn .ob-arrow{width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#1652F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.ds-btn:hover .ob-arrow{transform:translateX(3px)}
+.ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid #D6DDEE;background:#FFFFFF;color:#0B1433;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.ds-ghost:hover{border-color:#1652F0;background:#F5F8FF;color:#0B1433}
+.ds-link{display:inline-flex;align-items:center;gap:6px;color:#1652F0;font-weight:600;font-size:14.5px;text-decoration:none}
+.ds-link:hover{color:#0E3BB8}
+.ds-btn:focus-visible,.ds-ghost:focus-visible,.ds-icon-btn:focus-visible,.ds-opt:focus-visible{outline:3px solid rgba(22,82,240,.45);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ob-in,.ob-in2{animation:none}}
+@media (max-width: 960px){
+.ds-icon-btn{width:40px;height:40px}
+.ds-btn{height:48px;font-size:15px}
+.ds-btn .ob-arrow{width:36px;height:36px}
+.ds-ghost{height:44px;font-size:14.5px}
+.ds-btn{justify-content:space-between}
+}
+body{margin:0;background:#F7F9FD}
+a{color:#1652F0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.st{width:18px;height:18px;border-radius:50%;flex-shrink:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.st.ok{background:#E7F5EE;color:#0F6B45}
+.st.to{border:2px solid #CBD3E6}
+.fl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fl-l{display:flex;align-items:center;font-size:14px;font-weight:600;color:#0B1433}
+.fl-h{margin-top:-4px;font-size:13px;line-height:1.45;color:#5B6582}
+textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;resize:vertical}
+.vf-root{min-height:100vh;background:#F7F9FD;position:relative;font-family:'Google Sans','Google Sans Text','Helvetica Neue',system-ui,sans-serif;color:#0B1433}
+.vf-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;height:68px;padding:0 28px;box-sizing:border-box;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid #E6EAF3}
+.vf-t{display:flex;flex-direction:column;min-width:0}
+.vf-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-t small{font-size:12.5px;color:#8A93AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-main{position:relative;isolation:isolate;max-width:1240px;width:100%;box-sizing:border-box;padding:28px 40px 40px 40px;margin:0 auto}
+.vf-main::before{content:'';position:absolute;z-index:-1;left:-40px;right:-40px;top:-60px;height:320px;pointer-events:none;background:radial-gradient(60% 100% at 30% 0,rgba(22,82,240,.07),transparent 70%)}
+@media (max-width: 960px){
+.vf-bar{height:60px;padding:0 14px;gap:10px}
+.vf-main{padding:20px 16px 32px 16px}
+}
+.ds-btn.sm2{height:44px;font-size:14.5px;padding-left:20px;gap:12px}
+.ds-btn.sm2 .ob-arrow{width:34px;height:34px}
+.ds-ghost.sm{height:44px;padding:0 18px;font-size:14px;gap:7px}
+.ds-link.sm{font-size:13.5px}
+.vd-k{font-size:13px;font-weight:500;color:#8A93AD}
+.vd-ic{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF0FF;color:#1652F0}
+.vd-ic.ok{background:#E7F5EE;color:#0F6B45}
+.vd-ic.am{background:#FFF4E0;color:#B0730A}
+.v-ov{position:absolute;inset:0;z-index:50;pointer-events:none}
+@keyframes liIn{from{opacity:0;transform:translateY(6px)}}
+.v-scrim{position:absolute;inset:0;background:rgba(11,20,51,.28);pointer-events:auto;animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0}}
+.v-ask{position:absolute;right:0;top:0;width:440px;height:900px;max-height:100%;pointer-events:auto;display:flex;flex-direction:column;background:#FFFFFF;box-shadow:-30px 0 60px -20px rgba(11,20,51,.35);animation:askIn .35s cubic-bezier(.3,1,.4,1) both}
+@keyframes askIn{from{transform:translateX(40px);opacity:0}}
+.v-askh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1.5px solid #F0F2F8}
+.v-askh > div{flex:1;min-width:0}
+.v-askh b{display:block;font-size:16px;font-weight:600}
+.v-askh small{font-size:12.5px;color:#5B6582}
+.v-cre2{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;border-radius:999px;border:1.5px solid #F4D98E;background:linear-gradient(135deg,#FFF1CF,#FFFAEB);font-size:13px;font-weight:600;color:#6B4A00}
+.v-ctx{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:14px 20px 0 20px;height:28px;padding:0 12px;border-radius:999px;background:#F1F3F8;font-size:12.5px;font-weight:500;color:#3A4566}
+.v-askb{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.v-bub{display:flex;gap:10px;align-items:flex-start}
+.v-bub p{margin:0;padding:14px 16px;border-radius:4px 18px 18px 18px;background:#F5F8FF;border:1.5px solid #E1E8FA;font-size:14.5px;line-height:1.55;color:#3A4566}
+.v-bub p b{color:#0B1433;font-weight:600}
+.v-sugs{display:flex;flex-direction:column;gap:8px;padding-left:38px}
+.v-sug{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid #D6DDEE;background:#FFFFFF;font-family:inherit;font-size:14px;font-weight:500;color:#0B1433;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.v-sug svg{color:#1652F0;flex-shrink:0}
+.v-sug:hover{border-color:#1652F0;background:#F5F8FF}
+.v-askf{display:flex;gap:10px;padding:14px 20px 6px 20px;border-top:1.5px solid #F0F2F8}
+.v-in{flex:1;display:flex}
+.v-in input{flex:1;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #D6DDEE;font-family:inherit;font-size:14.5px;outline:none}
+.v-in input:focus{border-color:#1652F0;box-shadow:0 0 0 4px rgba(22,82,240,.12)}
+.v-send{width:48px;height:48px;border-radius:50%;border:0;background:#1652F0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v-askn{display:block;padding:0 20px 16px 20px;font-size:12px;color:#8A93AD}
+@media (max-width: 960px){
+.v-ask{width:100%;height:844px}
+}
+@media (prefers-reduced-motion: reduce){
+.v-ask{animation:none}
+}
+.vx-ferr{display:flex;align-items:center;gap:6px;font-size:13px;color:#B42318}
+.vf-main:has(.id-wrap){min-height:calc(100vh - 68px);box-sizing:border-box}
+.id-pw{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#F1F3F8;font-size:12.5px;font-weight:500;color:#5B6582}
+.id-wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;max-width:1080px;margin:16px auto 0 auto}
+.id-card{display:flex;flex-direction:column;gap:16px;padding:22px 24px 20px 24px;border-radius:24px;background:#FFFFFF;border:1.5px solid #E6EAF3;box-shadow:0 40px 70px -48px rgba(11,20,51,.45)}
+.id-card h2{margin:4px 0 0 0;font-size:18px;font-weight:600}
+.id-card h2.sm{font-size:15px;display:flex;align-items:center}
+.id-steps{list-style:none;margin:0;padding:0 0 14px 0;display:flex;align-items:center;gap:8px;border-bottom:1.5px solid #F0F2F8}
+.id-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#8A93AD}
+.id-steps li + li::before{content:'';width:26px;height:2px;border-radius:2px;background:#E6EAF3}
+.id-steps li.d + li::before{background:#0F6B45}
+.id-steps span{width:24px;height:24px;border-radius:50%;border:1.5px solid #D6DDEE;display:flex;align-items:center;justify-content:center;font-size:12px}
+.id-steps li.d{color:#0B1433}
+.id-steps li.d span{background:#0F6B45;border-color:#0F6B45;color:#FFFFFF}
+.id-steps li.n{color:#0B1433}
+.id-steps li.n span{background:#1652F0;border-color:#1652F0;color:#FFFFFF;box-shadow:0 0 0 4px rgba(22,82,240,.14)}
+.id-dt{display:flex;flex-direction:column;gap:1px}
+.id-dt b{font-size:14.5px;font-weight:600}
+.id-dt small{font-size:12.5px;color:#5B6582}
+.id-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;border-top:1.5px solid #F0F2F8}
+.id-upm{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.id-upm div{display:flex;flex-direction:column}
+.id-upm b{font-size:14px;font-weight:600}
+.id-upm small{font-size:12.5px;color:#5B6582}
+.id-scene{position:absolute;left:0;right:0;bottom:0;height:min(30vh,24vw);z-index:0;pointer-events:none;background:url(/_blob/78a8d549aa072fdf052f4b3124541134) 50% 100% / cover no-repeat;opacity:.9}
+.vf-root:has(.id-wrap) .vf-main{position:static}
+@media (max-width: 960px){
+.id-wrap{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:4px}
+.id-card{padding:16px;border-radius:20px}
+.id-steps{gap:4px}
+.id-steps li{font-size:0;gap:4px}
+.id-steps li.n{font-size:12.5px}
+.id-steps li + li::before{width:14px}
+.id-acts{position:sticky;bottom:0;background:#FFFFFF;margin:0 -16px -16px -16px;padding:12px 16px;border-radius:0 0 20px 20px}
+.id-acts .ds-btn{flex:1;justify-content:space-between}
+.id-scene{display:none}
+}
+.vq-opt{font-style:normal;font-weight:500;font-size:12px;color:#8A93AD;margin-left:6px}
+@media (max-width: 960px){.vf-bar .id-pw{display:none}}
+.ev-ci{width:46px;height:56px;flex-shrink:0;border-radius:10px;background:linear-gradient(160deg,#EAF0FF,#F5F8FF);border:1.5px solid #D6E0FA;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#0E3BB8;position:relative}
+.ev-ci::after{content:'';position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:#F6C343;box-shadow:0 0 0 2px #FFFFFF}
+.id-wrap.cw{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px}
+.cp{display:flex;flex-direction:column;gap:10px;position:sticky;top:100px}
+.cp-role{display:flex;align-items:center;gap:12px}
+.cp-role b{flex:1;font-size:16px;font-weight:600}
+.cp-card{position:relative;margin-top:8px;padding:20px;border-radius:22px;background:#FFFFFF;border:1.5px solid #E6EAF3;box-shadow:0 40px 70px -48px rgba(11,20,51,.45);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.cp-card::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#1652F0,#5C86FF)}
+.cp-file{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1.5px solid #F0F2F8}
+.cp-file div{display:flex;flex-direction:column;min-width:0}
+.cp-file b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-file small{font-size:12px;color:#8A93AD}
+.cp-r{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:start;font-size:13.5px;animation:liIn .4s ease both}
+.cp-r span{color:#8A93AD}
+.cp-r b{font-weight:500;line-height:1.4}
+.cp-r.ph i{display:block;height:10px;margin-top:4px;border-radius:6px;background:repeating-linear-gradient(90deg,#EEF2F8 0 10px,#F7F9FD 10px 14px)}
+.cp-ch{display:flex;flex-wrap:wrap;gap:6px}
+.cw-h h2{margin:4px 0 0 0;font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.cw-h p{margin:6px 0 0 0;font-size:14px;line-height:1.5;color:#5B6582}
+.cw-up{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F7F9FD}
+.cw-up > div{flex:1}
+.cw-up.sm{padding:10px 12px}
+.cw-found{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#F4FBF7;border:1.5px solid #CDEBDA}
+.cw-found div{display:flex;flex-direction:column;gap:2px}
+.cw-found b{font-size:15px;font-weight:600}
+.cw-found small{font-size:13px;color:#5B6582}
+.cw-opts{display:flex;flex-direction:column;gap:8px}
+.cw-opts .ds-opt{padding:12px 14px}
+.cw-opts .vd-ic{width:36px;height:36px;border-radius:11px}
+.cw-opts.bad .ds-opt{border-color:#F1B8B2}
+.vx-ferr{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#B42318}
+.ds-in.err{border-color:#D92D20;box-shadow:0 0 0 4px rgba(217,45,32,.08)}
+.jn-err{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 12px;border-radius:12px;background:#FEF3F2;font-size:13.5px;line-height:1.45;color:#B42318}
+.jn-err svg{flex-shrink:0;margin-top:2px}
+.jn-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cw-ta{height:auto;padding:10px 14px;line-height:1.5;resize:none}
+.jn-add{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;margin-top:8px;border-radius:14px;border:1.5px dashed #CBD3E6;background:#FFFFFF;font-family:inherit;font-size:14px;font-weight:500;color:#1652F0;cursor:pointer}
+.cw-sum{margin:0;padding:4px 16px}
+.cw-sum li div small{display:block;margin-top:2px;font-size:12.5px;color:#8A93AD}
+.jn-sum{list-style:none;border-radius:20px;border:1.5px solid #E6EAF3;text-align:left}
+.jn-sum li{display:flex;align-items:flex-start;gap:14px;padding:12px 0}
+.jn-sum li + li{border-top:1.5px solid #F0F2F8}
+.jn-sum li div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.jn-sum b{font-size:14.5px;font-weight:500;line-height:1.45}
+.cw-del{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:#B42318;text-decoration:none}
+@media (max-width: 960px){
+.id-wrap.cw{grid-template-columns:minmax(0,1fr)}
+.cp{position:static}
+.cp-card{display:none}
+.jn-g2{grid-template-columns:minmax(0,1fr)}
+}
+.vf-root:has(.cw) .vf-main{position:static;min-height:calc(100vh - 68px);box-sizing:border-box}
+@media (max-width: 960px){.vf-bar .id-pw{display:none}}
+.ev-ci::after{display:none}
+.cp-card > .vd-k{margin-bottom:-4px}
+.cp-file b{white-space:normal;font-size:14.5px;line-height:1.35}
+.cp-file .ev-ci{width:40px;height:48px}
+.cp-r span{color:#5B6582}
+.cp-r b{font-weight:600;color:#0B1433}
+.cw.rv .cp-card{display:none}
+.cw-up > div{min-width:0}
+.cw-up b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-sum .ds-link{position:relative}
+.cw-sum .ds-link::after{content:'';position:absolute;inset:-12px}
+.jn-sum.cw-sum li{flex-wrap:nowrap}
+@media (max-width: 960px){
+.cp{display:none}
+.vf-root:has(.cw) .id-scene{display:none}
+.cw-up{flex-wrap:wrap}
+.cw-up > div{flex-basis:calc(100% - 100px)}
+.cw-up .ds-link{margin-left:auto}
+}
+</style>
+</helmet>
+<div class="vf-root {{rootCls}}">
+<header class="vf-bar"><a class="ds-x sm" href="R-10-EvidenceList.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div class="vf-t"><b>Add a certificate</b><small>{{cSub}}</small></div><span style="flex-grow: 1"></span><span class="id-pw"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Saved as you go</span></header>
+<sc-if value="{{o_ask}}" hint-placeholder-val="{{ false }}"><div class="v-ov v-ov-ask"><div class="v-scrim" onClick="{{close}}"></div><aside class="v-ask" aria-label="Ask Nova">
+<div class="v-askh"><span class="nv-av" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><div><b>Nova</b><small>Your Copilot</small></div><span class="v-cre2"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0; display: block"><defs><linearGradient id="vaka" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A3"></stop><stop offset="0.45" stop-color="#F6C343"></stop><stop offset="1" stop-color="#D08A12"></stop></linearGradient><linearGradient id="vakb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"></stop><stop offset="1" stop-color="#E2A024"></stop></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity="0.35"></circle><circle cx="32" cy="32" r="29" fill="url(#vaka)"></circle><circle cx="32" cy="32" r="22" fill="url(#vakb)" stroke="#FFF1C2" stroke-opacity="0.7" stroke-width="1.5"></circle><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"></path><ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 23 19)"></ellipse></svg>{{creioV}}</span><button type="button" class="ds-icon-btn" onClick="{{close}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<span class="v-ctx"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>Context: Add a certificate</span>
+<div class="v-askb"><div class="v-bub"><span class="nv-av sm" aria-hidden="true"><img src="/_blob/17dd4aa96eca5d1a191ddc62e948c8e6" alt=""></span><p>Hi Ada. I can explain requirements, find guides and help you organise your notes. <b>I never make validation decisions.</b></p></div>
+<div class="v-sugs"><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Summarise Amara’s response to F-012</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>What’s due this week?</span></button><button type="button" class="v-sug"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path></svg><span>Explain the clarification stage</span></button></div></div>
+<div class="v-askf"><label class="v-in"><span class="sr-only">Message Nova</span><input placeholder="Message Nova"></label><button type="button" class="v-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></div>
+<small class="v-askn">Cost shown before anything is charged.</small></aside></div></sc-if>
+<main class="vf-main tn-{{tone}}">
+<sc-if value="{{c_upload}}" hint-placeholder-val="{{ true }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b><a class="ds-link sm" href="R-08-Evidence.dc.html">Change role</a></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r ph"><span>Expiry</span><i></i></div><div class="cp-r ph"><span>Proves</span><i></i></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 1 of 5"><li class="n"><span>1</span>Upload</li><li class=""><span>2</span>Expiry</li><li class=""><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Upload your certificate</h2><p>PDF, JPG or PNG, up to 10 MB. Your name and the issuer must be readable.</p></div><div class="id-upm cw-up"><span class="ds-tag green"><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Uploaded</span><div><b>pl300_certificate_ada_ononuju.pdf</b><small>0.8 MB · uploaded</small></div><a class="ds-link sm" href="#">Replace</a></div>
+<div class="jn-g2"><div class="fl"><span class="fl-l">Certificate title</span><input class="ds-in" value="Microsoft Certified: Power BI Data Analyst Associate" aria-label="Certificate title"></div><div class="fl"><span class="fl-l">Issued by</span><input class="ds-in" value="Microsoft" aria-label="Issued by"></div></div><div class="jn-g2"><div class="fl"><span class="fl-l">Date issued</span><input class="ds-in" value="12 Mar 2024" aria-label="Date issued"></div><div class="fl"><span class="fl-l">Credential ID or link <i class="vq-opt">optional</i><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">Helps reviewers check it faster.</span></span></span><input class="ds-in" value="" placeholder="e.g. 7A9F-21C3" aria-label="Credential ID"></div></div><div class="id-acts"><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09b-ExpiryFound.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_expfound}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r ph"><span>Proves</span><i></i></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 2 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="n"><span>2</span>Expiry</li><li class=""><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Does this certificate expire?</h2><p>We read your certificate to check.</p></div><div class="cw-found"><span class="vd-ic ok"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div><b>We found an expiry date: 14 Mar 2027</b><small>Read from your certificate. If it’s wrong, change it below.</small></div></div><div class="fl"><span class="fl-l">Expiry date<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">We’ll remind you 30 days before it expires.</span></span></span><input class="ds-in" value="14 Mar 2027" aria-label="Expiry date"></div><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09f-MapAreas.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_noexp}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r ph"><span>Proves</span><i></i></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 2 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="n"><span>2</span>Expiry</li><li class=""><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Does this certificate expire?</h2><p>We read your certificate to check.</p></div><div class="cw-found"><span class="vd-ic ok"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><div><b>This certificate doesn’t expire</b><small>Degrees and most diplomas don’t expire.</small></div></div><div class="cw-opts"><button type="button" class="ds-opt {{ct1}}" aria-pressed="{{at1}}" onClick="{{xt1}}"><span class="id-dt"><b>Doesn’t expire</b><small>Confirmed from the certificate</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct2}}" aria-pressed="{{at2}}" onClick="{{xt2}}"><span class="id-dt"><b>It expires</b><small>Add the date</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09f-MapAreas.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_expask}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r ph"><span>Expiry</span><i></i></div><div class="cp-r ph"><span>Proves</span><i></i></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 2 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="n"><span>2</span>Expiry</li><li class=""><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Does this certificate expire?</h2><p>We couldn’t find an expiry date on your certificate, so please tell us.</p></div><div class="cw-opts"><button type="button" class="ds-opt {{ct3}}" aria-pressed="{{at3}}" onClick="{{xt3}}"><span class="id-dt"><b>Yes, it expires</b><small>You’ll add the date</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct4}}" aria-pressed="{{at4}}" onClick="{{xt4}}"><span class="id-dt"><b>No, it doesn’t expire</b></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div><div class="fl"><span class="fl-l">Expiry date</span><span class="fl-h">Required for certificates that expire</span><input class="ds-in" value="" placeholder="DD MMM YYYY" aria-label="Expiry date"></div><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09f-MapAreas.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_expmiss}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r ph"><span>Expiry</span><i></i></div><div class="cp-r ph"><span>Proves</span><i></i></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 2 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="n"><span>2</span>Expiry</li><li class=""><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Does this certificate expire?</h2><p>We couldn’t find an expiry date on your certificate, so please tell us.</p></div><div class="cw-opts"><button type="button" class="ds-opt {{ct5}}" aria-pressed="{{at5}}" onClick="{{xt5}}"><span class="id-dt"><b>Yes, it expires</b><small>You’ll add the date</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct6}}" aria-pressed="{{at6}}" onClick="{{xt6}}"><span class="id-dt"><b>No, it doesn’t expire</b></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div><div class="fl"><span class="fl-l">Expiry date</span><input class="ds-in err" value="" placeholder="DD MMM YYYY" aria-label="Expiry date" aria-invalid="true"><small class="vx-ferr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg> Add the expiry date to continue.</small></div><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09f-MapAreas.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_areas}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r"><span>Proves</span><div class="cp-ch"><span class="ds-tag blue">Data Analysis</span><span class="ds-tag blue">Business Intelligence</span></div></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 3 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Expiry</li><li class="n"><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Which areas does this certificate prove?</h2><p>Tick every area it’s evidence for. These are the areas you chose for this role at sign-up.</p></div><div class="cw-opts"><button type="button" class="ds-opt {{ct7}}" aria-pressed="{{at7}}" onClick="{{xt7}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><span class="id-dt"><b>Data Analysis</b><small>Covered by 1 certificate so far</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct8}}" aria-pressed="{{at8}}" onClick="{{xt8}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><span class="id-dt"><b>SQL</b><small>Covered by no certificates so far</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct9}}" aria-pressed="{{at9}}" onClick="{{xt9}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6.5 16v-5M11.5 16V6M16.5 16v-8"></path></svg></span><span class="id-dt"><b>Business Intelligence</b><small>Covered by no certificates so far</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div><a class="ds-link sm" href="#">An area is missing? Edit your areas of expertise</a><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09h-Experience.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_areaerr}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r ph"><span>Proves</span><i></i></div><div class="cp-r ph"><span>Experience</span><i></i></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 3 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Expiry</li><li class="n"><span>3</span>Areas</li><li class=""><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Which areas does this certificate prove?</h2><p>Tick every area it’s evidence for. These are the areas you chose for this role at sign-up.</p></div><p class="jn-err"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg><span>Tick at least one area this certificate supports.</span></p><div class="cw-opts bad"><button type="button" class="ds-opt {{ct10}}" aria-pressed="{{at10}}" onClick="{{xt10}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><span class="id-dt"><b>Data Analysis</b><small>Covered by 1 certificate so far</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct11}}" aria-pressed="{{at11}}" onClick="{{xt11}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path></svg></span><span class="id-dt"><b>SQL</b><small>Covered by no certificates so far</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button><button type="button" class="ds-opt {{ct12}}" aria-pressed="{{at12}}" onClick="{{xt12}}"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6.5 16v-5M11.5 16V6M16.5 16v-8"></path></svg></span><span class="id-dt"><b>Business Intelligence</b><small>Covered by no certificates so far</small></span><span class="ds-opt-ck"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></button></div><a class="ds-link sm" href="#">An area is missing? Edit your areas of expertise</a><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09h-Experience.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_experience}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r"><span>Proves</span><div class="cp-ch"><span class="ds-tag blue">Data Analysis</span><span class="ds-tag blue">Business Intelligence</span></div></div><div class="cp-r"><span>Experience</span><b>Senior Data Analyst · 5 years</b></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 4 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Expiry</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Areas</li><li class="n"><span>4</span>Experience</li><li class=""><span>5</span>Review</li></ol><div class="cw-h"><h2>Your relevant experience</h2><p>Tell reviewers how you’ve used what this certificate covers. It helps them judge your level.</p></div><div class="jn-g2"><div class="fl"><span class="fl-l">Your role or title</span><input class="ds-in" value="Senior Data Analyst" aria-label="Role"></div><div class="fl"><span class="fl-l">Organization</span><input class="ds-in" value="Kora Retail Group" aria-label="Organization"></div></div><div class="jn-g2"><div class="fl"><span class="fl-l">From</span><input class="ds-in" value="Jan 2019" aria-label="From"></div><div class="fl"><span class="fl-l">To</span><input class="ds-in" value="Present" aria-label="To"></div></div><div class="fl"><span class="fl-l">What you did <i class="vq-opt">212 / 600</i></span><textarea class="ds-in cw-ta" rows="3" aria-label="What you did">Built and maintained Power BI dashboards for regional sales and finance teams. Wrote SQL to model sales data, defined KPIs with stakeholders and trained 12 analysts to use the reports.</textarea></div>
+<div class="fl"><span class="fl-l">Supporting documents <i class="vq-opt">optional</i><span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">For example a reference letter, a work sample or a project report. Remove private client data first.</span></span></span><div class="id-upm cw-up sm"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><div><b>reference_letter.pdf</b><small>0.3 MB · uploaded</small></div><a class="ds-link sm" href="#">Replace</a></div>
+<button type="button" class="jn-add"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Add another document</span></button></div><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-09i-Review.dc.html"><span>Continue</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_review}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw rv"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r"><span>Proves</span><div class="cp-ch"><span class="ds-tag blue">Data Analysis</span><span class="ds-tag blue">Business Intelligence</span></div></div><div class="cp-r"><span>Experience</span><b>Senior Data Analyst · 5 years</b></div></div></aside><section class="id-card ob-in2"><ol class="id-steps" aria-label="Step 5 of 5"><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Upload</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Expiry</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Areas</li><li class="d"><span><svg class="ck" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Experience</li><li class="n"><span>5</span>Review</li></ol><div class="cw-h"><h2>Check and save</h2><p>Make sure everything is right. You can edit it later, until reviewers start.</p></div><ul class="jn-sum cw-sum"><li><div><span class="vd-k">Certificate</span><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · issued Mar 2024 · pl300_certificate_ada_ononuju.pdf</small></div><a class="ds-link sm" href="#">Edit</a></li><li><div><span class="vd-k">Expiry</span><b>Valid to 14 Mar 2027</b><small>We’ll remind you on 12 Feb 2027</small></div><a class="ds-link sm" href="#">Edit</a></li><li><div><span class="vd-k">Areas of expertise</span><b><span class="ds-tag blue">Data Analysis</span> <span class="ds-tag blue">Business Intelligence</span></b></div><a class="ds-link sm" href="#">Edit</a></li><li><div><span class="vd-k">Relevant experience</span><b>Senior Data Analyst · Kora Retail Group</b><small>Jan 2019 – present · 1 supporting document</small></div><a class="ds-link sm" href="#">Edit</a></li></ul><div class="id-acts"><a class="ds-ghost sm" href="#">Back</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-10-EvidenceList.dc.html"><span>Save certificate</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><sc-if value="{{c_edit}}" hint-placeholder-val="{{ false }}"><div class="id-wrap cw"><aside class="cp ob-in"><span class="vd-k">Adding a certificate for</span><div class="cp-role"><span class="vd-ic cb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><b>Subject Matter Validator</b></div>
+<div class="cp-card"><span class="vd-k">How it will look</span><div class="cp-file"><span class="ev-ci">MS</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · Mar 2024</small></div></div><div class="cp-r"><span>Expiry</span><b>Valid to 14 Mar 2027</b></div><div class="cp-r"><span>Proves</span><div class="cp-ch"><span class="ds-tag blue">Data Analysis</span><span class="ds-tag blue">Business Intelligence</span></div></div><div class="cp-r"><span>Experience</span><b>Senior Data Analyst · 5 years</b></div></div></aside><section class="id-card ob-in2"><div class="cw-h"><h2>Edit certificate</h2><p>Change any part, then save. Reviewers see the latest version.</p></div><ul class="jn-sum cw-sum"><li><div><span class="vd-k">Certificate</span><b>Microsoft Certified: Power BI Data Analyst Associate</b><small>Microsoft · issued Mar 2024 · pl300_certificate_ada_ononuju.pdf</small></div><a class="ds-link sm" href="#">Edit</a></li><li><div><span class="vd-k">Expiry</span><b>Valid to 14 Mar 2027</b><small>We’ll remind you on 12 Feb 2027</small></div><a class="ds-link sm" href="#">Edit</a></li><li><div><span class="vd-k">Areas of expertise</span><b><span class="ds-tag blue">Data Analysis</span> <span class="ds-tag blue">Business Intelligence</span></b></div><a class="ds-link sm" href="#">Edit</a></li><li><div><span class="vd-k">Relevant experience</span><b>Senior Data Analyst · Kora Retail Group</b><small>Jan 2019 – present · 1 supporting document</small></div><a class="ds-link sm" href="#">Edit</a></li></ul><div class="id-acts"><a class="cw-del" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Delete certificate</a><span style="flex-grow: 1"></span><a class="ds-btn sm2" href="R-10-EvidenceList.dc.html"><span>Save changes</span><span class="ob-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section></div></sc-if><div class="id-scene" aria-hidden="true"></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var T0 = {"t1": true, "t2": false, "t3": true, "t4": false, "t5": false, "t6": false, "t7": true, "t8": false, "t9": true, "t10": false, "t11": false, "t12": false}, G = {"t1": "nx", "t2": "nx", "t3": "eaask", "t4": "eaask", "t5": "eamissing", "t6": "eamissing"};
+function togVals(self) {
+  var t = self.state.t || T0, v = {};
+  Object.keys(T0).forEach(function (k) {
+    v['c'.concat(k)] = t[k] ? 'on' : ''; v['a'.concat(k)] = t[k] ? 'true' : 'false';
+    v['x'.concat(k)] = function () {
+      var n = Object.assign({}, t);
+      if (G[k]) { Object.keys(G).forEach(function (j) { if (G[j] === G[k]) n[j] = false; }); n[k] = true; } else n[k] = !t[k];
+      self.setState({ t: n });
+    };
+  });
+  return v;
+}
+function shellVals(self, v) {
+  var ov = self.state.ov !== undefined ? self.state.ov : (self.props.ov || '');
+  ['bell', 'me', 'cop', 'ask'].forEach(function (k) { v['o_'.concat(k)] = ov === k; });
+  v.bellOn = ov === 'bell' ? 'on' : ''; v.meOn = ov === 'me' ? 'on' : ''; v.copOn = ov === 'cop' || ov === 'ask' ? 'on' : '';
+  var flip = function (k) { return function () { self.setState({ ov: ov === k ? '' : k }); }; };
+  v.tBell = flip('bell'); v.tMe = flip('me'); v.tCop = flip('cop'); v.tAsk = flip('ask');
+  v.close = function () { self.setState({ ov: '' }); };
+  v.navCls = self.state.nav ? 'ds-open' : '';
+  v.toggleNav = function () { self.setState({ nav: !self.state.nav }); };
+  if (!v.tone) v.tone = 'cb';
+  if (!v.rootCls) v.rootCls = '';
+  v.creioV = v.rootCls.indexOf('v-app') > -1 ? '200' : '1,240';
+  return v;
+}
+var CS = ["upload", "expfound", "noexp", "expask", "expmiss", "areas", "areaerr", "experience", "review", "edit"];
+class Component extends DCLogic {
+  renderVals() {
+    var c = this.props.c || 'upload', v = togVals(this);
+    CS.forEach(function (k) { v['c_'.concat(k)] = k === c; });
+    v.tone = (c === 'expmiss' || c === 'areaerr') ? 'am' : 'cb'; v.rootCls = 'v-app';
+    var st = {upload: 1, expfound: 2, noexp: 2, expask: 2, expmiss: 2, areas: 3, areaerr: 3, experience: 4, review: 5}[c];
+    v.cSub = st ? 'Step '.concat(st, ' of 5 · Subject Matter') : 'Subject Matter';
+    shellVals(this, v);
+    return v;
+  }
+}
+</script>
+</body>
+</html>

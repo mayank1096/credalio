@@ -388,7 +388,8 @@ p.jn-have{text-align:left}
 .jn-sum{padding:4px 14px}
 .jn-sum li{align-items:flex-start}
 .jn-in{grid-template-columns:minmax(0,1fr)}
-.jn-main.out .ko-emb{margin:0 0 14px 0}
+.jn-main.out{text-align:center}
+.jn-main.out .ko-emb{margin:0 auto 14px auto}
 .jn-main.mid{margin-top:40px;text-align:center}
 .jn-main.mid .jn-sub{justify-content:center}
 .jn-dlg.doc{width:auto}

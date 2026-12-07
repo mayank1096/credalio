@@ -394,10 +394,10 @@ ul.vo-learn li svg{width:20px;height:20px;padding:4px;box-sizing:border-box;bord
 .vo-path.five::before,.vo-path.five::after{left:10%;right:10%}
 .vo-path.five::after{right:auto;width:calc(80% * var(--p))}
 .id-scene{display:none}
-.vf-root:has(.id-out) .id-scene{display:block;position:absolute;left:0;right:0;bottom:0;height:var(--scn);z-index:0;pointer-events:none;background:url(/_blob/cfa28bc5045690d25dd1e4b09bc5b481) 50% 100% / cover no-repeat;opacity:.9}
-.vf-root:has(.id-out){--scn:min(17vh,13vw)}
+.vf-root:has(.id-out) .id-scene{display:block;position:absolute;left:0;right:0;bottom:0;height:var(--scn);z-index:0;pointer-events:none;background:url(/_blob/cfa28bc5045690d25dd1e4b09bc5b481) 50% calc(100% + var(--scn) * .145) / auto calc(var(--scn) * 1.83) no-repeat;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent) 50% 0 / calc(var(--scn) * 5.48) 100% no-repeat;mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent) 50% 0 / calc(var(--scn) * 5.48) 100% no-repeat}
+.vf-root:has(.id-out){--scn:min(17vh,170px)}
 .vf-root:has(.id-out) .vf-main{position:static;padding-bottom:calc(var(--scn) + 16px)}
-@media (max-width: 760px){.vf-root:has(.id-out){--scn:150px}.vf-root:has(.id-out) .id-scene{background-size:260% auto}}
+@media (max-width: 760px){.vf-root:has(.id-out){--scn:110px}.vf-root:has(.id-out) .id-scene{background-size:auto calc(var(--scn) * 1.83)}}
 </style>
 </helmet>
 <div class="vf-root {{rootCls}}">

@@ -351,7 +351,8 @@
 .vp{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}
 .vp::before{left:17px;right:auto;top:18px;bottom:18px;width:3px;height:auto}
 .vp::after{left:17px;top:18px;width:3px;height:22%;animation:none}
-.vp-s{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:0 0 12px 0}
+.vp-s{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;text-align:left;padding:0 0 24px 0}
+.vp-s:last-child{padding-bottom:0}
 .vp-n{grid-row:span 2;margin:0}
 .vd-ready{grid-template-columns:minmax(0,1fr);gap:22px}
 .vd-ready-l{gap:16px}
@@ -364,7 +365,7 @@
 .vd-nova,.vd-nmini{flex-direction:column;align-items:flex-start;gap:14px;padding:20px 18px}
 .vd-nova-a{flex-wrap:wrap}
 .vd-steps3{grid-template-columns:minmax(0,1fr)}
-.vd-flow{grid-template-columns:minmax(0,1fr);gap:16px}
+.vd-flow{grid-template-columns:minmax(0,1fr);gap:24px}
 .vd-flow::before{left:19px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#9DB8F7 0 6px,transparent 6px 12px)}
 .vd-flow li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px}
 .vd-flow .vd-ic{grid-row:span 2;margin:0}
@@ -641,7 +642,10 @@
 /* ---------- review fixes (batch 1) ---------- */
 @media (min-width: 961px){.vd-head{align-items:center}}
 .vd-hl{max-width:780px}
-.vd-eye.out{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:14px}
+.vd-eye.out{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:14px}
+.vd-head:has(.vd-seal){flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.vd-head:has(.vd-seal) .vd-hl{display:flex;flex-direction:column;align-items:center;margin:0 auto}
+.vd-head:has(.vd-seal) .vd-strip:empty{display:none}
 .vd-seal.gy{background:#EEF0F5;color:#5B6582;box-shadow:0 0 0 8px rgba(91,101,130,.08)}
 .vd-stp{height:28px;padding:0 12px;font-size:12.5px;text-transform:none;letter-spacing:0}
 .vd-dot{width:8px;height:8px;border-radius:50%;background:#1652F0;margin-top:7px;flex-shrink:0;box-shadow:0 0 0 4px #EAF0FF}

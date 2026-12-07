@@ -276,7 +276,7 @@ a{color:#1652F0}
 .vd-card{padding:20px 18px}
 .vd-two{grid-template-columns:minmax(0,1fr);gap:0}
 .vd-nmini{flex-direction:column;align-items:flex-start;gap:14px;padding:20px 18px}
-.vd-flow{grid-template-columns:minmax(0,1fr);gap:16px}
+.vd-flow{grid-template-columns:minmax(0,1fr);gap:24px}
 .vd-flow::before{left:19px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#9DB8F7 0 6px,transparent 6px 12px)}
 .vd-flow li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px}
 .vd-flow .vd-ic{grid-row:span 2;margin:0}
@@ -292,7 +292,10 @@ a{color:#1652F0}
 .v-app .ds-side .ds-badge{display:none}
 @media (min-width: 961px){.vd-head{align-items:center}}
 .vd-hl{max-width:780px}
-.vd-eye.out{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:14px}
+.vd-eye.out{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:14px}
+.vd-head:has(.vd-seal){flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.vd-head:has(.vd-seal) .vd-hl{display:flex;flex-direction:column;align-items:center;margin:0 auto}
+.vd-head:has(.vd-seal) .vd-strip:empty{display:none}
 .vd-bar i{background:linear-gradient(90deg,#1652F0,#5C86FF)}
 .vu-tabs{display:flex;gap:6px;margin:0 0 20px 0;padding:5px;border-radius:999px;background:#FFFFFF;border:1.5px solid #E6EAF3;width:max-content;max-width:100%;box-sizing:border-box;overflow-x:auto}
 .vu-tabs a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:#4A5578;text-decoration:none;white-space:nowrap}

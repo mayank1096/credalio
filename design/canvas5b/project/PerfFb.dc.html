@@ -306,7 +306,10 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 }
 @media (min-width: 961px){.vd-head{align-items:center}}
 .vd-hl{max-width:780px}
-.vd-eye.out{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:14px}
+.vd-eye.out{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:14px}
+.vd-head:has(.vd-seal){flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.vd-head:has(.vd-seal) .vd-hl{display:flex;flex-direction:column;align-items:center;margin:0 auto}
+.vd-head:has(.vd-seal) .vd-strip:empty{display:none}
 .vd-bar i{background:linear-gradient(90deg,#1652F0,#5C86FF)}
 @media (max-width: 960px){
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}}

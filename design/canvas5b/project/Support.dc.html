@@ -269,7 +269,10 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .v-app .ds-side .ds-badge{display:none}
 @media (min-width: 961px){.vd-head{align-items:center}}
 .vd-hl{max-width:780px}
-.vd-eye.out{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:14px}
+.vd-eye.out{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:14px}
+.vd-head:has(.vd-seal){flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.vd-head:has(.vd-seal) .vd-hl{display:flex;flex-direction:column;align-items:center;margin:0 auto}
+.vd-head:has(.vd-seal) .vd-strip:empty{display:none}
 .vd-bar i{background:linear-gradient(90deg,#1652F0,#5C86FF)}
 .vc-gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .vc-gd{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;border:1.5px solid #E6EAF3;text-decoration:none;color:#0B1433;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}

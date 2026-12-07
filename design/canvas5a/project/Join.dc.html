@@ -473,12 +473,6 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .jn-orb .nv-av.lg{width:88px;height:88px}
 .jn-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#1652F0;border-right-color:#9DB8F7;animation:sweep 1.4s linear infinite}
 .jn-ring.b{inset:14px;border-top-color:#5C86FF;border-right-color:transparent;border-left-color:#C8D6FA;animation-duration:2.2s;animation-direction:reverse}
-.jn-setup{list-style:none;margin:26px auto 0 auto;padding:0;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:left}
-.jn-setup li{display:flex;align-items:center;gap:12px;font-size:15px;color:#3A4566}
-.jn-setup li > svg{width:22px;height:22px;padding:4px;box-sizing:border-box;border-radius:50%;background:#1652F0;color:#FFFFFF}
-.jn-setup li.d{animation:liIn .4s ease both}
-.jn-setup li.d + li.d{animation-delay:.5s}
-.jn-setup li.n{color:#0B1433;font-weight:500;animation:liIn .4s ease 1s both}
 .jn-wait{opacity:.45;cursor:default;box-shadow:none;padding:0 26px}
 .jn-main.out{margin-top:30px;max-width:720px}
 .jn-main.out .ko-emb{margin:0 auto 14px auto}
@@ -518,7 +512,7 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .jn-dlg.doc{width:auto}
 .jn-rd{display:none}
 }
-@media (prefers-reduced-motion: reduce){.jn-ring,.jn-dg.cur::after,.jn-dg.bad,.jn-gc,.jn-setup li{animation:none}}
+@media (prefers-reduced-motion: reduce){.jn-ring,.jn-dg.cur::after,.jn-dg.bad,.jn-gc{animation:none}}
 .jn-inbox{width:auto;height:170px;max-width:100%;object-fit:contain}
 @media (max-width: 960px){.jn-inbox{height:130px}}
 .jn-sub{display:block;text-align:center}
@@ -529,8 +523,6 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .jn-info b{color:#0B1433;font-weight:600}
 .jn-exa{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
 .jn-acts.row.c{justify-content:center}
-.jn-setup li > svg{background:#0F6B45}
-.jn-setup li.n .nv-think{gap:12px}
 .jn-note.c{justify-content:center;margin-top:22px}
 .jn-main.mid{max-width:760px}
 .jn-in{grid-template-columns:minmax(0,1fr);max-width:560px;margin-left:auto;margin-right:auto}
@@ -591,6 +583,35 @@ aside.jn-pass .jp-cop{width:auto;padding:4px 10px 4px 4px;border-radius:999px;ga
 aside.jn-pass .jp-cop small{display:none}
 aside.jn-pass .jp-cop b{font-size:12.5px;white-space:nowrap}
 aside.jn-pass .jp-stamp{width:auto;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.jn-bld{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(940px,calc(100vw - 80px));margin:46px 0 0 calc((100% - min(940px,100vw - 80px)) / 2);text-align:left}
+.jn-bt{position:absolute;left:16.6%;right:16.6%;top:-18px;height:3px;border-radius:3px;background:#E6EAF3}
+.jn-bt i{position:absolute;inset:0 18% 0 0;border-radius:3px;background:#1652F0;transform-origin:left;animation:btGrow 1.6s cubic-bezier(.3,.7,.3,1) .3s both}
+@keyframes btGrow{from{transform:scaleX(0)}}
+.jn-bc{display:flex;flex-direction:column;gap:12px;padding:18px;border:1.5px solid #E6EAF3;border-radius:20px;background:#FFFFFF;animation:liIn .45s ease both}
+.jn-bc:nth-child(3){animation-delay:.35s}
+.jn-bc.n{animation-delay:.7s;border-color:#9DB8F7;background:linear-gradient(180deg,#F5F8FF,#FFFFFF 60%);box-shadow:0 18px 40px -28px rgba(22,82,240,.5)}
+.jn-bc .vd-k{margin:0}
+.jn-bs{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#E7F5EE;color:#0F6B45;font-size:12px;font-weight:500}
+.jn-bs.n{background:#EAF0FF;color:#1652F0}
+.jn-bp{display:flex;align-items:center;gap:10px}
+.jn-bp > div{display:flex;flex-direction:column;min-width:0}
+.jn-bp b{font-size:15px;font-weight:600;color:#0B1433}
+.jn-bp small{font-size:12.5px;color:#5B6582}
+.jn-btg{display:flex;flex-wrap:wrap;gap:6px}
+.jn-bl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.jn-bl li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#4A5578}
+.jn-bl li > svg{width:18px;height:18px;padding:3px;box-sizing:border-box;border-radius:50%;background:#0F6B45;color:#FFFFFF;flex-shrink:0}
+.jn-bl li > i{width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:1.5px dashed #CBD3E6;flex-shrink:0}
+.jn-bl li.y{color:#0B1433}
+.jn-bc .nv-think{margin-top:auto;font-size:13.5px}
+@media (max-width: 960px){
+.jn-bld{grid-template-columns:minmax(0,1fr);width:auto;margin:24px 0 0 0;gap:12px}
+.jn-main.mid .jn-sub{text-align:center}
+.jn-bt{display:none}
+.jn-bc{padding:16px}
+}
+@media (max-height: 760px) and (min-width: 961px){.jn-main.mid{margin-top:8px}.jn-main.mid .jn-orb{transform:scale(.8);margin-bottom:8px}.jn-bld{margin-top:22px}}
+@media (prefers-reduced-motion: reduce){.jn-bc,.jn-bt i{animation:none}}
 </style>
 </helmet>
 <div class="jn-root">
@@ -728,7 +749,11 @@ aside.jn-pass .jp-stamp{width:auto;padding:6px 10px;border-radius:999px;white-sp
 <div class="jn-orb ob-in"><span class="jn-ring"></span><span class="jn-ring b"></span><span class="nv-av lg"><img src="/_blob/22332982b36502fca09e259cbed9c8c7" alt=""></span></div>
 <h1 class="jn-h1 ob-in2">Setting up your Validator Studio</h1>
 <p class="jn-sub ob-in2">This takes a few seconds.</p>
-<ul class="jn-setup ob-in3"><li class="d"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Creating your validator profile</span></li><li class="d"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Preparing your Readiness list</span></li><li class="n"><span class="nv-think" role="status"><span class="nv-orb" aria-hidden="true"><i></i></span><span class="nv-tt">Waking up Nova…</span></span></li></ul>
+<div class="jn-bld ob-in3"><div class="jn-bt" aria-hidden="true"><i></i></div>
+<div class="jn-bc d"><span class="jn-bs"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready</span><span class="vd-k">Validator profile</span><div class="jn-bp"><span class="av" style="width: 40px; height: 40px">AO<img src="/_blob/414dbf8f796a2db14356a7bc5b6c5197" alt=""></span><div><b>Ada Ononuju</b><small>Data &amp; Analytics · 8+ years</small></div></div><div class="jn-btg"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div></div>
+<div class="jn-bc d"><span class="jn-bs"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Ready</span><span class="vd-k">Readiness list</span><ol class="jn-bl"><li class="y"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Profile basics</li><li class="y"><svg class="ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Agreements</li><li><i></i>Verify your identity</li><li><i></i>Credentials &amp; evidence</li></ol></div>
+<div class="jn-bc n"><span class="jn-bs n"><i class="lv-d"></i>Setting up</span><span class="vd-k">Your Copilot</span><div class="jn-bp"><span class="nv-av sm"><img src="/_blob/22332982b36502fca09e259cbed9c8c7" alt=""></span><div><b>Nova</b><small>Collaborative style</small></div></div><span class="nv-think" role="status"><span class="nv-orb" aria-hidden="true"><i></i></span><span class="nv-tt">Waking up Nova…</span></span></div>
+</div>
 <p class="jn-note c ob-in3">You’ll go straight on when it’s ready.</p>
 </main><aside class="jn-pass l3" aria-label="Your validator pass preview"><div class="jp-top"><span class="lg-mark jp-mk"></span><span class="jp-k">Validator pass<span class="tip" tabindex="0" aria-label="More info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.6v.2"></path></svg><span class="tip-b" role="tooltip">It fills in as you go. Creators see your name, field and approved roles once you qualify.</span></span></span><span class="ds-tag glass">Applicant</span></div>
 <div class="jp-body"><span class="av jp-av" style="width: 64px; height: 64px">AO<img src="/_blob/414dbf8f796a2db14356a7bc5b6c5197" alt=""></span><div class="jp-id"><b class="jp-n">Ada Ononuju</b><small class="jp-f">Data &amp; Analytics · 8+ years</small></div><div class="jp-roles"><span class="ds-tag blue">Subject Matter</span><span class="ds-tag blue">Educational</span></div><div class="jp-cop"><span class="nv-av sm"><img src="/_blob/22332982b36502fca09e259cbed9c8c7" alt=""></span><div><b>Nova</b><small>Your Copilot · Collaborative</small></div><span class="jp-rdy"><i class="lv-d"></i>Ready</span></div></div>

@@ -393,6 +393,11 @@ ul.vo-learn li svg{width:20px;height:20px;padding:4px;box-sizing:border-box;bord
 .vo-path.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vo-path.five::before,.vo-path.five::after{left:10%;right:10%}
 .vo-path.five::after{right:auto;width:calc(80% * var(--p))}
+.id-scene{display:none}
+.vf-root:has(.id-out) .id-scene{display:block;position:absolute;left:0;right:0;bottom:0;height:var(--scn);z-index:0;pointer-events:none;background:url(/_blob/cfa28bc5045690d25dd1e4b09bc5b481) 50% 100% / cover no-repeat;opacity:.9}
+.vf-root:has(.id-out){--scn:min(17vh,13vw)}
+.vf-root:has(.id-out) .vf-main{position:static;padding-bottom:calc(var(--scn) + 16px)}
+@media (max-width: 760px){.vf-root:has(.id-out){--scn:150px}.vf-root:has(.id-out) .id-scene{background-size:260% auto}}
 </style>
 </helmet>
 <div class="vf-root {{rootCls}}">
@@ -536,6 +541,7 @@ ul.vo-learn li svg{width:20px;height:20px;padding:4px;box-sizing:border-box;bord
 <div class="rt-do"><b>What the validator should do</b><p>Identify the learning outcome, review the lessons and activities intended to support it, and document any gaps. A useful recommendation: include a guided activity where learners prepare a simple budget using a sample income and expense list. The Assessment Validator separately examines whether the formal assessment measures the outcome.</p></div></div></section>
 <section class="ds-card vl-sec"><span class="vl-n">03</span><div><h2>What to remember</h2><p class="vl-big">Every stated learning outcome should be supported by meaningful learning content and activities.</p></div></section>
 <section class="ds-card vl-sec" id="refl"><span class="vl-n">04</span><div><h2>Quick reflection</h2><p class="vl-q">What should the Educational Validator focus on?</p><div class="vl-opts" role="radiogroup"><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">A</b><span>Whether the creator has a large audience</span></span><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">B</b><span>Whether the course activities support the stated outcome</span></span><span class="ds-opt" role="radio" aria-checked="false"><b class="vl-l">C</b><span>Whether the course has the lowest marketplace price</span></span></div><p class="rt-pick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg>Pick an answer to finish the lesson.</p></div></section><div class="vl-foot"><a class="ds-ghost sm" href="RT-EV-0-Intro.dc.html">Previous</a><a class="rt-hint" href="#refl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg>Answer the reflection to continue</a><span class="ds-btn sm2 ev-dis" aria-disabled="true"><span>Complete lesson &amp; continue</span></span></div></div></div></sc-if>
+<div class="id-scene" aria-hidden="true"></div>
 </main>
 </div>
 </x-dc>

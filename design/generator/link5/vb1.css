@@ -524,7 +524,11 @@
 .vd-pzb i{width:4px;height:12px;border-radius:2px;background:#5B6582}
 .vd-rst{display:flex;align-items:flex-start;gap:22px;background:linear-gradient(90deg,#FFF8EC,#FFFFFF 60%);border-color:#F3D9A6}
 .vd-rst-i{width:56px;height:56px;border-radius:18px;background:#FFF1D6;color:#B0730A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.vd-rst-b{flex:1;min-width:0;max-width:720px}
+.vd-rst-b{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:start}
+.vd-rst-b > *{grid-column:1}
+.vd-rst-b > p{max-width:760px}
+.vd-rst-b > .vd-fa{grid-column:2;grid-row:2;align-self:center;margin:0;flex-wrap:nowrap}
+@media (min-width: 961px){.vd-rst.vd-focus{padding-top:24px;padding-bottom:24px}.vd-rst-b p{margin-top:8px}}
 .vd-can{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .vd-can li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border-radius:18px;border:1.5px solid #CDEBDA;background:#F6FBF8}
 .vd-can li.no{border:1.5px dashed #D6DDEE;background:#F8F9FC}
@@ -619,6 +623,8 @@
 .vd-bands li{grid-template-columns:minmax(0,1fr) 44px;row-gap:6px}
 .vd-bnd{grid-column:1 / -1;grid-row:2}
 .vd-rst{flex-direction:column;gap:16px}
+.vd-rst-b{display:block}
+.vd-rst-b > .vd-fa{margin-top:16px;flex-wrap:wrap}
 .vd-can{grid-template-columns:minmax(0,1fr)}
 .vd-can li{flex-direction:row;align-items:center;padding:14px}
 .vd-can li div{flex:1}

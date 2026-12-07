@@ -199,6 +199,9 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .id-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#8A93AD}
 .id-steps li + li::before{content:'';width:26px;height:2px;border-radius:2px;background:#E6EAF3}
 .id-steps li.d + li::before{background:#0F6B45}
+.id-steps li + li{flex:1}
+.id-steps li + li::before{flex:1;min-width:14px}
+.id-steps span{flex-shrink:0}
 .id-steps span{width:24px;height:24px;border-radius:50%;border:1.5px solid #D6DDEE;display:flex;align-items:center;justify-content:center;font-size:12px}
 .id-steps li.d{color:#0B1433}
 .id-steps li.d span{background:#0F6B45;border-color:#0F6B45;color:#FFFFFF}
@@ -281,7 +284,7 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .id-steps{gap:4px}
 .id-steps li{font-size:0;gap:4px}
 .id-steps li.n{font-size:12.5px}
-.id-steps li + li::before{width:14px}
+.id-steps li + li::before{width:auto}
 .id-acts{position:sticky;bottom:0;background:#FFFFFF;margin:0 -16px -16px -16px;padding:12px 16px;border-radius:0 0 20px 20px}
 .id-acts .ds-btn{flex:1;justify-content:space-between}
 .id-up{grid-template-columns:110px minmax(0,1fr)}

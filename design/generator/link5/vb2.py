@@ -108,7 +108,7 @@ def role_detail(k):
 <div class="jn-dh"><div class="jn-dtabs" role="tablist">%s</div><a class="ds-x sm" href="OB-08-Roles.dc.html" aria-label="Close">%s</a></div>
 <div class="jn-dbody"><div class="jn-dhero">%s<div><h2>%s</h2><p>%s</p></div></div>
 <div class="jn-dfacts"><div><span class="vd-k">Typical case</span><b>%s</b></div><div><span class="vd-k">Pay per case</span><b>%s</b></div><div><span class="vd-k">Pass mark</span><b>80%%</b></div></div>
-<div class="jn-dg"><section><h3>What you’ll review</h3><ul class="vd-chk">%s</ul></section><section><h3>What you’ll need to qualify</h3><ul class="jn-need">%s</ul></section></div>
+<div class="jn-dgr"><section><h3>What you’ll review</h3><ul class="vd-chk">%s</ul></section><section><h3>What you’ll need to qualify</h3><ul class="jn-need">%s</ul></section></div>
 <section class="jn-dpath"><h3>Before you get assignments</h3><ol>%s</ol></section></div>
 <div class="jn-dacts">%s</div></div>''' % (t, tabs, ic('x', 16), chip_ic(icn), t, d, hrs, pay,
         ''.join('<li><span class="vd-dot"></span><div><b>%s</b></div></li>' % x for x in rev),

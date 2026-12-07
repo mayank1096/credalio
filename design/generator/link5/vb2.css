@@ -83,10 +83,10 @@
 .jn-dfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;padding:14px 16px;border-radius:16px;background:#F7F9FD}
 .jn-dfacts div{display:flex;flex-direction:column;gap:3px}
 .jn-dfacts b{font-size:17px;font-weight:600}
-.jn-dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.jn-dg h3,.jn-dpath h3{margin:0 0 12px 0;font-size:14.5px;font-weight:600}
-.jn-dg .vd-chk{gap:10px}
-.jn-dg .vd-chk b{font-size:14px;font-weight:500;line-height:1.45}
+.jn-dgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.jn-dgr h3,.jn-dpath h3{margin:0 0 12px 0;font-size:14.5px;font-weight:600}
+.jn-dgr .vd-chk{gap:10px}
+.jn-dgr .vd-chk b{font-size:14px;font-weight:500;line-height:1.45}
 .jn-need{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .jn-need li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:#3A4566}
 .jn-need svg{color:#8A93AD;flex-shrink:0;margin-top:2px}
@@ -182,7 +182,7 @@
 .jn-main,.jn-main.wide,.jn-main.start{margin-top:24px;padding:0 16px 48px 16px;text-align:left}
 .jn-h1{font-size:28px}
 .jn-sub{justify-content:flex-start;font-size:15px}
-.jn-g2,.jn-roles,.jn-areas,.jn-dg,.jn-sso{grid-template-columns:minmax(0,1fr)}
+.jn-g2,.jn-roles,.jn-areas,.jn-dgr,.jn-sso{grid-template-columns:minmax(0,1fr)}
 .jn-auth{flex-direction:column}
 .jn-auth .ds-btn{justify-content:space-between}
 .jn-why{justify-content:flex-start}

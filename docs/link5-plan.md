@@ -55,3 +55,4 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
   - Batch 1 done: EV lessons 1–4 + lesson 1 unanswered state (10 boards). Independent review (15 findings) fixed.
 - Batch 2 done: SMV lessons 1–4 (8 boards). Independent review (7 findings) fixed; "What the validator should do" is now always the footer row (EV lessons updated to match). Published v109.
 - Batch 3 done: AV lessons 1–4 (8 boards). Independent review (11 findings) fixed; kept the mobile "Your answer" label and the stacked mobile practice section, which every lesson shares. Published v110. All 13 lesson screens are now redesigned. Next: Link 5 handoff package.
+- Added a red "where to find each section" signpost board at the top and end of 5A (most validator-work sections live in Link 5B). Published v112.

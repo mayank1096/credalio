@@ -4486,6 +4486,24 @@
    "title": "Attempt history · Mobile",
    "page": "main",
    "is_interactive": true
+  },
+  "SG-Top.dc.html": {
+   "x": 0,
+   "y": -1020,
+   "w": 1440,
+   "h": 820,
+   "title": "Where to find each section",
+   "page": "main",
+   "is_interactive": true
+  },
+  "SG-End.dc.html": {
+   "x": 0,
+   "y": 76400,
+   "w": 1440,
+   "h": 820,
+   "title": "Where to find each section",
+   "page": "main",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -4497,6 +4515,7 @@
   "view": "canvas"
  },
  "noteOrder": [
+  "row-sg-0",
   "row-vb1-0",
   "row-vb1-1",
   "row-vb1-2",
@@ -4741,9 +4760,18 @@
    "kind": "title1",
    "maxW": 4000,
    "page": "main"
+  },
+  "row-sg-0": {
+   "x": 0,
+   "y": -1160,
+   "text": "Start here · where to find each section",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "main"
   }
  },
  "order": [
+  "SG-Top.dc.html",
   "S0-Layout.dc.html",
   "S0-Layout-Mobile.dc.html",
   "S0-Bell.dc.html",
@@ -5215,7 +5243,8 @@
   "RA-14-NotPassed.dc.html",
   "RA-14-NotPassed-Mobile.dc.html",
   "RA-15-History.dc.html",
-  "RA-15-History-Mobile.dc.html"
+  "RA-15-History-Mobile.dc.html",
+  "SG-End.dc.html"
  ],
  "pages": [
   {

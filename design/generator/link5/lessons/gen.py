@@ -10,12 +10,19 @@ def blk(b):
         lis=''
         for k,(txt,fl) in enumerate(b[2]):
             tag=''
-            if isinstance(fl,(tuple,list)): fl,tag=fl
+            tc='amber'
+            if isinstance(fl,(tuple,list)):
+                if len(fl)>2: tc=''
+                fl,tag=fl[0],fl[1]
             ic={'ok':CK,'gap':EX,'n':str(k+1),'ng':str(k+1)}[fl]
-            lis+='<li class="%s"><i>%s</i><span>%s</span>%s</li>'%(fl,ic,txt,'<em class="ds-tag amber">%s</em>'%tag if tag else '')
+            lis+='<li class="%s"><i>%s</i><span>%s</span>%s</li>'%(fl,ic,txt,'<em class="ds-tag %s">%s</em>'%(tc,tag) if tag else '')
         return '<div class="rt-bk"><span class="vd-k">%s</span><ul class="rt-rw">%s</ul></div>'%(b[1],lis)
     if t=='tab':
-        lis=''.join('<li%s><span>%s</span><b>%s</b></li>'%(' class="tot"' if i==len(b[2])-1 and b[4] else '',k,v) for i,(k,v) in enumerate(b[2]))
+        lis=''
+        for i,r in enumerate(b[2]):
+            cl='tot' if i==len(b[2])-1 and b[4] else (r[2] if len(r)>2 else '')
+            tg='<em class="ds-tag amber">%s</em>'%r[3] if len(r)>3 else ''
+            lis+='<li%s><span>%s</span>%s<b>%s</b></li>'%(' class="%s"'%cl if cl else '',r[0],tg,r[1])
         note='<small class="rt-note">%s</small>'%b[3] if b[3] else ''
         return '<div class="rt-bk"><span class="vd-k">%s</span><ul class="rt-tb%s">%s</ul>%s</div>'%(b[1],' c2' if len(b)>5 and b[5] else '',lis,note)
     if t=='find':

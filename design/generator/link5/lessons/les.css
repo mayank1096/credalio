@@ -34,6 +34,11 @@
 .rt-tb.c2{columns:2;column-gap:44px}
 .rt-tb.c2 li{break-inside:avoid;border-top:1.5px solid #F0F2F8}
 .rt-tb.c2 li.tot{border-top-color:#CBD3E6}
+.rt-tb li span{flex:1;min-width:0}
+.rt-tb em{font-style:normal;align-self:center}
+.rt-tb li.bad b{color:#8A5A00;text-decoration:line-through;text-decoration-thickness:1.5px}
+.rt-tb li.good span,.rt-tb li.good b{font-weight:600;color:#0F6B45}
+.rt-tb li.good{border-top-color:#CBD3E6 !important}
 .rt-tb li.tot{border-top-color:#CBD3E6}
 .rt-tb li.tot span,.rt-tb li.tot b{font-weight:600;color:#0B1433}
 .rt-fd .vd-k{color:#1652F0}

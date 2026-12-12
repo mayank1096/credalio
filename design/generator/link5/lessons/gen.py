@@ -12,7 +12,7 @@ def blk(b):
             tag=''
             tc='amber'
             if isinstance(fl,(tuple,list)):
-                if len(fl)>2: tc=''
+                if len(fl)>2: tc='' if fl[2]=='g' else fl[2]
                 fl,tag=fl[0],fl[1]
             ic={'ok':CK,'gap':EX,'n':str(k+1),'ng':str(k+1)}[fl]
             lis+='<li class="%s"><i>%s</i><span>%s</span>%s</li>'%(fl,ic,txt,'<em class="ds-tag %s">%s</em>'%(tc,tag) if tag else '')

@@ -1,0 +1,69 @@
+.rt-kn h3,.rt-rf h3,.rt-px h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.rt-kn h3{margin-bottom:14px}
+.rt-kx p,.rt-km p,.rt-mo p{margin:0 0 12px 0;font-size:15px;line-height:1.65;color:#3A4566;break-inside:avoid}
+.rt-km p:last-child,.rt-mo p:last-child{margin-bottom:0}
+.rt-kx p.rt-l1{font-size:16.5px;line-height:1.6;color:#0B1433}
+.rt-kx p.rt-l1{margin-bottom:16px}
+.rt-kx p.rt-l1:last-child{margin-bottom:0}
+.rt-km.c2{columns:2;column-gap:44px}
+.rt-mo{display:none}
+.rt-mo summary{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#1652F0;cursor:pointer;list-style:none}
+.rt-mo summary::-webkit-details-marker{display:none}
+.rt-mo summary::after{content:"";width:7px;height:7px;margin:-3px 0 0 9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.rt-mo[open] summary::after{margin-top:3px;transform:rotate(-135deg)}
+.rt-mo[open] summary{margin-bottom:6px}
+.rt-k3{margin-top:24px}
+.rt-k3 .vd-k{display:block;margin-bottom:14px}
+.rt-rm > p{font-size:19px !important;letter-spacing:-0.01em;line-height:1.5 !important;font-weight:500;color:#0B1433 !important}
+.rt-pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.rt-pl{padding-right:28px;display:flex;flex-direction:column;gap:24px}
+.rt-pr{padding-left:28px;border-left:1.5px solid #F0F2F8;display:flex;flex-direction:column;gap:24px}
+.rt-bk .vd-k{display:block;margin-bottom:8px}
+.rt-bk > p{margin:0;font-size:15px;line-height:1.6;color:#3A4566}
+.rt-bk > p.rt-qt{font-size:16px;line-height:1.55;font-weight:500;color:#0B1433}
+.rt-rw,.rt-tb{list-style:none;margin:0;padding:0}
+.rt-rw li{display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 0;box-sizing:border-box;font-size:14.5px;line-height:1.4;color:#0B1433}
+.rt-rw li + li,.rt-tb li + li{border-top:1.5px solid #F0F2F8}
+.rt-rw i{width:22px;height:22px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:600;background:#E7F5EE;color:#0F6B45}
+.rt-rw li.n i{background:#F1F3F8;color:#5B6582}
+.rt-rw li.gap i,.rt-rw li.ng i{background:#FFF4E0;color:#8A5A00}
+.rt-rw li span{flex:1;min-width:0}
+.rt-rw em{font-style:normal;flex-shrink:0}
+.rt-tb li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14.5px;color:#3A4566}
+.rt-tb b{font-weight:500;color:#0B1433;font-variant-numeric:tabular-nums}
+.rt-tb.c2{columns:2;column-gap:44px}
+.rt-tb.c2 li{break-inside:avoid;border-top:1.5px solid #F0F2F8}
+.rt-tb.c2 li.tot{border-top-color:#CBD3E6}
+.rt-tb li.tot{border-top-color:#CBD3E6}
+.rt-tb li.tot span,.rt-tb li.tot b{font-weight:600;color:#0B1433}
+.rt-fd .vd-k{color:#1652F0}
+.rt-fd .ds-tag{margin-bottom:12px}
+.rt-bk > p.rt-ft{font-size:16px;line-height:1.55;font-weight:500;color:#0B1433}
+.rt-fd:has(.ds-tag:not(.green)) > p.rt-ft{color:#5B6582}
+.rt-bk > p.rt-fs{margin-top:12px;font-size:14px;line-height:1.55}
+.rt-fs b{display:block;margin-bottom:2px;font-size:12px;font-weight:500;color:#8A93AD}
+.rt-dr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:baseline}
+.rt-dr > b{font-size:14.5px;font-weight:600;color:#0B1433}
+.rt-dr > p{margin:0;font-size:14.5px;line-height:1.6;color:#3A4566}
+.rt-dr .rt-rw li:first-child{padding-top:0;min-height:30px}
+.rt-dr p.rt-dn{margin:14px 0 0 0;line-height:1.55;font-size:14px;color:#5B6582}
+.rt-ph{display:flex;align-items:center;margin-bottom:18px !important}
+.rt-rf .rt-ph{margin-bottom:8px !important}
+.ev-dis{background:#F1F3F8 !important;color:#5B6582 !important}
+@media (max-width: 960px){
+.rt-pp{grid-template-columns:minmax(0,1fr)}
+.rt-pl{padding:0 0 20px 0}
+.rt-pr{padding:20px 0 0 0;border-left:0;border-top:1.5px solid #F0F2F8}
+.rt-dr{grid-template-columns:minmax(0,1fr);gap:6px}
+.rt-km.c2{columns:1}
+.rt-tb.c2{columns:1}
+}
+@media (max-width: 760px){
+.rt-kx p{font-size:14.5px}
+.rt-kx p.rt-l1{font-size:15.5px}
+.rt-rm > p{font-size:16px !important}
+.rt-bk > p.rt-ft,.rt-bk > p.rt-qt{font-size:15px}
+.rt-rw li{font-size:14px}
+.rt-km{display:none}
+.rt-mo{display:block;margin-top:4px}
+}

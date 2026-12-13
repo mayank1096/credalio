@@ -486,6 +486,10 @@ b.up{color:#0F6B45}
 .pf-t td:empty{display:none}
 }
 @media (max-width: 960px){.pf-t td[data-l]::before{content:attr(data-l) ' ';color:#8A93AD}}
+.ra-st{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;padding:18px 22px;column-gap:0 !important}
+.ra-st > div{background:none !important;border:0 !important;border-radius:0 !important;padding:0 20px !important;border-left:1.5px solid #F0F2F8 !important}
+.ra-st > div:first-child{padding-left:0 !important;border-left:0 !important}
+@media (max-width: 760px){.ra-st{padding:16px;row-gap:16px !important}.ra-st > div:nth-child(2n+1){padding-left:0 !important;border-left:0 !important}.ra-st > div:nth-child(2n){padding:0 0 0 16px !important}}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">

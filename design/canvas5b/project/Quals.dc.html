@@ -601,6 +601,10 @@ b.up{color:#0F6B45}
 }
 .mv-tl li:not(:last-child)::after{content:'';position:absolute;left:10px;top:calc(50% + 13px);height:calc(100% - 26px);width:2px;border-radius:2px;background:#E6EAF3}
 .mv-tl li.d:not(:last-child)::after{background:#1652F0}
+.ra-facts{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;padding:18px 22px;column-gap:0 !important}
+.ra-facts > div{background:none !important;border:0 !important;border-radius:0 !important;padding:0 20px !important;border-left:1.5px solid #F0F2F8 !important}
+.ra-facts > div:first-child{padding-left:0 !important;border-left:0 !important}
+@media (max-width: 760px){.ra-facts{padding:16px;row-gap:16px !important}.ra-facts > div:nth-child(2n+1){padding-left:0 !important;border-left:0 !important}.ra-facts > div:nth-child(2n){padding:0 0 0 16px !important}}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">

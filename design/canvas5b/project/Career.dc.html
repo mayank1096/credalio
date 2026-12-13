@@ -520,8 +520,16 @@ b.up{color:#0F6B45}
 .cp-rh2 li{flex-wrap:wrap}
 .cp-rh2 span{flex-basis:100%;padding-left:44px}
 }
-.tip-nw{white-space:nowrap}
+.tip-nw{white-space:nowrap}:is(.vd-k,.pf-wv,.ws-fl,.ws-vc,small)>.tip-nw{display:contents}
 .tip-nw .tip-b{white-space:normal}
+.cp-req{gap:0 !important}
+.cp-req li{background:none !important;border-radius:0 !important;padding:16px 0 !important;border-top:1.5px solid #F0F2F8}
+.cp-req li:nth-child(-n+2){border-top:0;padding-top:4px !important}
+.cp-req li:nth-child(2n+1){padding-right:24px !important;border-right:1.5px solid #F0F2F8}
+.cp-req li:nth-child(2n){padding-left:24px !important}
+.cp-req li:last-child:nth-child(2n+1){border-right:0}
+@media (max-width: 760px){.cp-req li,.cp-req li:nth-child(2n),.cp-req li:nth-child(2n+1){padding:14px 0 !important;border-right:0;border-top:1.5px solid #F0F2F8}.cp-req li:first-child{border-top:0;padding-top:2px !important}}
+.cp-req li:only-child{padding:4px 0 !important;border:0}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">

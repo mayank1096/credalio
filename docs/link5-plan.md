@@ -65,3 +65,10 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
     - Requirement, badge, expertise and allowance tiles → hairline grids/rows; notes folded into the outcome card (QUAL-007/007b); balance folded into the YA-07 receipt card; an unaffordable pack is never shown selected (YA-08).
     - Waiting emblems use the clock; overturned audit is green; before/after in one card; mobile score tables keep their columns; the compare table reads as a table; swipeable filter and tab rows on mobile; mobile secondary actions are text links; right-aligned last table headers; info-icon wrapper no longer splits flex labels.
     - Not done from the three reviews: 002d–h hero rebuild on the 002 layout, mobile tab auto-scroll, correction dialog height (002A-e), focus-mode stepper for QUAL-004b, mobile question palette (QUAL-005b), square icon tiles (shared pattern), unwired href="#" links, ⓘ placement inside card headers.
+  - Big review fixes (5B v25):
+    - Breakdown states 002d–h use the 002 hero (score, contribution bar, legend); 002 drops the review banner and gets the date line; partial marks Professional Conduct "Needs evidence", dispute marks Review Accuracy "1 under review"; no-data hides "Report incorrect record"; legend values align; mobile rows show "Weight 35% · Score 90.1" on one line.
+    - Correction dialog (002A-e): two-column reasons on desktop, a select on mobile, 96px text area, plain checkbox row.
+    - Tab rows and the QUAL-005b palette open on the selected item; the fade drops at the end of the row; pill tabs 44px on mobile.
+    - QUAL-004b in focus mode (close, title, step 3 of 5 line), options without a wrapper card, Back + Continue under the list, stacked mobile bar.
+    - Ask Nova opens the Nova panel (Assistant, Help); Help's Nova band is the answers card footer with help-topic suggestions; mobile primary actions full width (PER-006, VP-08).
+    - Still open: Send message, Pay out now, Review changes, Download PDF, Sign out, Edit stay href="#" (no destination boards); QUAL-005b keeps the 5A header (close + lock note) as approved there; square icon tiles; Link 5 handoff; screens.md.

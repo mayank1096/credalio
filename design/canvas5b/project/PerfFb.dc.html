@@ -601,6 +601,7 @@ b.up{color:#0F6B45}
 .vc-cmp .g .vd-k{color:#0F6B45}
 @media (max-width: 760px){.vc-cmp > div,.vc-cmp > div:first-child{padding:12px 0 0 0 !important}.vc-cmp > div:first-child{padding-top:0 !important}.vc-cmp > div + div{border-left:0 !important;border-top:1.5px solid #F0F2F8 !important;margin-top:12px}.ws-acts .ds-ghost{border:0;background:none;box-shadow:none;height:44px;color:#1652F0}.mv-fl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mv-fl .mv-sel{flex-shrink:0;white-space:nowrap}.id-oc .pf-or{grid-template-columns:minmax(0,1fr)}.id-oc .pf-or .pf-ar{display:none}.id-oc .pf-or section + section{padding-top:14px !important;border-top:1.5px solid #F0F2F8 !important}}
 @media (max-width: 760px){.mv-fl .mv-sel{flex:0 0 auto !important;width:auto !important;min-width:0}}
+.pf-tb.at-end,.vt-tb.at-end{-webkit-mask-image:none;mask-image:none}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">
@@ -688,6 +689,8 @@ class Component extends DCLogic {
       document.querySelectorAll('.pf-tb,.vt-tb').forEach(function (t) {
         var a = t.querySelector('a.on');
         if (a && t.scrollWidth > t.clientWidth) t.scrollLeft = Math.max(0, a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2);
+        var e = function () { t.classList.toggle('at-end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 1); };
+        e(); t.addEventListener('scroll', e, { passive: true });
       });
     }, 60);
   }

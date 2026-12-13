@@ -112,14 +112,6 @@ a{color:#1652F0}
 .ds-ghost.xs{height:36px;padding:0 14px;font-size:13.5px;border-width:1.5px}
 .vd-h1{margin:0;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.03em;color:#0B1433}
 .vd-sub{margin:10px 0 0 0;font-size:16px;line-height:1.55;color:#4A5578}
-.vd-ring{position:relative;flex-shrink:0}
-.vd-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.vd-ring-t{fill:none;stroke:#EEF2FB;stroke-width:10}
-.vd-ring-f{fill:none;stroke-width:10;stroke-linecap:round;stroke-dashoffset:var(--off);animation:ringIn 1.4s cubic-bezier(.3,.8,.3,1) .2s both}
-@keyframes ringIn{from{stroke-dashoffset:326.7}}
-.vd-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.vd-ring-c b{font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1}
-.vd-ring-c small{font-size:12.5px;color:#8A93AD;margin-top:4px}
 .v-ov{position:absolute;inset:0;z-index:50;pointer-events:none}
 .v-scrim{position:absolute;inset:0;background:rgba(11,20,51,.28);pointer-events:auto;animation:fadeIn .3s ease both}
 @keyframes fadeIn{from{opacity:0}}
@@ -148,12 +140,10 @@ a{color:#1652F0}
 @media (max-width: 960px){
 .vd-h1{font-size:26px}
 .vd-sub{font-size:14.5px;margin-top:8px}
-.vd-ring{width:104px !important;height:104px !important}
-.vd-ring-c b{font-size:22px}
 .v-ask{width:100%;height:844px}
 }
 @media (prefers-reduced-motion: reduce){
-.vd-ring-f,.v-ask{animation:none}
+.v-ask{animation:none}
 }
 .vl-k{display:block;font-size:13px;font-weight:500;color:#1652F0;margin-bottom:8px}
 .vl-opts{display:flex;flex-direction:column;gap:10px}
@@ -229,11 +219,6 @@ a{color:#1652F0}
 .ra-lg i.f{background:#D68C14;border-color:#D68C14;border-radius:50%}
 .ra-out{max-width:640px}
 .ra-out .id-oc{display:flex;flex-direction:column;gap:14px}
-.ra-sc2{display:flex;align-items:center;gap:24px;padding:18px 22px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
-.ra-sci{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ra-sci > div{display:flex;flex-direction:column;gap:2px}
-.ra-sci small{font-size:12.5px;color:#5B6582}
-.ra-sci b{font-size:18px;font-weight:600}
 .ra-bd{padding:18px 22px;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
 .ra-bdh{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .ra-bdh b{font-size:15px;font-weight:600}
@@ -241,14 +226,6 @@ a{color:#1652F0}
 .ra-bd li{display:grid;grid-template-columns:minmax(0,1fr) 72px 150px;gap:14px;align-items:center;padding:10px 0;font-size:14px}
 .ra-bd li + li{border-top:1px solid #F0F2F8}
 .ra-bt{color:#0B1433}
-.ra-mtr{display:flex;gap:3px}
-.ra-mtr i{flex:1;height:6px;border-radius:4px;background:#EEF1F7}
-.ra-bd li.l3 .ra-mtr i{background:#0F6B45}
-.ra-bd li.l2 .ra-mtr i:nth-child(-n+2){background:#1652F0}
-.ra-bd li.l1 .ra-mtr i:first-child{background:#D68C14}
-.ra-bw{font-size:13px;font-weight:500;color:#4A5578}
-.ra-bd li.l3 .ra-bw{color:#0F6B45}
-.ra-bd li.l1 .ra-bw{color:#B0730A}
 .ra-bd a{justify-self:end}
 @media (max-width: 1180px){.ra-x{grid-template-columns:minmax(0,1fr) 260px}}
 @media (max-width: 960px){
@@ -268,12 +245,9 @@ a{color:#1652F0}
 .ra-qf{position:sticky;bottom:0;z-index:5;flex-wrap:wrap;margin:18px -18px 0 -18px;padding:12px 18px 14px 18px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-radius:0 0 20px 20px}
 .ra-qt{order:-1;flex-basis:100%;justify-content:space-between}
 .ra-qf .ds-btn{flex:1;justify-content:space-between}
-.ra-sc2{flex-direction:column;gap:14px;padding:18px}
-.ra-sci{width:100%}
 .ra-bd{padding:16px}
 .ra-bd li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
 .ra-bt{grid-column:1 / -1}
-.ra-mtr{width:72px}
 .ra-bd a{grid-column:1 / -1;justify-self:start}
 }
 @media (prefers-reduced-motion: reduce){.ra-tm.am{animation:none}}
@@ -314,6 +288,7 @@ a{color:#1652F0}
 .ra-rc .ra-bd li .ds-tag{flex-shrink:0}
 @media (max-width: 760px){.ra-out .ra-rc{grid-template-columns:minmax(0,1fr)}.ra-sco{padding:20px 18px 16px 18px}.ra-sco > b{font-size:44px}.ra-rc .ra-bd{border-left:0;border-top:1.5px solid #F0F2F8;padding:12px 18px 14px 18px}.ra-rc .ra-bd li{flex-wrap:wrap;gap:2px 10px;padding:9px 0}.ra-rc .ra-bd li .ds-link{order:3;width:100%}}
 .ds-tag.blue{background:#EAF0FF;color:#0E3BB8}
+.id-out .vd-sub{text-wrap:balance}
 </style>
 </helmet>
 <div class="vf-root {{rootCls}}">

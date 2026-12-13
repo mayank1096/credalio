@@ -611,6 +611,15 @@ function shellVals(self, v) {
 }
 var KS = ["acc", "copied", "idcard", "saved", "susp", "sec", "twofa", "twofaon", "not", "notsaved", "av", "pause", "paused", "pri", "deact"];
 class Component extends DCLogic {
+  componentDidMount() {
+    this.tabT = setTimeout(function () {
+      document.querySelectorAll('.pf-tb,.vt-tb').forEach(function (t) {
+        var a = t.querySelector('a.on');
+        if (a && t.scrollWidth > t.clientWidth) t.scrollLeft = Math.max(0, a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2);
+      });
+    }, 60);
+  }
+  componentWillUnmount() { clearTimeout(this.tabT); }
   renderVals() {
     var s = this.props.t || 'acc', v = {};
     KS.forEach(function (k) { v['s_'.concat(k)] = k === s; });

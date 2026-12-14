@@ -411,6 +411,8 @@ a.ds-chip{text-decoration:none}
 .ra-tu{flex-direction:row;align-items:baseline;gap:8px;padding:14px 0 0 0;border-radius:0;background:none;border-top:1.5px solid #F0F2F8}
 .ra-tu b{font-size:17px}
 .vd-ic,.ws-vi{border-radius:50% !important}
+@media (max-width: 760px){:is(.ra-da,.ws-da):not(:has(> :nth-child(3))){flex-direction:row !important;flex-wrap:nowrap !important;align-items:stretch}:is(.ra-da,.ws-da):not(:has(> :nth-child(3))) > *{flex:1 1 0 !important;width:auto !important;min-width:0;white-space:nowrap}:is(.ra-da,.ws-da):not(:has(> :nth-child(3))) > .ds-btn{flex-grow:1.4 !important}}
+.ra-dlg > :is(ul,ol,dl){align-self:stretch;width:auto;max-width:none;margin:22px 0 0 0;text-align:left}.ra-dlg .ra-da{flex-wrap:nowrap;margin-top:24px}.ra-dlg .ra-da > *{flex:1 1 0;min-width:0;box-sizing:border-box;justify-content:center;white-space:nowrap}.ra-dlg .ra-da > .ds-btn{flex-grow:1.4;justify-content:space-between}
 </style>
 </helmet>
 <div class="vf-root {{rootCls}}">

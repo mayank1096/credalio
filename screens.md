@@ -379,9 +379,9 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `ORI-001c` Orientation home: all modules complete (CR-ORI-001 variant done)
 
 <!-- link5 -->
-## Link 5 · Validator (463 screens, desktop + mobile)
+## Link 5 · Validator (472 screens, desktop + mobile)
 
-### Link 5A (32JUkwQKfQunJHbtreJVvo, 237 screens)
+### Link 5A (32JUkwQKfQunJHbtreJVvo, 240 screens)
 
 #### Validator shell, menus, Nova and shared patterns (7)
 
@@ -441,7 +441,7 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `OB-12-Creating` Sign-up · setting up
 - [x] D [x] M  `OB-13-YoureIn` Sign-up · you’re in
 
-#### My Qualifications (7)
+#### My Qualifications (8)
 
 - [x] D [x] M  `QU-01-Pending` My Qualifications · verification pending
 - [x] D [x] M  `QU-02-ActionRequired` My Qualifications · action required
@@ -450,6 +450,7 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `QU-05-LiveEnabled` My Qualifications · live access enabled
 - [x] D [x] M  `QU-06-MultiRole` My Qualifications · several roles
 - [x] D [x] M  `QU-07-Restricted` My Qualifications · suspended
+- [x] D [x] M  `QU-08-Decision` Qualification decision
 
 #### Readiness and identity check (9)
 
@@ -667,7 +668,7 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `RA-16-Resume` Attempt in progress · resume
 - [x] D [x] M  `RA-17-AttemptsUsed` Both attempts used
 
-#### Role Assessment · the nine question formats (9)
+#### Role Assessment · the nine question formats (11)
 
 - [x] D [x] M  `RA-Q1-Single` Question 1 · single choice
 - [x] D [x] M  `RA-Q2-Multiple` Question 2 · multiple choice
@@ -678,6 +679,8 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `RA-Q7-ScoreJudgement` Question 7 · score judgement
 - [x] D [x] M  `RA-Q8-ShortAnswer` Question 8 · short answer
 - [x] D [x] M  `RA-Q9-Artefact` Question 9 · artefact review
+- [x] D [x] M  `RA-Q17-Unanswered` Question 17 · from review
+- [x] D [x] M  `RA-Q28-Single` Question 28 · single choice
 
 #### Role Assessment · timer and connection states (4)
 
@@ -701,15 +704,18 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `RA-15-History` Attempt history
 - [x] D [ ] M  `SG-End` Where to find each section
 
-### Link 5B (Y53DuJtrUQ4wDtijayCURd, 226 screens)
+### Link 5B (Y53DuJtrUQ4wDtijayCURd, 232 screens)
 
-#### Workspace · reviewing a lesson (5)
+#### Workspace · reviewing a lesson (8)
 
 - [x] D [x] M  `WS-01-Video` Workspace · video lesson + My Review
 - [x] D [x] M  `WS-02-Reading` Workspace · reading lesson
 - [x] D [x] M  `WS-31-ReadingPage2` Workspace · reading, page 2 (ready to mark reviewed)
 - [x] D [x] M  `WS-03-Assessment` Workspace · quiz with the answer key
 - [x] D [x] M  `WS-27-MarkedReviewed` Workspace · item marked as reviewed
+- [x] D [x] M  `WS-32-Video11` Workspace · lesson 1.1 video
+- [x] D [x] M  `WS-33-Reading21` Workspace · lesson 2.1 reading
+- [x] D [x] M  `WS-34-Video22` Workspace · lesson 2.2 video, last item
 
 #### Workspace · scoring, evidence and findings (4)
 
@@ -794,7 +800,7 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `ASG-004c-Withdrawn` Assignment withdrawn
 - [x] D [x] M  `ASG-005-Team` Meet your validation team
 
-#### Practice test · reviewing (6)
+#### Practice test · reviewing (9)
 
 - [x] D [x] M  `PC-01-Intro` Practice test · intro
 - [x] D [x] M  `PC-02-Video` Practice · video lesson
@@ -802,6 +808,9 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `PC-18-ReadingPage2` Practice · reading, page 2
 - [x] D [x] M  `PC-04-Assessment` Practice · quiz with the answer key
 - [x] D [x] M  `PC-16-MarkedReviewed` Practice · item marked as reviewed
+- [x] D [x] M  `PC-19-Video11` Practice · lesson 1.1 video
+- [x] D [x] M  `PC-20-Reading21` Practice · lesson 2.1 reading
+- [x] D [x] M  `PC-21-Video22` Practice · lesson 2.2 video, last item
 
 #### Practice test · scoring with Nova (6)
 

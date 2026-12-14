@@ -83,3 +83,4 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
 - v43: PER-001 Overview desktop score hero redesigned (stacked left column + divider, dims fill the right, no empty space); board height 1433.
 - v44: Meeting actions moved from the page bottom into a next-step card at the top of the right column (CAL-005/005b/005c/006/006b; first on mobile); PER-004b CTA moved inside the 'Why it changed' card; heights updated.
 - v45: Calendar lists (agenda, Upcoming, Sync) get row separators + padding; agenda in date order; CAL-001/001b heights.
+- v46: CAL-003b Google dialog decluttered (separated permission rows, footnote under buttons); mobile Week/Month switch + date nav full width; CAL-003c heights.

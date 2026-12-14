@@ -86,3 +86,4 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
 - v46: CAL-003b Google dialog decluttered (separated permission rows, footnote under buttons); mobile Week/Month switch + date nav full width; CAL-003c heights.
 - v48: Discussions thread list gets row separators + padding (all DSC boards); heights updated.
 - v49: My Validations rows: version + Case Lead tag moved to meta line, one-line titles on desktop; mobile cards get a separator above status; MV heights.
+- v50: MV-001c mobile Completed list redesigned (title / meta / outcome + audit row, separators).

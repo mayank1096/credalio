@@ -827,6 +827,17 @@ textarea.ds-in{height:auto;min-height:110px;padding:12px 14px;line-height:1.55;r
 .vx-rst{display:grid;grid-template-columns:40px minmax(0,1fr)}
 .vx-rst .ds-ghost{grid-column:1 / -1;margin:0;justify-content:center}
 }
+.vd-ic,.vh-ic,.vd-up,.vd-mno{border-radius:50% !important}
+.vd-tasks,.vd-roles,.vd-orows{gap:0 !important}
+.vd-task,.vd-roles li,.vd-orows li{border:0 !important;border-radius:0 !important;background:none !important;padding:14px 0 !important}
+:is(.vd-tasks,.vd-roles,.vd-orows) > li + li{border-top:1.5px solid #F0F2F8 !important}
+:is(.vd-tasks,.vd-roles,.vd-orows) > li:first-child > *,.vd-roles > li:first-child,.vd-orows > li:first-child{padding-top:4px !important}
+:is(.vd-tasks,.vd-roles,.vd-orows) > li:last-child > *,.vd-roles > li:last-child,.vd-orows > li:last-child{padding-bottom:0 !important}
+.vd-tlink:hover .vd-task-b b{color:#1652F0}
+.vd-kpis{gap:0 !important;padding:20px 0;border-radius:20px;background:#FFFFFF;border:1.5px solid #E6EAF3}
+.vd-kpi{border:0 !important;border-radius:0 !important;background:none !important;padding:0 22px !important;border-left:1.5px solid #F0F2F8 !important}
+.vd-kpi:first-child{border-left:0 !important}
+@media (max-width: 1080px){.vd-kpis{padding:18px 0;row-gap:0 !important}.vd-kpi{padding:0 18px !important}.vd-kpi:nth-child(2n+1){border-left:0 !important}.vd-kpi:nth-child(-n+2){padding-bottom:18px !important}.vd-kpi:nth-child(n+3){padding-top:18px !important;border-top:1.5px solid #F0F2F8 !important}}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">

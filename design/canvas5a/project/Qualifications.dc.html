@@ -339,7 +339,7 @@ a{color:#1652F0}
 .vq-emb.ok{background:#0F6B45;color:#FFFFFF;border-radius:50%;box-shadow:0 0 0 8px rgba(15,107,69,.1)}
 .vq-emb.cb{background:#1652F0;color:#FFFFFF;border-radius:50%;box-shadow:0 0 0 8px rgba(22,82,240,.1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.vq-hl h2{margin:12px 0 0 0;font-size:26px;font-weight:600;letter-spacing:-0.02em;line-height:1.2}
+.vq-hl h2{margin:12px 0 0 0;font-size:26px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;text-wrap:balance}
 .vq-sub{margin:8px 0 0 0;font-size:15.5px;line-height:1.55;color:#4A5578}
 .vq-scan{position:relative;display:flex;overflow:hidden}
 .vq-scan::after{content:'';position:absolute;left:-6px;right:-6px;height:3px;border-radius:3px;background:#1652F0;opacity:.6;animation:qscan 2.2s ease-in-out infinite}
@@ -573,6 +573,15 @@ function shellVals(self, v) {
 }
 var TONES = {"pending": "gy", "action": "am", "submitted": "gy", "approved": "ok", "live": "ok", "multi": "cb", "restricted": "gy", "declined": "gy"};
 class Component extends DCLogic {
+  componentDidMount() {
+    this.tabT = setTimeout(function () {
+      document.querySelectorAll('.vq-tabs').forEach(function (t) {
+        var a = t.querySelector('a.on');
+        if (a && t.scrollWidth > t.clientWidth) t.scrollLeft = Math.max(0, a.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft - (t.clientWidth - a.offsetWidth) / 2);
+      });
+    }, 60);
+  }
+  componentWillUnmount() { clearTimeout(this.tabT); }
   renderVals() {
     var q = this.props.q || 'pending', v = togVals(this);
     Object.keys(TONES).forEach(function (k) { v['q_'.concat(k)] = k === q; });

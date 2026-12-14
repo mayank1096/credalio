@@ -377,3 +377,666 @@ Each screen = Desktop (1440) + Mobile (390) frame in Figma. Tick `D` / `M` when 
 - [x] D [x] M  `RDY-001d` Readiness: all tasks complete (CR-RDY-001 variant done)
 - [x] D [x] M  `ORI-001n` Orientation home: not started (CR-ORI-001 variant start)
 - [x] D [x] M  `ORI-001c` Orientation home: all modules complete (CR-ORI-001 variant done)
+
+<!-- link5 -->
+## Link 5 · Validator (463 screens, desktop + mobile)
+
+### Link 5A (32JUkwQKfQunJHbtreJVvo, 237 screens)
+
+#### Validator shell, menus, Nova and shared patterns (7)
+
+- [x] D [x] M  `S0-Layout` Shell · layout: sidebar, header, footer
+- [x] D [x] M  `S0-Bell` Shell · notifications (bell)
+- [x] D [x] M  `S0-Account` Shell · account menu
+- [x] D [x] M  `S0-Copilot` Shell · Nova pill · Creio quick view
+- [x] D [x] M  `S0-AskCopilot` Shell · Ask Nova panel
+- [x] D [x] M  `S0-Patterns-States` Patterns · page states
+- [x] D [x] M  `S0-Patterns-Dialogs` Patterns · dialogs, toasts and inputs
+
+#### Dashboard while becoming a validator: applied → reviewed → training → assessed (8)
+
+- [x] D [x] M  `D-01-NewJoined` Dashboard · just joined (readiness 2 of 4)
+- [x] D [x] M  `D-03-UnderReview` Dashboard · application under review
+- [x] D [x] M  `D-04-ActionNeeded` Dashboard · reviewer needs more information
+- [x] D [x] M  `D-03c-NotApproved` Dashboard · application not approved
+- [x] D [x] M  `D-03b-ApprovedNotice` Dashboard · application approved
+- [x] D [x] M  `D-02-Qualifying` Dashboard · orientation in progress
+- [x] D [x] M  `D-10-AwaitingResult` Dashboard · assessment submitted, awaiting result
+- [x] D [x] M  `D-10b-ResultReady` Dashboard · passed, eligible for assignments
+
+#### Dashboard as an active validator (6)
+
+- [x] D [x] M  `D-05-Activated` Dashboard · newly approved: setup and offers
+- [x] D [x] M  `D-06-ActiveWork` Dashboard · active work
+- [x] D [x] M  `D-07-NoWork` Dashboard · no active work
+- [x] D [x] M  `D-08b-Returning` Dashboard · back after time away
+- [x] D [x] M  `D-08-Paused` Dashboard · offers paused
+- [x] D [x] M  `D-09-Restricted` Dashboard · restricted
+
+#### Course updates and learning with Nova (5)
+
+- [x] D [x] M  `UPD-001-Updates` Appeals & Revalidation · course updates
+- [x] D [x] M  `UPD-002-NewAssignment` Assignment invitation · course update case
+- [x] D [x] M  `NOVA-015-Orientation` Orientation lesson · Ask Nova open
+- [x] D [x] M  `NOVA-016-RoleTraining` Role training lesson · Ask Nova open
+- [x] D [x] M  `NOVA-017-KCPaused` Knowledge check · Nova paused
+
+#### Becoming a validator: sign-up (17)
+
+- [x] D [x] M  `OB-01-Start` Become a validator · start
+- [x] D [x] M  `OB-02-Email` Sign-up · email entered
+- [x] D [x] M  `OB-03-EmailExists` Sign-up · email already registered
+- [x] D [x] M  `OB-04-Code` Sign-up · check your email
+- [x] D [x] M  `OB-05-CodeError` Sign-up · wrong or expired code
+- [x] D [x] M  `OB-06-About` Sign-up · about you
+- [x] D [x] M  `OB-07-Expertise` Sign-up · your expertise
+- [x] D [x] M  `OB-08-Roles` Sign-up · choose roles
+- [x] D [x] M  `OB-08b-RoleDetailsSMV` Sign-up · Subject Matter role details
+- [x] D [x] M  `OB-08b-RoleDetailsEV` Sign-up · Educational role details
+- [x] D [x] M  `OB-08b-RoleDetailsAV` Sign-up · Assessment role details
+- [x] D [x] M  `OB-09-RoleAreas` Sign-up · areas for each role
+- [x] D [x] M  `OB-10-Copilot` Sign-up · choose your Copilot
+- [x] D [x] M  `OB-11-Review` Sign-up · review and agree
+- [x] D [x] M  `OB-11b-TermsView` Sign-up · terms viewer
+- [x] D [x] M  `OB-12-Creating` Sign-up · setting up
+- [x] D [x] M  `OB-13-YoureIn` Sign-up · you’re in
+
+#### My Qualifications (7)
+
+- [x] D [x] M  `QU-01-Pending` My Qualifications · verification pending
+- [x] D [x] M  `QU-02-ActionRequired` My Qualifications · action required
+- [x] D [x] M  `QU-03-InfoSubmitted` My Qualifications · information submitted
+- [x] D [x] M  `QU-04-Approved` My Qualifications · approved, setup incomplete
+- [x] D [x] M  `QU-05-LiveEnabled` My Qualifications · live access enabled
+- [x] D [x] M  `QU-06-MultiRole` My Qualifications · several roles
+- [x] D [x] M  `QU-07-Restricted` My Qualifications · suspended
+
+#### Readiness and identity check (9)
+
+- [x] D [x] M  `R-01-Readiness` Readiness · 2 of 4
+- [x] D [x] M  `R-02-IdStart` Identity · choose document
+- [x] D [x] M  `R-03-IdUpload` Identity · upload photos
+- [x] D [x] M  `R-04-IdSelfie` Identity · selfie
+- [x] D [x] M  `R-05-IdChecking` Identity · checking
+- [x] D [x] M  `R-06-IdFailed` Identity · couldn’t verify
+- [x] D [x] M  `R-07-IdVerified` Identity · verified
+- [x] D [x] M  `R-12-Readiness4` Readiness · 4 of 4, submitted
+- [x] D [x] M  `R-13-ReadinessDone` Readiness · approved, orientation next
+
+#### Credentials and evidence (15)
+
+- [x] D [x] M  `R-08-Evidence` Credentials & evidence · choose a role
+- [x] D [x] M  `R-08a-RoleEmpty` Credentials & evidence · role chosen, none yet
+- [x] D [x] M  `R-10-EvidenceList` Credentials & evidence · one area not covered
+- [x] D [x] M  `R-10b-EvidenceEducational` Credentials & evidence · Educational
+- [x] D [x] M  `R-10c-EvidenceReady` Credentials & evidence · all covered
+- [x] D [x] M  `R-09-EvidenceAdd` Add certificate · 1 upload
+- [x] D [x] M  `R-09b-ExpiryFound` Add certificate · 2 expiry found
+- [x] D [x] M  `R-09c-NoExpiryFound` Add certificate · 2 no expiry
+- [x] D [x] M  `R-09d-ExpiryAsk` Add certificate · 2 expiry asked
+- [x] D [x] M  `R-09e-ExpiryMissing` Add certificate · 2 expiry missing
+- [x] D [x] M  `R-09f-MapAreas` Add certificate · 3 areas
+- [x] D [x] M  `R-09g-MapError` Add certificate · 3 no area ticked
+- [x] D [x] M  `R-09h-Experience` Add certificate · 4 experience
+- [x] D [x] M  `R-09i-Review` Add certificate · 5 review and save
+- [x] D [x] M  `R-09j-EditCertificate` Edit certificate
+
+#### Agreements and conflict of interest (4)
+
+- [x] D [x] M  `R-11-Declarations` Agreements and declarations
+- [x] D [x] M  `R-11b-AgreementView` Agreements · document viewer
+- [x] D [x] M  `R-11d-ConflictOfInterest` Conflict of interest
+- [x] D [x] M  `R-11c-ConflictForm` Conflict of interest · declare a conflict
+
+#### Orientation · hub and welcome (6)
+
+- [x] D [x] M  `VO-00-Locked` Orientation · locked until approved
+- [x] D [x] M  `VO-01-Welcome` Orientation · welcome
+- [x] D [x] M  `VO-02-WelcomeBack` Orientation · welcome back
+- [x] D [x] M  `VO-03-Restricted` Orientation · paused
+- [x] D [x] M  `VO-04-Overview` Orientation · modules, first visit
+- [x] D [x] M  `VO-05-OverviewProgress` Orientation · modules, 2 of 6
+
+#### Orientation · Module 1 (14)
+
+- [x] D [x] M  `VO-M1-1-Overview` Module 1 · overview
+- [x] D [x] M  `VO-M1-2-Video` Module 1 · video
+- [x] D [x] M  `VO-M1-2b-Transcript` Module 1 · video, transcript open
+- [x] D [x] M  `VO-M1-3-Remember` Module 1 · what to remember
+- [x] D [x] M  `VO-M1-4-KCIntro` Module 1 · knowledge check intro
+- [x] D [x] M  `VO-M1-Q1` Module 1 · question 1
+- [x] D [x] M  `VO-M1-Q2` Module 1 · question 2
+- [x] D [x] M  `VO-M1-Q2a-Selected` Module 1 · question 2, answer selected
+- [x] D [x] M  `VO-M1-Q2b-Incorrect` Module 1 · question 2, not quite
+- [x] D [x] M  `VO-M1-Q3` Module 1 · question 3
+- [x] D [x] M  `VO-M1-Q4` Module 1 · question 4
+- [x] D [x] M  `VO-M1-Q5` Module 1 · question 5
+- [x] D [x] M  `VO-M1-Passed` Module 1 · passed
+- [x] D [x] M  `VO-M1-Retry` Module 1 · retry needed
+
+#### Orientation · Module 2 (12)
+
+- [x] D [x] M  `VO-M2-1-Overview` Module 2 · overview
+- [x] D [x] M  `VO-M2-2-Video` Module 2 · video
+- [x] D [x] M  `VO-M2-2b-Transcript` Module 2 · video, transcript open
+- [x] D [x] M  `VO-M2-3-Remember` Module 2 · what to remember
+- [x] D [x] M  `VO-M2-4-KCIntro` Module 2 · knowledge check intro
+- [x] D [x] M  `VO-M2-Q1` Module 2 · question 1
+- [x] D [x] M  `VO-M2-Q2` Module 2 · question 2
+- [x] D [x] M  `VO-M2-Q3` Module 2 · question 3
+- [x] D [x] M  `VO-M2-Q4` Module 2 · question 4
+- [x] D [x] M  `VO-M2-Q5` Module 2 · question 5
+- [x] D [x] M  `VO-M2-Passed` Module 2 · passed
+- [x] D [x] M  `VO-M2-Retry` Module 2 · retry needed
+
+#### Orientation · Module 3 (12)
+
+- [x] D [x] M  `VO-M3-1-Overview` Module 3 · overview
+- [x] D [x] M  `VO-M3-2-Video` Module 3 · video
+- [x] D [x] M  `VO-M3-2b-Transcript` Module 3 · video, transcript open
+- [x] D [x] M  `VO-M3-3-Remember` Module 3 · what to remember
+- [x] D [x] M  `VO-M3-4-KCIntro` Module 3 · knowledge check intro
+- [x] D [x] M  `VO-M3-Q1` Module 3 · question 1
+- [x] D [x] M  `VO-M3-Q2` Module 3 · question 2
+- [x] D [x] M  `VO-M3-Q3` Module 3 · question 3
+- [x] D [x] M  `VO-M3-Q4` Module 3 · question 4
+- [x] D [x] M  `VO-M3-Q5` Module 3 · question 5
+- [x] D [x] M  `VO-M3-Passed` Module 3 · passed
+- [x] D [x] M  `VO-M3-Retry` Module 3 · retry needed
+
+#### Orientation · Module 4 (12)
+
+- [x] D [x] M  `VO-M4-1-Overview` Module 4 · overview
+- [x] D [x] M  `VO-M4-2-Video` Module 4 · video
+- [x] D [x] M  `VO-M4-2b-Transcript` Module 4 · video, transcript open
+- [x] D [x] M  `VO-M4-3-Remember` Module 4 · what to remember
+- [x] D [x] M  `VO-M4-4-KCIntro` Module 4 · knowledge check intro
+- [x] D [x] M  `VO-M4-Q1` Module 4 · question 1
+- [x] D [x] M  `VO-M4-Q2` Module 4 · question 2
+- [x] D [x] M  `VO-M4-Q3` Module 4 · question 3
+- [x] D [x] M  `VO-M4-Q4` Module 4 · question 4
+- [x] D [x] M  `VO-M4-Q5` Module 4 · question 5
+- [x] D [x] M  `VO-M4-Passed` Module 4 · passed
+- [x] D [x] M  `VO-M4-Retry` Module 4 · retry needed
+
+#### Orientation · Module 5 (12)
+
+- [x] D [x] M  `VO-M5-1-Overview` Module 5 · overview
+- [x] D [x] M  `VO-M5-2-Video` Module 5 · video
+- [x] D [x] M  `VO-M5-2b-Transcript` Module 5 · video, transcript open
+- [x] D [x] M  `VO-M5-3-Remember` Module 5 · what to remember
+- [x] D [x] M  `VO-M5-4-KCIntro` Module 5 · knowledge check intro
+- [x] D [x] M  `VO-M5-Q1` Module 5 · question 1
+- [x] D [x] M  `VO-M5-Q2` Module 5 · question 2
+- [x] D [x] M  `VO-M5-Q3` Module 5 · question 3
+- [x] D [x] M  `VO-M5-Q4` Module 5 · question 4
+- [x] D [x] M  `VO-M5-Q5` Module 5 · question 5
+- [x] D [x] M  `VO-M5-Passed` Module 5 · passed
+- [x] D [x] M  `VO-M5-Retry` Module 5 · retry needed
+
+#### Orientation · Module 6 (13)
+
+- [x] D [x] M  `VO-M6-1-Overview` Module 6 · overview
+- [x] D [x] M  `VO-M6-2-Video` Module 6 · video
+- [x] D [x] M  `VO-M6-2b-Transcript` Module 6 · video, transcript open
+- [x] D [x] M  `VO-M6-3-Remember` Module 6 · commitment, not ticked
+- [x] D [x] M  `VO-M6-3b-RememberTicked` Module 6 · commitment ticked
+- [x] D [x] M  `VO-M6-4-KCIntro` Module 6 · knowledge check intro
+- [x] D [x] M  `VO-M6-Q1` Module 6 · question 1
+- [x] D [x] M  `VO-M6-Q2` Module 6 · question 2
+- [x] D [x] M  `VO-M6-Q3` Module 6 · question 3
+- [x] D [x] M  `VO-M6-Q4` Module 6 · question 4
+- [x] D [x] M  `VO-M6-Q5` Module 6 · question 5
+- [x] D [x] M  `VO-M6-Passed` Orientation · all six modules done
+- [x] D [x] M  `VO-M6-Retry` Module 6 · retry needed
+
+#### Role training · pathway (4)
+
+- [x] D [x] M  `RT-01-Pathways` Role training · pathway, one role
+- [x] D [x] M  `RT-02-PathwaysMulti` Role training · pathways, two roles
+- [x] D [x] M  `RT-12-Complete` Training complete
+- [x] D [x] M  `RT-13-CompletePartial` Training complete · one of two roles
+
+#### Role training · Educational Validator (13)
+
+- [x] D [x] M  `RT-EV-0-Intro` EV training · introduction
+- [x] D [x] M  `RT-EV-L1` EV training · lesson 1
+- [x] D [x] M  `RT-EV-L1a-Unanswered` EV training · lesson 1, reflection not answered
+- [x] D [x] M  `RT-EV-L2` EV training · lesson 2
+- [x] D [x] M  `RT-EV-L3` EV training · lesson 3
+- [x] D [x] M  `RT-EV-L4` EV training · lesson 4
+- [x] D [x] M  `RT-EV-Q1` EV check · question 1
+- [x] D [x] M  `RT-EV-Q2` EV check · question 2
+- [x] D [x] M  `RT-EV-Q3` EV check · question 3
+- [x] D [x] M  `RT-EV-Q4` EV check · question 4
+- [x] D [x] M  `RT-EV-Q5` EV check · question 5
+- [x] D [x] M  `RT-EV-Passed` EV check · passed
+- [x] D [x] M  `RT-EV-Retry` EV check · retry needed
+
+#### Role training · Subject Matter Validator (12)
+
+- [x] D [x] M  `RT-SMV-0-Intro` SMV training · introduction
+- [x] D [x] M  `RT-SMV-L1` SMV training · lesson 1
+- [x] D [x] M  `RT-SMV-L2` SMV training · lesson 2
+- [x] D [x] M  `RT-SMV-L3` SMV training · lesson 3
+- [x] D [x] M  `RT-SMV-L4` SMV training · lesson 4
+- [x] D [x] M  `RT-SMV-Q1` SMV check · question 1
+- [x] D [x] M  `RT-SMV-Q2` SMV check · question 2
+- [x] D [x] M  `RT-SMV-Q3` SMV check · question 3
+- [x] D [x] M  `RT-SMV-Q4` SMV check · question 4
+- [x] D [x] M  `RT-SMV-Q5` SMV check · question 5
+- [x] D [x] M  `RT-SMV-Passed` SMV check · passed
+- [x] D [x] M  `RT-SMV-Retry` SMV check · retry needed
+
+#### Role training · Assessment Validator (12)
+
+- [x] D [x] M  `RT-AV-0-Intro` AV training · introduction
+- [x] D [x] M  `RT-AV-L1` AV training · lesson 1
+- [x] D [x] M  `RT-AV-L2` AV training · lesson 2
+- [x] D [x] M  `RT-AV-L3` AV training · lesson 3
+- [x] D [x] M  `RT-AV-L4` AV training · lesson 4
+- [x] D [x] M  `RT-AV-Q1` AV check · question 1
+- [x] D [x] M  `RT-AV-Q2` AV check · question 2
+- [x] D [x] M  `RT-AV-Q3` AV check · question 3
+- [x] D [x] M  `RT-AV-Q4` AV check · question 4
+- [x] D [x] M  `RT-AV-Q5` AV check · question 5
+- [x] D [x] M  `RT-AV-Passed` AV check · passed
+- [x] D [x] M  `RT-AV-Retry` AV check · retry needed
+
+#### Workspace walkthrough (7)
+
+- [x] D [x] M  `WT-01-Overview` Workspace walkthrough · overview
+- [x] D [x] M  `WT-02-Layout` Walkthrough · lesson 1
+- [x] D [x] M  `WT-03-Lessons` Walkthrough · lesson 2
+- [x] D [x] M  `WT-04-Scoring` Walkthrough · lesson 3
+- [x] D [x] M  `WT-05-NovaDiscuss` Walkthrough · lesson 4
+- [x] D [x] M  `WT-06-Submit` Walkthrough · lesson 5
+- [x] D [x] M  `WT-07-Complete` Walkthrough complete
+
+#### Validation Centre (3)
+
+- [x] D [x] M  `VC-14-CentreEstablished` Validation Centre
+- [x] D [x] M  `VC-13-Guide` Validation Centre · guide
+- [x] D [x] M  `VC-13b-GuideThanks` Validation Centre · guide, feedback sent
+
+#### Role Assessment · before you begin (5)
+
+- [x] D [x] M  `RA-01-Intro` Role Assessment · introduction
+- [x] D [x] M  `RA-01b-ReadinessFailed` Role Assessment · readiness check failed
+- [x] D [x] M  `RA-02-BeginConfirm` Role Assessment · begin confirmation
+- [x] D [x] M  `RA-16-Resume` Attempt in progress · resume
+- [x] D [x] M  `RA-17-AttemptsUsed` Both attempts used
+
+#### Role Assessment · the nine question formats (9)
+
+- [x] D [x] M  `RA-Q1-Single` Question 1 · single choice
+- [x] D [x] M  `RA-Q2-Multiple` Question 2 · multiple choice
+- [x] D [x] M  `RA-Q3-BestResponse` Question 3 · best response
+- [x] D [x] M  `RA-Q4-Ordering` Question 4 · ordering
+- [x] D [x] M  `RA-Q5-Matching` Question 5 · matching
+- [x] D [x] M  `RA-Q6-Evidence` Question 6 · evidence selection
+- [x] D [x] M  `RA-Q7-ScoreJudgement` Question 7 · score judgement
+- [x] D [x] M  `RA-Q8-ShortAnswer` Question 8 · short answer
+- [x] D [x] M  `RA-Q9-Artefact` Question 9 · artefact review
+
+#### Role Assessment · timer and connection states (4)
+
+- [x] D [x] M  `RA-S1-Offline` Exam · offline, saved on this device
+- [x] D [x] M  `RA-S2-TenMinutes` Exam · 10 minutes left
+- [x] D [x] M  `RA-S3-LeaveBlocked` Exam · trying to leave
+- [x] D [x] M  `RA-S4-TimeUp` Exam · time up, submitted
+
+#### Role Assessment · review and submit (5)
+
+- [x] D [x] M  `RA-10-Review` Review answers
+- [x] D [x] M  `RA-11-SubmitConfirm` Submit confirmation
+- [x] D [x] M  `RA-11b-SubmitFailed` Submit failed
+- [x] D [x] M  `RA-12-Submitted` Submitted · awaiting result
+- [x] D [x] M  `RA-12b-SubmittedTimeUp` Submitted when time ran out
+
+#### Role Assessment · results (4)
+
+- [x] D [x] M  `RA-13-Passed` Result · passed
+- [x] D [x] M  `RA-14-NotPassed` Result · not passed
+- [x] D [x] M  `RA-15-History` Attempt history
+- [x] D [ ] M  `SG-End` Where to find each section
+
+### Link 5B (Y53DuJtrUQ4wDtijayCURd, 226 screens)
+
+#### Workspace · reviewing a lesson (5)
+
+- [x] D [x] M  `WS-01-Video` Workspace · video lesson + My Review
+- [x] D [x] M  `WS-02-Reading` Workspace · reading lesson
+- [x] D [x] M  `WS-31-ReadingPage2` Workspace · reading, page 2 (ready to mark reviewed)
+- [x] D [x] M  `WS-03-Assessment` Workspace · quiz with the answer key
+- [x] D [x] M  `WS-27-MarkedReviewed` Workspace · item marked as reviewed
+
+#### Workspace · scoring, evidence and findings (4)
+
+- [x] D [x] M  `WS-04-ScoreLow` Workspace · low score, evidence required
+- [x] D [x] M  `WS-05-Capture` Workspace · capture and attach evidence
+- [x] D [x] M  `WS-06-FindingDone` Workspace · finding and evidence attached
+- [x] D [x] M  `WS-30-LastQuestion` Workspace · last question scored
+
+#### Workspace · Nova and Discuss (5)
+
+- [x] D [x] M  `WS-07-Nova` Workspace · Nova, lesson summary
+- [x] D [x] M  `WS-08-NovaAnswer` Workspace · Nova answer
+- [x] D [x] M  `WS-09-Team` Workspace · Discuss, team
+- [x] D [x] M  `WS-10-Creator` Workspace · Discuss, clarification
+- [x] D [x] M  `WS-29-CaseChat` Workspace · Discuss, case chat
+
+#### Workspace · other roles and states (4)
+
+- [x] D [x] M  `WS-14-EVVariant` Workspace · Educational Validator
+- [x] D [x] M  `WS-15-AVVariant` Workspace · Assessment Validator
+- [x] D [x] M  `WS-25-SessionExpired` Workspace · secure session ended
+- [x] D [x] M  `WS-26-Paused` Workspace · case paused
+
+#### Submit and the validation report (5)
+
+- [x] D [x] M  `WS-11-Summary` Review summary
+- [x] D [x] M  `WS-12-SummaryBlocked` Review summary · items missing
+- [x] D [x] M  `WS-13-Submitted` Review submitted
+- [x] D [x] M  `WS-16-ReportWaiting` Report · waiting for reviews
+- [x] D [x] M  `WS-17-Report` Validation report
+
+#### Case Lead (2)
+
+- [x] D [x] M  `WS-18-LeadSummary` Case Lead · coordination summary
+- [x] D [x] M  `WS-19-ReleaseConfirm` Case Lead · release report
+
+#### Re-review, final result and course updates (5)
+
+- [x] D [x] M  `WS-20-ReReview` Re-review required
+- [x] D [x] M  `WS-21-ReReviewCompare` Re-review · compare and rescore
+- [x] D [x] M  `WS-22-ReSubmit` Re-review summary
+- [x] D [x] M  `WS-23-Final` Validation complete
+- [x] D [x] M  `WS-24-Update` Course update review
+
+#### Evidence vault (2)
+
+- [x] D [x] M  `WS-28-EvidenceVault` Evidence vault
+- [x] D [x] M  `WS-28b-EvidenceEmpty` Evidence vault · empty
+
+#### New assignments (2)
+
+- [x] D [x] M  `ASG-001-NewAssignment` Dashboard · new assignment invitation
+- [x] D [x] M  `ASG-001b-Invitations` Assignment Requests
+
+#### Assignment preview (5)
+
+- [x] D [x] M  `ASG-002-Overview` Assignment preview · overview
+- [x] D [x] M  `ASG-002b-Outline` Assignment preview · course outline
+- [x] D [x] M  `ASG-002c-RoleSMV` Assignment preview · responsibilities (Subject Matter)
+- [x] D [x] M  `ASG-002d-RoleEV` Assignment preview · responsibilities (Educational)
+- [x] D [x] M  `ASG-002e-RoleAV` Assignment preview · responsibilities (Assessment)
+
+#### Decline and expiry (3)
+
+- [x] D [x] M  `ASG-002f-DeclineDialog` Decline invitation
+- [x] D [x] M  `ASG-002g-Declined` Invitation declined
+- [x] D [x] M  `ASG-002h-Expired` Invitation expired
+
+#### Declaration before accepting (6)
+
+- [x] D [x] M  `ASG-003-NotStarted` Declaration · not started
+- [x] D [x] M  `ASG-003b-Incomplete` Declaration · items missing
+- [x] D [x] M  `ASG-003c-Ready` Declaration · ready to accept
+- [x] D [x] M  `ASG-003d-Agreement` Declaration · agreement open
+- [x] D [x] M  `ASG-003e-ConflictYes` Declaration · conflict disclosed
+- [x] D [x] M  `ASG-003f-ConflictReview` Declaration · pending conflict review
+
+#### Accepted and team (4)
+
+- [x] D [x] M  `ASG-004-Accepted` Assignment accepted
+- [x] D [x] M  `ASG-004b-TeamReady` Team ready
+- [x] D [x] M  `ASG-004c-Withdrawn` Assignment withdrawn
+- [x] D [x] M  `ASG-005-Team` Meet your validation team
+
+#### Practice test · reviewing (6)
+
+- [x] D [x] M  `PC-01-Intro` Practice test · intro
+- [x] D [x] M  `PC-02-Video` Practice · video lesson
+- [x] D [x] M  `PC-03-Reading` Practice · reading lesson
+- [x] D [x] M  `PC-18-ReadingPage2` Practice · reading, page 2
+- [x] D [x] M  `PC-04-Assessment` Practice · quiz with the answer key
+- [x] D [x] M  `PC-16-MarkedReviewed` Practice · item marked as reviewed
+
+#### Practice test · scoring with Nova (6)
+
+- [x] D [x] M  `PC-05-Nova` Practice · Nova explains only
+- [x] D [x] M  `PC-06-NovaAnswer` Practice · Nova answer
+- [x] D [x] M  `PC-07-ScoreLow` Practice · low score, evidence required
+- [x] D [x] M  `PC-08-Capture` Practice · capture evidence
+- [x] D [x] M  `PC-09-FindingDone` Practice · finding attached
+- [x] D [x] M  `PC-17-LastQuestion` Practice · last question scored
+
+#### Practice test · submit and feedback (5)
+
+- [x] D [x] M  `PC-10-Summary` Practice · review summary
+- [x] D [x] M  `PC-11-SummaryBlocked` Practice · summary, items missing
+- [x] D [x] M  `PC-12-Submitted` Practice test submitted
+- [x] D [x] M  `PC-13-Feedback` Practice feedback · close to the expert
+- [x] D [x] M  `PC-14-FeedbackDifferences` Practice feedback · some differences
+
+#### My Validations (7)
+
+- [x] D [x] M  `MV-001-Active` My Validations · active
+- [x] D [x] M  `MV-001b-Submitted` My Validations · submitted
+- [x] D [x] M  `MV-001c-Completed` My Validations · completed
+- [x] D [x] M  `MV-001d-Empty` My Validations · no cases
+- [x] D [x] M  `MV-001e-Paused` My Validations · paused and withdrawn
+- [x] D [x] M  `MV-002-Completed` Completed case summary
+- [x] D [x] M  `MV-002b-Submitted` Submitted case · awaiting decision
+
+#### Discussions (9)
+
+- [x] D [x] M  `DSC-001-Inbox` Discussions · inbox
+- [x] D [x] M  `DSC-001b-Creator` Discussions · creator thread
+- [x] D [x] M  `DSC-001c-Team` Discussions · team thread
+- [x] D [x] M  `DSC-001d-CoValidator` Discussions · co-validator thread
+- [x] D [x] M  `DSC-002-New` Discussions · new message
+- [x] D [x] M  `DSC-002b-Sent` Discussions · message sent
+- [x] D [x] M  `DSC-003-Empty` Discussions · no conversations
+- [x] D [x] M  `DSC-004-Closed` Discussions · closed case
+- [x] D [x] M  `DSC-005-Search` Discussions · search results
+
+#### Calendar (8)
+
+- [x] D [x] M  `CAL-001-Week` Calendar · week
+- [x] D [x] M  `CAL-001b-Month` Calendar · month
+- [x] D [x] M  `CAL-002-Availability` Calendar · my availability
+- [x] D [x] M  `CAL-002b-Saved` Calendar · availability saved
+- [x] D [x] M  `CAL-003-Connect` Calendar · connected calendars
+- [x] D [x] M  `CAL-003b-Google` Calendar · connect Google
+- [x] D [x] M  `CAL-003c-SyncError` Calendar · sync error
+- [x] D [x] M  `CAL-007-Empty` Calendar · not connected
+
+#### Meetings (9)
+
+- [x] D [x] M  `CAL-004-Schedule` Schedule a meeting · with the creator
+- [x] D [x] M  `CAL-004b-Sent` Invitation sent
+- [x] D [x] M  `CAL-004c-CoValidators` Schedule a meeting · with co-validators
+- [x] D [x] M  `CAL-004d-NoZoom` Schedule a meeting · Zoom not connected
+- [x] D [x] M  `CAL-005-Detail` Meeting · confirmed
+- [x] D [x] M  `CAL-005b-Pending` Meeting · awaiting reply
+- [x] D [x] M  `CAL-005c-Declined` Meeting · creator declined
+- [x] D [x] M  `CAL-006-Reschedule` Reschedule meeting
+- [x] D [x] M  `CAL-006b-Cancel` Cancel meeting
+
+#### Performance · overview and breakdown (4)
+
+- [x] D [x] M  `PER-001-Overview` Performance · overview
+- [x] D [x] M  `PER-002-Breakdown` Performance · breakdown
+- [x] D [x] M  `PER-002b-Methodology` Scoring methodology
+- [x] D [x] M  `PER-002c-Evidence` Supporting evidence drawer
+
+#### Performance · score states (6)
+
+- [x] D [x] M  `PER-002d-NoData` Breakdown · no data yet
+- [x] D [x] M  `PER-002e-Provisional` Breakdown · provisional
+- [x] D [x] M  `PER-002f-Partial` Breakdown · partially evaluated
+- [x] D [x] M  `PER-002g-UnderDispute` Breakdown · under dispute
+- [x] D [x] M  `PER-002h-Recalculating` Breakdown · recalculating
+- [x] D [x] M  `PER-002i-Error` Breakdown · error
+
+#### Performance · dimension and case evidence (6)
+
+- [x] D [x] M  `PER-002A-ReviewAccuracy` Dimension · Review Accuracy & Quality
+- [x] D [x] M  `PER-002A-b-CaseEvidence` Case evidence · upheld
+- [x] D [x] M  `PER-002A-c-PartiallyUpheld` Case evidence · partially upheld
+- [x] D [x] M  `PER-002A-d-AuditScoring` Audit scoring detail
+- [x] D [x] M  `PER-002A-e-RequestCorrection` Request record correction
+- [x] D [x] M  `PER-002A-f-CorrectionSent` Correction request submitted
+
+#### Feedback and quality reviews (10)
+
+- [x] D [x] M  `PER-003-Inbox` Feedback · inbox
+- [x] D [x] M  `PER-003b-AuditDetail` Feedback · quality audit
+- [x] D [x] M  `PER-003c-DevFeedback` Feedback · development
+- [x] D [x] M  `PER-003d-Recognition` Feedback · recognition
+- [x] D [x] M  `PER-003e-Acknowledged` Feedback · acknowledged
+- [x] D [x] M  `PER-003f-Clarify` Feedback · request clarification
+- [x] D [x] M  `PER-003g-ClarifyThread` Feedback · clarification answered
+- [x] D [x] M  `PER-003h-CorrectiveAction` Feedback · corrective action
+- [x] D [x] M  `PER-003i-Overturned` Feedback · audit overturned
+- [x] D [x] M  `PER-003j-Empty` Feedback · empty
+
+#### Performance history (6)
+
+- [x] D [x] M  `PER-004-History` History · trend
+- [x] D [x] M  `PER-004b-Snapshot` History · snapshot
+- [x] D [x] M  `PER-004c-Compare` History · compare periods
+- [x] D [x] M  `PER-004d-ChangeLog` History · score change log
+- [x] D [x] M  `PER-004e-Corrected` History · corrected snapshot
+- [x] D [x] M  `PER-004f-NoHistory` History · no history yet
+
+#### Improvement and development (10)
+
+- [x] D [x] M  `PER-005-Development` Development · activities
+- [x] D [x] M  `PER-005b-Activity` Development · activity in progress
+- [x] D [x] M  `PER-005c-Recommended` Development · recommended activity
+- [x] D [x] M  `PER-005d-Dismiss` Development · dismiss
+- [x] D [x] M  `PER-005e-SubmitEvidence` Development · submit practice
+- [x] D [x] M  `PER-005f-Pending` Development · verification pending
+- [x] D [x] M  `PER-005g-Corrective` Development · corrective action
+- [x] D [x] M  `PER-005h-Progress` Development · progress
+- [x] D [x] M  `PER-005i-NeedsRevision` Development · needs revision
+- [x] D [x] M  `PER-005j-Empty` Development · empty
+
+#### Reviews and disputes (9)
+
+- [x] D [x] M  `PER-006-Requests` Reviews & disputes · my requests
+- [x] D [x] M  `PER-006b-NewRequest` Reviews · request a review
+- [x] D [x] M  `PER-006c-Submitted` Reviews · request received
+- [x] D [x] M  `PER-006d-UnderReview` Reviews · under review
+- [x] D [x] M  `PER-006e-ResponseNeeded` Reviews · your response needed
+- [x] D [x] M  `PER-006f-DecisionAmended` Reviews · record amended
+- [x] D [x] M  `PER-006g-Upheld` Reviews · original upheld
+- [x] D [x] M  `PER-006h-Closed` Reviews · closed, outside scope
+- [x] D [x] M  `PER-006i-PromotionHold` Reviews · advancement on hold
+
+#### Career Progression (7)
+
+- [x] D [x] M  `PRO-003-Overview` Career Progression · Principal
+- [x] D [x] M  `PRO-003b-InProgress` Career Progression · in progress (Associate example)
+- [x] D [x] M  `PRO-003c-VerificationPending` Career Progression · verification pending
+- [x] D [x] M  `PRO-003d-Restricted` Career Progression · advancement on hold (Senior example)
+- [x] D [x] M  `PRO-003e-DataUnavailable` Career Progression · data unavailable
+- [x] D [x] M  `PRO-005-Advanced` You’ve advanced
+- [x] D [x] M  `PRO-005b-RankHistory` Rank history
+
+#### Requirements and qualifying cases (4)
+
+- [x] D [x] M  `PRO-004-Requirements` Advancement requirements
+- [x] D [x] M  `PRO-004b-PrincipalPath` Path to Principal (Senior example)
+- [x] D [x] M  `PRO-004c-QualifyingCases` Qualifying cases
+- [x] D [x] M  `PRO-004d-ReportRecord` Report an incorrect record
+
+#### My Qualifications · expanding (7)
+
+- [x] D [x] M  `QUAL-001-MyQualifications` My Qualifications
+- [x] D [x] M  `QUAL-002-Expand` Expand qualifications
+- [x] D [x] M  `QUAL-003-Requirements` Qualification requirements
+- [x] D [x] M  `QUAL-004-Evidence` Professional evidence · certificate expired
+- [x] D [x] M  `QUAL-004b-AddCertificate` Add a certificate
+- [x] D [x] M  `QUAL-004c-Updated` Professional evidence · all areas covered
+- [x] D [x] M  `QUAL-004d-Renew` Renew certificate
+
+#### Competency assessment and verification (6)
+
+- [x] D [x] M  `QUAL-005-AssessmentIntro` Competency assessment · intro
+- [x] D [x] M  `QUAL-005b-Question` Competency assessment · question
+- [x] D [x] M  `QUAL-005c-Result` Competency assessment · passed
+- [x] D [x] M  `QUAL-005d-RetakeVariant` Competency assessment · not passed
+- [x] D [x] M  `QUAL-006-Verification` Verification status
+- [x] D [x] M  `QUAL-006b-MoreEvidence` Verification · more evidence needed
+
+#### Decisions and history (5)
+
+- [x] D [x] M  `QUAL-007-Approved` Authorization approved
+- [x] D [x] M  `QUAL-007b-Limited` Approved with limited scope
+- [x] D [x] M  `QUAL-007c-NotAuthorized` Not authorized
+- [x] D [x] M  `QUAL-008-Details` Authorization details
+- [x] D [x] M  `QUAL-009-History` Qualification history
+
+#### Validator Profile (9)
+
+- [x] D [x] M  `VP-01-Overview` Validator Profile · overview
+- [x] D [x] M  `VP-02-PublicPreview` Validator Profile · public preview
+- [x] D [x] M  `VP-03-EditBasics` Validator Profile · edit basics
+- [x] D [x] M  `VP-04-Expertise` Validator Profile · expertise and areas
+- [x] D [x] M  `VP-08-Qualifications` Validator Profile · qualifications and roles
+- [x] D [x] M  `VP-08b-ExitRole` Validator Profile · exit a role
+- [x] D [x] M  `VP-08c-RoleExited` Validator Profile · role exited
+- [x] D [x] M  `VP-09-Saved` Validator Profile · saved, profile complete
+- [x] D [x] M  `VP-10-Unsaved` Validator Profile · unsaved changes
+
+#### Settings · account and security (8)
+
+- [x] D [x] M  `SET-001-Account` Settings · account and Validator ID
+- [x] D [x] M  `SET-001b-Copied` Settings · ID copied
+- [x] D [x] M  `SET-001c-IDCard` Settings · Validator ID card
+- [x] D [x] M  `SET-001d-Saved` Settings · details saved
+- [x] D [x] M  `SET-001e-Suspended` Settings · ID suspended
+- [x] D [x] M  `SET-002-Security` Settings · security
+- [x] D [x] M  `SET-002b-2FA` Settings · set up two-step verification
+- [x] D [x] M  `SET-002c-2FAOn` Settings · two-step verification on
+
+#### Settings · notifications, availability, privacy (7)
+
+- [x] D [x] M  `SET-003-Notifications` Settings · notifications
+- [x] D [x] M  `SET-003b-Saved` Settings · notifications saved
+- [x] D [x] M  `SET-004-Availability` Settings · availability and capacity
+- [x] D [x] M  `SET-004b-Pause` Settings · pause new assignments
+- [x] D [x] M  `SET-004c-Paused` Settings · assignments paused
+- [x] D [x] M  `SET-005-Privacy` Settings · privacy and data
+- [x] D [x] M  `SET-005b-Deactivate` Settings · deactivate blocked
+
+#### Your Assistant · Creio (8)
+
+- [x] D [x] M  `YA-01-Home` Your Assistant · home
+- [x] D [x] M  `YA-02-History` Your Assistant · Creio history
+- [x] D [x] M  `YA-03-UsageDetail` Your Assistant · usage detail
+- [x] D [x] M  `YA-04-AllowanceDetail` Your Assistant · case allowance
+- [x] D [x] M  `YA-09-RunningLow` Your Assistant · allowance running low
+- [x] D [x] M  `YA-10-AllowanceUsed` Your Assistant · allowance used up
+- [x] D [x] M  `YA-11-Consent` Your Assistant · consent for personal Creio
+- [x] D [x] M  `YA-12-NewValidator` Your Assistant · new validator
+
+#### Optional top-up, help, earnings, terms (12)
+
+- [x] D [x] M  `YA-05-ChoosePack` Optional top-up · choose a pack
+- [x] D [x] M  `YA-06-Review` Optional top-up · review
+- [x] D [x] M  `YA-07-Complete` Optional top-up · complete
+- [x] D [x] M  `YA-08-NotEnoughCredits` Optional top-up · not enough Credits
+- [x] D [x] M  `HLP-001-HelpSupport` Help & Support
+- [x] D [x] M  `HLP-001b-Sent` Help & Support · message sent
+- [x] D [x] M  `EAR-001-Earnings` Earnings & Payout
+- [x] D [x] M  `EAR-001c-PaidOut` Earnings · payout on its way
+- [x] D [x] M  `EAR-001b-PayOut` Earnings · pay out now
+- [x] D [x] M  `LEG-001-Terms` Terms & policies
+- [x] D [x] M  `LEG-001c-Accepted` Terms · Privacy notice accepted
+- [x] D [x] M  `LEG-001b-Privacy` Terms · what changed in the Privacy notice
+<!-- /link5 -->

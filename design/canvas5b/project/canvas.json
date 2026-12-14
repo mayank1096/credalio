@@ -4201,6 +4201,101 @@
    "title": "Terms & policies · Mobile",
    "page": "main",
    "is_interactive": true
+  },
+  "EAR-001b-PayOut.dc.html": {
+   "x": 10750,
+   "y": 78100,
+   "w": 1440,
+   "h": 900,
+   "title": "Earnings · pay out now · Desktop",
+   "page": "main",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "EAR-001b-PayOut-Mobile.dc.html": {
+   "x": 12270,
+   "y": 78100,
+   "w": 390,
+   "h": 844,
+   "title": "Earnings · pay out now · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "EAR-001c-PaidOut.dc.html": {
+   "x": 10750,
+   "y": 79300,
+   "w": 1440,
+   "h": 900,
+   "title": "Earnings · payout on its way · Desktop",
+   "page": "main",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "EAR-001c-PaidOut-Mobile.dc.html": {
+   "x": 12270,
+   "y": 79300,
+   "w": 390,
+   "h": 844,
+   "title": "Earnings · payout on its way · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "HLP-001b-Sent.dc.html": {
+   "x": 8600,
+   "y": 78100,
+   "w": 1440,
+   "h": 900,
+   "title": "Help & Support · message sent · Desktop",
+   "page": "main",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-001b-Sent-Mobile.dc.html": {
+   "x": 10120,
+   "y": 78100,
+   "w": 390,
+   "h": 844,
+   "title": "Help & Support · message sent · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "LEG-001b-Privacy.dc.html": {
+   "x": 12900,
+   "y": 78100,
+   "w": 1440,
+   "h": 900,
+   "title": "Terms · what changed in the Privacy notice · Desktop",
+   "page": "main",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LEG-001b-Privacy-Mobile.dc.html": {
+   "x": 14420,
+   "y": 78100,
+   "w": 390,
+   "h": 844,
+   "title": "Terms · what changed in the Privacy notice · Mobile",
+   "page": "main",
+   "is_interactive": true
+  },
+  "LEG-001c-Accepted.dc.html": {
+   "x": 12900,
+   "y": 79300,
+   "w": 1440,
+   "h": 900,
+   "title": "Terms · Privacy notice accepted · Desktop",
+   "page": "main",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LEG-001c-Accepted-Mobile.dc.html": {
+   "x": 14420,
+   "y": 79300,
+   "w": 390,
+   "h": 1137,
+   "title": "Terms · Privacy notice accepted · Mobile",
+   "page": "main",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -4987,10 +5082,20 @@
   "YA-08-NotEnoughCredits-Mobile.dc.html",
   "HLP-001-HelpSupport.dc.html",
   "HLP-001-HelpSupport-Mobile.dc.html",
+  "HLP-001b-Sent-Mobile.dc.html",
+  "HLP-001b-Sent.dc.html",
   "EAR-001-Earnings.dc.html",
   "EAR-001-Earnings-Mobile.dc.html",
+  "EAR-001b-PayOut-Mobile.dc.html",
+  "EAR-001c-PaidOut-Mobile.dc.html",
+  "EAR-001c-PaidOut.dc.html",
+  "EAR-001b-PayOut.dc.html",
   "LEG-001-Terms.dc.html",
-  "LEG-001-Terms-Mobile.dc.html"
+  "LEG-001-Terms-Mobile.dc.html",
+  "LEG-001b-Privacy-Mobile.dc.html",
+  "LEG-001c-Accepted-Mobile.dc.html",
+  "LEG-001c-Accepted.dc.html",
+  "LEG-001b-Privacy.dc.html"
  ],
  "pages": [
   {

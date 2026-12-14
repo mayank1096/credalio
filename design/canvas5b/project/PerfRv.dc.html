@@ -500,8 +500,12 @@ b.up{color:#0F6B45}
 @media (max-width: 760px){.vd-strip:has(> .ds-btn){width:100%}.vd-strip > .ds-btn{flex:1;justify-content:space-between}}
 .vd-ic{border-radius:50% !important}
 @media (max-width: 760px){.pf-t tbody tr,.pf-t tfoot tr{gap:6px 12px !important;padding:16px 0 !important}.pf-t tbody tr > th:first-child b{display:block;line-height:1.4}.pf-t tbody tr > th:first-child small{display:block;margin-top:3px}.pf-t tbody tr > td:has(+ td > .ds-tag){grid-column:1 !important;grid-row:2;align-self:center}.pf-t tbody tr > td:has(> .ds-tag):not(:last-child){grid-column:2 !important;grid-row:2;justify-self:end;align-self:center}}
-@media (max-width: 760px){.ws-da:not(:has(> :nth-child(3))){flex-direction:row !important;flex-wrap:nowrap !important;align-items:stretch}.ws-da:not(:has(> :nth-child(3))) > *{flex:1 1 0 !important;width:auto !important;min-width:0;white-space:nowrap}.ws-da:not(:has(> :nth-child(3))) > .ds-btn{flex:1 0 auto !important}}
+@media (max-width: 760px){.ws-da:not(:has(> :nth-child(3))){flex-direction:row !important;flex-wrap:wrap-reverse !important;align-items:stretch}.ws-da:not(:has(> :nth-child(3))) > *{flex:1 1 auto !important;width:auto !important;min-width:auto !important;white-space:nowrap}.ws-da:not(:has(> :nth-child(3))) > .ds-btn{flex-grow:1.4 !important}}
 textarea:is(.ds-in,.ws-fd){padding:16px 18px !important;line-height:1.55}
+.as-fn + :is(.ws-acts,.id-oc){margin-top:28px}
+@media (max-width: 760px){.ra-st{row-gap:0 !important}.ra-st > div:nth-child(-n+2){padding-bottom:16px !important}.ra-st > div:nth-child(n+3){padding-top:16px !important;border-top:1.5px solid #F0F2F8 !important}}
+.ws-fl2 + .ws-fl2{margin-top:20px}
+.ws-fl2{gap:8px}
 </style>
 </helmet>
 <div class="ds-root v-root {{rootCls}}">

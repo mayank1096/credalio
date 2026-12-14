@@ -331,7 +331,7 @@ b.up{color:#0F6B45}
 @keyframes raDlg{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}
 @media (prefers-reduced-motion: reduce){.ra-scrim{animation:none}}
 .v-main:has(.ra-scrim){isolation:auto}
-@media (max-width: 760px){.ra-da:not(:has(> :nth-child(3))){flex-direction:row !important;flex-wrap:nowrap !important;align-items:stretch}.ra-da:not(:has(> :nth-child(3))) > *{flex:1 1 0 !important;width:auto !important;min-width:0;white-space:nowrap}.ra-da:not(:has(> :nth-child(3))) > .ds-btn{flex:1 0 auto !important}}
+@media (max-width: 760px){.ra-da:not(:has(> :nth-child(3))){flex-direction:row !important;flex-wrap:wrap-reverse !important;align-items:stretch}.ra-da:not(:has(> :nth-child(3))) > *{flex:1 1 auto !important;width:auto !important;min-width:auto !important;white-space:nowrap}.ra-da:not(:has(> :nth-child(3))) > .ds-btn{flex-grow:1.4 !important}}
 .ra-dlg > :is(ul,ol,dl){align-self:stretch;width:auto;max-width:none;margin:22px 0 0 0;text-align:left}
 .ra-dlg .ra-da{flex-wrap:nowrap;margin-top:24px}
 .ra-dlg .ra-da > *{flex:1 1 0;min-width:0;box-sizing:border-box;justify-content:center;white-space:nowrap}

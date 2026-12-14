@@ -90,3 +90,4 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
 - v51: MV case rows even 24px column gaps (desktop), 'Closes in 7 days', paused banner gap.
 - v53: Review summary card (ws-sa) in Case + PracticeCase: stats strip + checklist separators, even action gaps; mobile heights.
 - v54: Workspace/Practice: 'Validator view' note -> tag + tooltip in the tools row; mobile ws-c spacing 24/18.
+- v55: ASG agreement sheet: header separator, sectioned clauses with separators + padding.

@@ -3,13 +3,15 @@ import glob
 D = '/home/user/credalio/design/canvas5b/project/'
 CSS = ('@media (max-width: 760px){:is(.ra-da,.ws-da):not(:has(> :nth-child(3))){flex-direction:row !important;flex-wrap:nowrap !important;align-items:stretch}'
        ':is(.ra-da,.ws-da):not(:has(> :nth-child(3))) > *{flex:1 1 0 !important;width:auto !important;min-width:0;white-space:nowrap}'
-       ':is(.ra-da,.ws-da):not(:has(> :nth-child(3))) > .ds-btn{flex-grow:1.4 !important}}')
+       ':is(.ra-da,.ws-da):not(:has(> :nth-child(3))) > .ds-btn{flex:1 0 auto !important}}')
 n = 0
 for p in glob.glob(D + '*.dc.html'):
     s = open(p).read()
     if ('class="ra-da' in s or 'class="ws-da' in s) and CSS not in s:
         i = s.find('</style>')
-        s = s[:i] + CSS + '\n' + s[i:]
+        a, w = 'class="ra-da' in s, 'class="ws-da' in s
+        c = CSS if (a and w) else CSS.replace(':is(.ra-da,.ws-da)', '.ra-da' if a else '.ws-da')
+        s = s[:i] + c + '\n' + s[i:]
         open(p, 'w').write(s)
         n += 1
 print(n)

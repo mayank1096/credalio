@@ -7,7 +7,7 @@ DA = ('@media (max-width: 760px){.ra-da:not(:has(> :nth-child(3))){flex-directio
       '.ra-da:not(:has(> :nth-child(3))) > .ds-btn{flex-grow:1.4 !important}}\n')
 DLG = ('.ra-dlg > :is(ul,ol,dl){align-self:stretch;width:auto;max-width:none;margin:22px 0 0 0;text-align:left}.ra-dlg .ra-da{flex-wrap:nowrap;margin-top:24px}'
        '.ra-dlg .ra-da > *{flex:1 1 0;min-width:0;box-sizing:border-box;justify-content:center;white-space:nowrap}.ra-dlg .ra-da > .ds-btn{flex-grow:1.4;justify-content:space-between}\n')
-TA = 'textarea:is(.ds-in,.ws-fd),.ra-sa textarea{padding:16px 18px !important;line-height:1.55}\n'
+TA = 'textarea.ds-in,.ra-sa textarea{padding:16px 18px !important;line-height:1.55}\n'
 ST = ('.ra-st{background:#FFFFFF;border:1.5px solid #E6EAF3;border-radius:20px;padding:18px 22px;column-gap:0 !important}\n'
       '.ra-st > div{background:none !important;border:0 !important;border-radius:0 !important;padding:0 20px !important;border-left:1.5px solid #F0F2F8 !important}\n'
       '.ra-st > div:first-child{padding-left:0 !important;border-left:0 !important}\n'

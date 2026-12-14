@@ -91,3 +91,4 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
 - v53: Review summary card (ws-sa) in Case + PracticeCase: stats strip + checklist separators, even action gaps; mobile heights.
 - v54: Workspace/Practice: 'Validator view' note -> tag + tooltip in the tools row; mobile ws-c spacing 24/18.
 - v55: ASG agreement sheet: header separator, sectioned clauses with separators + padding.
+- v56 (2026-12-14): ASG-002c–e role card decluttered (separated scope strip + list, mobile stats divider, tab 'My role'); WS-28-M evidence vault rows redesigned + swipe chips. Threads 617f025d, 5a9963d7 replied (open).

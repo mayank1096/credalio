@@ -72,3 +72,4 @@ Build: `design/generator/link5/` (`v5kit.py` shell, `vb1.py` + `vb1.css` batch 1
     - QUAL-004b in focus mode (close, title, step 3 of 5 line), options without a wrapper card, Back + Continue under the list, stacked mobile bar.
     - Ask Nova opens the Nova panel (Assistant, Help); Help's Nova band is the answers card footer with help-topic suggestions; mobile primary actions full width (PER-006, VP-08).
     - Still open: Send message, Pay out now, Review changes, Download PDF, Sign out, Edit stay href="#" (no destination boards); QUAL-005b keeps the 5A header (close + lock note) as approved there; square icon tiles; Link 5 handoff; screens.md.
+  - 5B v26: QUAL-005b mobile header reads "Corporate Finance / Assessment · attempt 1 of 3" with an icon-only Saved (no truncation); QUAL-004b mobile action bar sits on the bottom edge.

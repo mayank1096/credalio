@@ -1,0 +1,2616 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T07:55:13Z"
+ },
+ "title": "Credalio \u00b7 Learner \u00b7 People & Account",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "COM-Overview.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "LRN-COM-001 \u00b7 Community (live feed filters, Helpful, Join)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-PostMenu.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "Community \u00b7 post menu",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-SavedPosts.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1110,
+   "title": "Community \u00b7 Saved posts",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-CreatePost.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "LRN-COM-M001 \u00b7 Create post (live post types)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-ShareAchievement.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "Create post \u00b7 achievement from Digital Backpack",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-PostLive.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 2240,
+   "title": "Community \u00b7 Your post is live!",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-PostUnderReview.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 2320,
+   "title": "Community \u00b7 post under review",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-ReportPost.dc.html": {
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "Shared component \u00b7 Report content",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-Reported.dc.html": {
+   "x": 12160,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "Report submitted",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-Nova.dc.html": {
+   "x": 13680,
+   "y": 0,
+   "w": 1440,
+   "h": 1970,
+   "title": "Community \u00b7 Nova suggests communities",
+   "is_interactive": true
+  },
+  "COM-FirstTime.dc.html": {
+   "x": 15200,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Community \u00b7 first-time learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-NoCommunities.dc.html": {
+   "x": 16720,
+   "y": 0,
+   "w": 1440,
+   "h": 990,
+   "title": "Community \u00b7 no joined communities",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-NoConversations.dc.html": {
+   "x": 18240,
+   "y": 0,
+   "w": 1440,
+   "h": 990,
+   "title": "Community \u00b7 no conversations",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "COM-Rules.dc.html": {
+   "x": 19760,
+   "y": 0,
+   "w": 1440,
+   "h": 890,
+   "title": "LRN-COM-001 \u00b7 How Community works",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-Discover.dc.html": {
+   "x": 0,
+   "y": 2740,
+   "w": 1440,
+   "h": 1400,
+   "title": "LRN-COM-002 \u00b7 Discover communities (live filters, tabs, Join)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-Joined.dc.html": {
+   "x": 1520,
+   "y": 2740,
+   "w": 1440,
+   "h": 1400,
+   "title": "Discover \u00b7 joined Career Growth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-MyCommunities.dc.html": {
+   "x": 3040,
+   "y": 2740,
+   "w": 1440,
+   "h": 880,
+   "title": "Discover \u00b7 My communities",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-CommunityMenu.dc.html": {
+   "x": 4560,
+   "y": 2740,
+   "w": 1440,
+   "h": 900,
+   "title": "Discover \u00b7 community options",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-Leave.dc.html": {
+   "x": 6080,
+   "y": 2740,
+   "w": 1440,
+   "h": 900,
+   "title": "Discover \u00b7 leave community",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-Nova.dc.html": {
+   "x": 7600,
+   "y": 2740,
+   "w": 1440,
+   "h": 1400,
+   "title": "Discover \u00b7 Nova",
+   "is_interactive": true
+  },
+  "CDS-NoResults.dc.html": {
+   "x": 9120,
+   "y": 2740,
+   "w": 1440,
+   "h": 1030,
+   "title": "Discover \u00b7 no results",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-NoRecommendations.dc.html": {
+   "x": 10640,
+   "y": 2740,
+   "w": 1440,
+   "h": 1140,
+   "title": "Discover \u00b7 no personal recommendations",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-MembershipError.dc.html": {
+   "x": 12160,
+   "y": 2740,
+   "w": 1440,
+   "h": 1490,
+   "title": "Discover \u00b7 membership error",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDS-CardAndAccess.dc.html": {
+   "x": 13680,
+   "y": 2740,
+   "w": 1440,
+   "h": 970,
+   "title": "LRN-COM-C001 \u00b7 community card and access types",
+   "is_interactive": true
+  },
+  "CSP-Space.dc.html": {
+   "x": 0,
+   "y": 4650,
+   "w": 1440,
+   "h": 2520,
+   "title": "LRN-COM-003 \u00b7 Community Space (live tabs, topics, Unanswered)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-Visitor.dc.html": {
+   "x": 1520,
+   "y": 4650,
+   "w": 1440,
+   "h": 2650,
+   "title": "Community Space \u00b7 visitor (not joined)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-CreatePost.dc.html": {
+   "x": 3040,
+   "y": 4650,
+   "w": 1440,
+   "h": 2520,
+   "title": "Community Space \u00b7 create post",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-About.dc.html": {
+   "x": 4560,
+   "y": 4650,
+   "w": 1440,
+   "h": 2520,
+   "title": "Community Space \u00b7 About drawer",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-Members.dc.html": {
+   "x": 6080,
+   "y": 4650,
+   "w": 1440,
+   "h": 2520,
+   "title": "Community Space \u00b7 Members drawer",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-Notifications.dc.html": {
+   "x": 7600,
+   "y": 4650,
+   "w": 1440,
+   "h": 2520,
+   "title": "Shared component \u00b7 notification preferences (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-Nova.dc.html": {
+   "x": 9120,
+   "y": 4650,
+   "w": 1440,
+   "h": 2520,
+   "title": "Community Space \u00b7 Nova finds a discussion",
+   "is_interactive": true
+  },
+  "CSP-NoSaved.dc.html": {
+   "x": 10640,
+   "y": 4650,
+   "w": 1440,
+   "h": 1120,
+   "title": "Community Space \u00b7 no saved posts",
+   "is_interactive": true
+  },
+  "CSP-NoResults.dc.html": {
+   "x": 12160,
+   "y": 4650,
+   "w": 1440,
+   "h": 1120,
+   "title": "Community Space \u00b7 no results",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-NewCommunity.dc.html": {
+   "x": 13680,
+   "y": 4650,
+   "w": 1440,
+   "h": 1120,
+   "title": "Community Space \u00b7 new community",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-Locked.dc.html": {
+   "x": 15200,
+   "y": 4650,
+   "w": 1440,
+   "h": 2600,
+   "title": "Community Space \u00b7 locked discussion notice",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-LoadError.dc.html": {
+   "x": 16720,
+   "y": 4650,
+   "w": 1440,
+   "h": 880,
+   "title": "Community Space \u00b7 loading error",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CSP-LearningVsCommunity.dc.html": {
+   "x": 18240,
+   "y": 4650,
+   "w": 1440,
+   "h": 770,
+   "title": "LRN-COM-003 \u00b7 learning workspace vs Community",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-Discussion.dc.html": {
+   "x": 0,
+   "y": 7720,
+   "w": 1440,
+   "h": 1480,
+   "title": "LRN-COM-004 \u00b7 Discussion (live sort, Helpful)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-Replying.dc.html": {
+   "x": 1520,
+   "y": 7720,
+   "w": 1440,
+   "h": 1500,
+   "title": "Discussion \u00b7 replying to Daniel Reyes",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-ReplyPosted.dc.html": {
+   "x": 3040,
+   "y": 7720,
+   "w": 1440,
+   "h": 1600,
+   "title": "Discussion \u00b7 reply posted",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-LessonQuestion.dc.html": {
+   "x": 4560,
+   "y": 7720,
+   "w": 1440,
+   "h": 1750,
+   "title": "Discussion \u00b7 lesson question, author view (live Mark as answer)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-AnswerAccepted.dc.html": {
+   "x": 6080,
+   "y": 7720,
+   "w": 1440,
+   "h": 1780,
+   "title": "Discussion \u00b7 answer accepted",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-Nova.dc.html": {
+   "x": 7600,
+   "y": 7720,
+   "w": 1440,
+   "h": 1210,
+   "title": "Discussion \u00b7 Nova actions",
+   "is_interactive": true
+  },
+  "CDD-NovaSummary.dc.html": {
+   "x": 9120,
+   "y": 7720,
+   "w": 1440,
+   "h": 1210,
+   "title": "Discussion \u00b7 Nova summary",
+   "is_interactive": true
+  },
+  "CDD-NoReplies.dc.html": {
+   "x": 10640,
+   "y": 7720,
+   "w": 1440,
+   "h": 1050,
+   "title": "Discussion \u00b7 no replies",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-NonMember.dc.html": {
+   "x": 12160,
+   "y": 7720,
+   "w": 1440,
+   "h": 1030,
+   "title": "Discussion \u00b7 non-member",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-ReplyUnderReview.dc.html": {
+   "x": 13680,
+   "y": 7720,
+   "w": 1440,
+   "h": 1600,
+   "title": "Discussion \u00b7 reply under review",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-Locked.dc.html": {
+   "x": 15200,
+   "y": 7720,
+   "w": 1440,
+   "h": 980,
+   "title": "Discussion \u00b7 locked",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-NoAccess.dc.html": {
+   "x": 16720,
+   "y": 7720,
+   "w": 1440,
+   "h": 880,
+   "title": "Discussion \u00b7 no access",
+   "is_interactive": true
+  },
+  "CDD-RemovedContent.dc.html": {
+   "x": 18240,
+   "y": 7720,
+   "w": 1440,
+   "h": 1160,
+   "title": "Discussion \u00b7 removed content",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CDD-ReplyFailed.dc.html": {
+   "x": 19760,
+   "y": 7720,
+   "w": 1440,
+   "h": 1570,
+   "title": "Discussion \u00b7 reply failed, draft kept",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-Learner.dc.html": {
+   "x": 0,
+   "y": 9920,
+   "w": 1440,
+   "h": 950,
+   "title": "LRN-COM-005 \u00b7 Member profile, learner (live tabs)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-Creator.dc.html": {
+   "x": 1520,
+   "y": 9920,
+   "w": 1440,
+   "h": 1290,
+   "title": "Member profile \u00b7 creator",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-Options.dc.html": {
+   "x": 3040,
+   "y": 9920,
+   "w": 1440,
+   "h": 1000,
+   "title": "Member profile \u00b7 options",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-BlockConfirm.dc.html": {
+   "x": 4560,
+   "y": 9920,
+   "w": 1440,
+   "h": 1000,
+   "title": "Member profile \u00b7 block confirmation",
+   "is_interactive": true
+  },
+  "CMP-Blocked.dc.html": {
+   "x": 6080,
+   "y": 9920,
+   "w": 1440,
+   "h": 880,
+   "title": "Member profile \u00b7 blocked",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-OwnProfile.dc.html": {
+   "x": 7600,
+   "y": 9920,
+   "w": 1440,
+   "h": 1070,
+   "title": "Member profile \u00b7 your own profile",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-Visibility.dc.html": {
+   "x": 9120,
+   "y": 9920,
+   "w": 1440,
+   "h": 1070,
+   "title": "Member profile \u00b7 visibility settings (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-MessagingOff.dc.html": {
+   "x": 10640,
+   "y": 9920,
+   "w": 1440,
+   "h": 880,
+   "title": "Member profile \u00b7 messaging disabled",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-Unavailable.dc.html": {
+   "x": 12160,
+   "y": 9920,
+   "w": 1440,
+   "h": 880,
+   "title": "Member profile \u00b7 not available",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CMP-PrivacyAndRoles.dc.html": {
+   "x": 13680,
+   "y": 9920,
+   "w": 1440,
+   "h": 870,
+   "title": "LRN-COM-005 \u00b7 profile privacy and roles",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-Inbox.dc.html": {
+   "x": 0,
+   "y": 11630,
+   "w": 1440,
+   "h": 1120,
+   "title": "LRN-MSG-001 \u00b7 Messages (live filters)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-ConversationMenu.dc.html": {
+   "x": 1520,
+   "y": 11630,
+   "w": 1440,
+   "h": 1120,
+   "title": "Messages \u00b7 conversation options",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-Archived.dc.html": {
+   "x": 3040,
+   "y": 11630,
+   "w": 1440,
+   "h": 1120,
+   "title": "Messages \u00b7 Archived",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-NewMessage.dc.html": {
+   "x": 4560,
+   "y": 11630,
+   "w": 1440,
+   "h": 1120,
+   "title": "LRN-MSG-M001 \u00b7 New message",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-Notification.dc.html": {
+   "x": 6080,
+   "y": 11630,
+   "w": 1440,
+   "h": 1120,
+   "title": "Messages \u00b7 reply notification",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-FromNotification.dc.html": {
+   "x": 7600,
+   "y": 11630,
+   "w": 1440,
+   "h": 1120,
+   "title": "Messages \u00b7 opened from notification",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-FirstTime.dc.html": {
+   "x": 9120,
+   "y": 11630,
+   "w": 1440,
+   "h": 1040,
+   "title": "Messages \u00b7 first-time inbox",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-AllCaughtUp.dc.html": {
+   "x": 10640,
+   "y": 11630,
+   "w": 1440,
+   "h": 1040,
+   "title": "Messages \u00b7 all caught up",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-NoSearchResults.dc.html": {
+   "x": 12160,
+   "y": 11630,
+   "w": 1440,
+   "h": 900,
+   "title": "Messages \u00b7 no search results",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-NoLearningSupport.dc.html": {
+   "x": 13680,
+   "y": 11630,
+   "w": 1440,
+   "h": 1040,
+   "title": "Messages \u00b7 no learning support",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-NoArchived.dc.html": {
+   "x": 15200,
+   "y": 11630,
+   "w": 1440,
+   "h": 1040,
+   "title": "Messages \u00b7 no archived conversations",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-Restricted.dc.html": {
+   "x": 16720,
+   "y": 11630,
+   "w": 1440,
+   "h": 900,
+   "title": "Messages \u00b7 messaging restricted",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-LoadError.dc.html": {
+   "x": 18240,
+   "y": 11630,
+   "w": 1440,
+   "h": 1040,
+   "title": "Messages \u00b7 loading error",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MSG-HowMessagesWork.dc.html": {
+   "x": 19760,
+   "y": 11630,
+   "w": 1440,
+   "h": 730,
+   "title": "LRN-MSG-001 \u00b7 How Messages works",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-AskWithReference.dc.html": {
+   "x": 0,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "LRN-MSG-002 \u00b7 asking with a lesson reference (live remove)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-MessageActions.dc.html": {
+   "x": 1520,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 message actions",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-QuotedReply.dc.html": {
+   "x": 3040,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 quoted reply",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-NovaExplain.dc.html": {
+   "x": 4560,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 Explain with Nova",
+   "is_interactive": true
+  },
+  "CNV-NovaDraft.dc.html": {
+   "x": 6080,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 Nova drafts a question",
+   "is_interactive": true
+  },
+  "CNV-NewConversation.dc.html": {
+   "x": 7600,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 new conversation with Priya",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Sent.dc.html": {
+   "x": 9120,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 message sent",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Priya.dc.html": {
+   "x": 10640,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 Priya Sharma (community)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Northgate.dc.html": {
+   "x": 12160,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 Northgate University learning team",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Amara.dc.html": {
+   "x": 13680,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 Amara Okafor",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Kemi.dc.html": {
+   "x": 15200,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 Kemi Adeyemi (creator)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-NotSent.dc.html": {
+   "x": 16720,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 not sent, retry",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-AttachmentFailed.dc.html": {
+   "x": 18240,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 attachment failed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-RecipientUnavailable.dc.html": {
+   "x": 19760,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 recipient unavailable",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Restricted.dc.html": {
+   "x": 21280,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 messaging restricted",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-AccessEnded.dc.html": {
+   "x": 22800,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 learning access ended",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-ReferenceUnavailable.dc.html": {
+   "x": 24320,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 reference unavailable",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Offline.dc.html": {
+   "x": 25840,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 offline, draft saved",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-Blocked.dc.html": {
+   "x": 27360,
+   "y": 13170,
+   "w": 1440,
+   "h": 1120,
+   "title": "Conversation \u00b7 blocked member",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CNV-ReferencesAndDelivery.dc.html": {
+   "x": 28880,
+   "y": 13170,
+   "w": 1440,
+   "h": 700,
+   "title": "LRN-MSG-002 \u00b7 references, delivery and architecture",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-Centre.dc.html": {
+   "x": 0,
+   "y": 14710,
+   "w": 1440,
+   "h": 1480,
+   "title": "LRN-NTF-001 \u00b7 Notifications Centre (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-Dropdown.dc.html": {
+   "x": 1520,
+   "y": 14710,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-NTF-C001 \u00b7 Notification dropdown",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-AssignmentReminder.dc.html": {
+   "x": 3040,
+   "y": 14710,
+   "w": 1440,
+   "h": 900,
+   "title": "Notifications \u00b7 assignment reminder with Nova",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-AllCaughtUp.dc.html": {
+   "x": 4560,
+   "y": 14710,
+   "w": 1440,
+   "h": 900,
+   "title": "Notifications \u00b7 all caught up",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-NoUnread.dc.html": {
+   "x": 6080,
+   "y": 14710,
+   "w": 1440,
+   "h": 900,
+   "title": "Notifications \u00b7 no unread",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-EmptyCategory.dc.html": {
+   "x": 7600,
+   "y": 14710,
+   "w": 1440,
+   "h": 900,
+   "title": "Notifications \u00b7 empty category",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-Loading.dc.html": {
+   "x": 9120,
+   "y": 14710,
+   "w": 1440,
+   "h": 900,
+   "title": "Notifications \u00b7 loading",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-Error.dc.html": {
+   "x": 10640,
+   "y": 14710,
+   "w": 1440,
+   "h": 900,
+   "title": "Notifications \u00b7 connection error",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-Unavailable.dc.html": {
+   "x": 12160,
+   "y": 14710,
+   "w": 1440,
+   "h": 800,
+   "title": "Notifications \u00b7 destination unavailable",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NTF-NoAccess.dc.html": {
+   "x": 13680,
+   "y": 14710,
+   "w": 1440,
+   "h": 800,
+   "title": "Notifications \u00b7 permission changed",
+   "is_interactive": true
+  },
+  "NTF-EventsAndRules.dc.html": {
+   "x": 15200,
+   "y": 14710,
+   "w": 1440,
+   "h": 910,
+   "title": "LRN-NTF-001 \u00b7 events, priority and rules",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Profile.dc.html": {
+   "x": 0,
+   "y": 16610,
+   "w": 1440,
+   "h": 1300,
+   "title": "LRN-SET-001 \u00b7 Personal details",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Learning.dc.html": {
+   "x": 1520,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 Learning preferences",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-AICoach.dc.html": {
+   "x": 3040,
+   "y": 16610,
+   "w": 1440,
+   "h": 1060,
+   "title": "Settings \u00b7 AI Coach (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Plan.dc.html": {
+   "x": 4560,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 Plan & billing",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Billing.dc.html": {
+   "x": 6080,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 payment methods and billing history",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Notifications.dc.html": {
+   "x": 7600,
+   "y": 16610,
+   "w": 1440,
+   "h": 1130,
+   "title": "Settings \u00b7 Notifications (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Privacy.dc.html": {
+   "x": 9120,
+   "y": 16610,
+   "w": 1440,
+   "h": 1220,
+   "title": "Settings \u00b7 Privacy (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Security.dc.html": {
+   "x": 10640,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 Account security",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Account.dc.html": {
+   "x": 12160,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 Account management",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-ManageSubscription.dc.html": {
+   "x": 13680,
+   "y": 16610,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-SET-M001 \u00b7 Manage subscription",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-CancellationScheduled.dc.html": {
+   "x": 15200,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 cancellation scheduled",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-ChangePassword.dc.html": {
+   "x": 16720,
+   "y": 16610,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-SET-M002 \u00b7 Change password",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-VerifyIdentity.dc.html": {
+   "x": 18240,
+   "y": 16610,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-SET-M002 \u00b7 security verification",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-AccountClosure.dc.html": {
+   "x": 19760,
+   "y": 16610,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-SET-M003 \u00b7 Account closure (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-DeletionRequested.dc.html": {
+   "x": 21280,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 deletion requested",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Saved.dc.html": {
+   "x": 22800,
+   "y": 16610,
+   "w": 1440,
+   "h": 1300,
+   "title": "Settings \u00b7 changes saved",
+   "is_interactive": true
+  },
+  "SET-Unsaved.dc.html": {
+   "x": 24320,
+   "y": 16610,
+   "w": 1440,
+   "h": 1300,
+   "title": "Settings \u00b7 unsaved changes",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-Invalid.dc.html": {
+   "x": 25840,
+   "y": 16610,
+   "w": 1440,
+   "h": 1400,
+   "title": "Settings \u00b7 invalid information",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-EmailPending.dc.html": {
+   "x": 27360,
+   "y": 16610,
+   "w": 1440,
+   "h": 1300,
+   "title": "Settings \u00b7 email verification pending",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-SaveFailed.dc.html": {
+   "x": 28880,
+   "y": 16610,
+   "w": 1440,
+   "h": 1380,
+   "title": "Settings \u00b7 save unsuccessful",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-ExportRequested.dc.html": {
+   "x": 30400,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings \u00b7 data export requested",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SET-WhereSettingsApply.dc.html": {
+   "x": 31920,
+   "y": 16610,
+   "w": 1440,
+   "h": 900,
+   "title": "LRN-SET-001 \u00b7 where settings apply",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-Home.dc.html": {
+   "x": 0,
+   "y": 18430,
+   "w": 1440,
+   "h": 1060,
+   "title": "LRN-HLP-001 \u00b7 Help & support",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-Topic.dc.html": {
+   "x": 1520,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "Help \u00b7 topic view",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-Article.dc.html": {
+   "x": 3040,
+   "y": 18430,
+   "w": 1440,
+   "h": 960,
+   "title": "LRN-HLP-C001 \u00b7 Help article (live feedback)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-SearchResults.dc.html": {
+   "x": 4560,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "Help \u00b7 search results",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-NoResults.dc.html": {
+   "x": 6080,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "Help \u00b7 no results",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-ReportTransaction.dc.html": {
+   "x": 7600,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "LRN-HLP-C002 \u00b7 report a transaction issue",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-ExistingRequest.dc.html": {
+   "x": 9120,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "Help \u00b7 existing open request",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-ServiceNotice.dc.html": {
+   "x": 10640,
+   "y": 18430,
+   "w": 1440,
+   "h": 1160,
+   "title": "LRN-HLP-C003 \u00b7 service notice",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-NoRequests.dc.html": {
+   "x": 12160,
+   "y": 18430,
+   "w": 1440,
+   "h": 1060,
+   "title": "Help \u00b7 no support requests",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-LoadError.dc.html": {
+   "x": 13680,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "Help \u00b7 loading error",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HLP-WhoHelps.dc.html": {
+   "x": 15200,
+   "y": 18430,
+   "w": 1440,
+   "h": 900,
+   "title": "LRN-HLP-001 \u00b7 who helps, and how",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-Requests.dc.html": {
+   "x": 0,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-HLP-002 \u00b7 My requests + conversation (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-AwaitingReply.dc.html": {
+   "x": 1520,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 awaiting your reply",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-ReplySent.dc.html": {
+   "x": 3040,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 reply sent",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-ResolvedRequest.dc.html": {
+   "x": 4560,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 resolved request",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-Resolution.dc.html": {
+   "x": 6080,
+   "y": 20010,
+   "w": 1440,
+   "h": 1060,
+   "title": "LRN-HLP-M002 \u00b7 Resolution confirmation (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-Reopened.dc.html": {
+   "x": 7600,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 request reopened",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-ClosedByYou.dc.html": {
+   "x": 9120,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 marked as resolved by you",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-ReplyFailed.dc.html": {
+   "x": 10640,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 reply failed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-NoRequests.dc.html": {
+   "x": 12160,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 no requests",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-NoOpenRequests.dc.html": {
+   "x": 13680,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 no open requests",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-Unavailable.dc.html": {
+   "x": 15200,
+   "y": 20010,
+   "w": 1440,
+   "h": 1000,
+   "title": "Support \u00b7 request unavailable",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-NewRequest.dc.html": {
+   "x": 16720,
+   "y": 20010,
+   "w": 1440,
+   "h": 1100,
+   "title": "LRN-HLP-M001 \u00b7 New request (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-FormIncomplete.dc.html": {
+   "x": 18240,
+   "y": 20010,
+   "w": 1440,
+   "h": 1220,
+   "title": "Support form \u00b7 required fields",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-NewRequestFilled.dc.html": {
+   "x": 19760,
+   "y": 20010,
+   "w": 1440,
+   "h": 1140,
+   "title": "Support form \u00b7 filled in (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-NovaDescribe.dc.html": {
+   "x": 21280,
+   "y": 20010,
+   "w": 1440,
+   "h": 1140,
+   "title": "Support form \u00b7 Nova helps describe",
+   "is_interactive": true
+  },
+  "SUP-AttachmentFailed.dc.html": {
+   "x": 22800,
+   "y": 20010,
+   "w": 1440,
+   "h": 1200,
+   "title": "Support form \u00b7 attachment failed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-SubmitFailed.dc.html": {
+   "x": 24320,
+   "y": 20010,
+   "w": 1440,
+   "h": 1220,
+   "title": "Support form \u00b7 submission failed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-NewRequestContext.dc.html": {
+   "x": 25840,
+   "y": 20010,
+   "w": 1440,
+   "h": 1040,
+   "title": "LRN-HLP-M001 \u00b7 contextual (transaction)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-Submitted.dc.html": {
+   "x": 27360,
+   "y": 20010,
+   "w": 1440,
+   "h": 900,
+   "title": "Support \u00b7 request received",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-HowSupportWorks.dc.html": {
+   "x": 28880,
+   "y": 20010,
+   "w": 1440,
+   "h": 860,
+   "title": "LRN-HLP-002 \u00b7 how support works",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SUP-RulesAndComponents.dc.html": {
+   "x": 30400,
+   "y": 20010,
+   "w": 1440,
+   "h": 840,
+   "title": "LRN-HLP-002 \u00b7 rules and components",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-MyProfile.dc.html": {
+   "x": 0,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "LRN-PRF-001 \u00b7 My profile (live visibility)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-EditProfile.dc.html": {
+   "x": 1520,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "LRN-PRF-M003 \u00b7 Edit profile",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-FeaturedAchievements.dc.html": {
+   "x": 3040,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "LRN-PRF-M004 \u00b7 Feature achievements (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-Saved.dc.html": {
+   "x": 4560,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "My profile \u00b7 saved",
+   "is_interactive": true
+  },
+  "PRF-NewLearner.dc.html": {
+   "x": 6080,
+   "y": 21650,
+   "w": 1440,
+   "h": 960,
+   "title": "My profile \u00b7 new learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-GoalNoJourney.dc.html": {
+   "x": 7600,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "My profile \u00b7 goal without journey",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-NoGoal.dc.html": {
+   "x": 9120,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "My profile \u00b7 no goal",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PRF-GoalCompleted.dc.html": {
+   "x": 10640,
+   "y": 21650,
+   "w": 1440,
+   "h": 1120,
+   "title": "My profile \u00b7 goal completed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-Overview.dc.html": {
+   "x": 0,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-PRF-002 \u00b7 My learning profile \u00b7 Overview",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-Skills.dc.html": {
+   "x": 1520,
+   "y": 23190,
+   "w": 1440,
+   "h": 1160,
+   "title": "My learning profile \u00b7 Skills (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-AddSkill.dc.html": {
+   "x": 3040,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-PRF-M002 \u00b7 Add a skill",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-Background.dc.html": {
+   "x": 4560,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 Background",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-ManageCV.dc.html": {
+   "x": 6080,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-PRF-M001 \u00b7 Manage CV",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-AddExperience.dc.html": {
+   "x": 7600,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "Background \u00b7 add experience",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-AddEducation.dc.html": {
+   "x": 9120,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "Background \u00b7 add education",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-Qualifications.dc.html": {
+   "x": 10640,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 Qualifications",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-AddQualification.dc.html": {
+   "x": 12160,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-PRF-M002 \u00b7 Add qualification",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-Preferences.dc.html": {
+   "x": 13680,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 Preferences",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-EditGoal.dc.html": {
+   "x": 15200,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 edit goal",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-NewDirection.dc.html": {
+   "x": 16720,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 Nova: a new direction",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-CVProcessing.dc.html": {
+   "x": 18240,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "CV \u00b7 Nova is reviewing",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-CVSuggestions.dc.html": {
+   "x": 19760,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "CV \u00b7 review suggestions (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-CVFailed.dc.html": {
+   "x": 21280,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "CV \u00b7 couldn&#39;t read",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-NovaCVReview.dc.html": {
+   "x": 22800,
+   "y": 23190,
+   "w": 1440,
+   "h": 880,
+   "title": "Nova \u00b7 you&#39;re not starting from zero",
+   "is_interactive": true
+  },
+  "LIP-NovaProgress.dc.html": {
+   "x": 24320,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "Nova \u00b7 you&#39;ve made progress",
+   "is_interactive": true
+  },
+  "LIP-NewLearner.dc.html": {
+   "x": 25840,
+   "y": 23190,
+   "w": 1440,
+   "h": 920,
+   "title": "My learning profile \u00b7 new learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-NoGoal.dc.html": {
+   "x": 27360,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 no goal",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-NoSkills.dc.html": {
+   "x": 28880,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 no skills",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-NoQualifications.dc.html": {
+   "x": 30400,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 no qualifications",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-Updated.dc.html": {
+   "x": 31920,
+   "y": 23190,
+   "w": 1440,
+   "h": 1000,
+   "title": "My learning profile \u00b7 updated",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-SkillModel.dc.html": {
+   "x": 33440,
+   "y": 23190,
+   "w": 1440,
+   "h": 760,
+   "title": "LRN-PRF-002 \u00b7 skill intelligence",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LIP-HowNovaUses.dc.html": {
+   "x": 34960,
+   "y": 23190,
+   "w": 1440,
+   "h": 820,
+   "title": "LRN-PRF-002 \u00b7 how Nova uses it",
+   "is_interactive": true
+  },
+  "LIP-PrivacyAndUpdates.dc.html": {
+   "x": 36480,
+   "y": 23190,
+   "w": 1440,
+   "h": 800,
+   "title": "LRN-PRF-002 \u00b7 privacy and updates",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-01-NewLearner.dc.html": {
+   "x": 0,
+   "y": 24770,
+   "w": 1440,
+   "h": 960,
+   "title": "LRN-DSH-001 \u00b7 S01 New learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-JourneyReady.dc.html": {
+   "x": 1520,
+   "y": 24770,
+   "w": 1440,
+   "h": 1640,
+   "title": "LRN-DSH-001-S02 \u00b7 Ready to start",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-AwaitingApproval.dc.html": {
+   "x": 3040,
+   "y": 24770,
+   "w": 1440,
+   "h": 1660,
+   "title": "LRN-DSH-001-S02 \u00b7 Awaiting approval",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-FromScratch.dc.html": {
+   "x": 4560,
+   "y": 24770,
+   "w": 1440,
+   "h": 1320,
+   "title": "LRN-DSH-001-S02 \u00b7 Starting from scratch",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-Preparing.dc.html": {
+   "x": 6080,
+   "y": 24770,
+   "w": 1440,
+   "h": 1020,
+   "title": "LRN-DSH-001-S02 \u00b7 Preparing",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-GenerationFailed.dc.html": {
+   "x": 7600,
+   "y": 24770,
+   "w": 1440,
+   "h": 920,
+   "title": "LRN-DSH-001-S02 \u00b7 Generation failed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-ChangesSuggested.dc.html": {
+   "x": 9120,
+   "y": 24770,
+   "w": 1440,
+   "h": 1640,
+   "title": "LRN-DSH-001-S02 \u00b7 Changes suggested",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-02-NeedsAccess.dc.html": {
+   "x": 10640,
+   "y": 24770,
+   "w": 1440,
+   "h": 1620,
+   "title": "LRN-DSH-001-S02 \u00b7 First step needs access",
+   "is_interactive": true
+  },
+  "DSH-02-PlanExists.dc.html": {
+   "x": 12160,
+   "y": 24770,
+   "w": 1440,
+   "h": 1560,
+   "title": "LRN-DSH-001-S02 \u00b7 Study plan exists",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-Active.dc.html": {
+   "x": 13680,
+   "y": 24770,
+   "w": 1440,
+   "h": 1960,
+   "title": "LRN-DSH-001-S03 \u00b7 Personalised journey",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-Independent.dc.html": {
+   "x": 15200,
+   "y": 24770,
+   "w": 1440,
+   "h": 1820,
+   "title": "LRN-DSH-001-S03 \u00b7 Independent learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-Program.dc.html": {
+   "x": 16720,
+   "y": 24770,
+   "w": 1440,
+   "h": 1920,
+   "title": "LRN-DSH-001-S03 \u00b7 Program learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-Certification.dc.html": {
+   "x": 18240,
+   "y": 24770,
+   "w": 1440,
+   "h": 1840,
+   "title": "LRN-DSH-001-S03 \u00b7 Certification learner",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-NothingUpcoming.dc.html": {
+   "x": 19760,
+   "y": 24770,
+   "w": 1440,
+   "h": 1800,
+   "title": "LRN-DSH-001-S03 \u00b7 Nothing coming up",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-Overdue.dc.html": {
+   "x": 21280,
+   "y": 24770,
+   "w": 1440,
+   "h": 1940,
+   "title": "LRN-DSH-001-S03 \u00b7 Overdue + feedback",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-03-RewardStates.dc.html": {
+   "x": 22800,
+   "y": 24770,
+   "w": 1440,
+   "h": 1100,
+   "title": "LRN-DSH-001-S03 \u00b7 Reward card states",
+   "is_interactive": true
+  },
+  "DSH-04-Returning.dc.html": {
+   "x": 24320,
+   "y": 24770,
+   "w": 1440,
+   "h": 1620,
+   "title": "LRN-DSH-001-S04 \u00b7 Ready to resume",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-04-ScheduleDisrupted.dc.html": {
+   "x": 25840,
+   "y": 24770,
+   "w": 1440,
+   "h": 1840,
+   "title": "LRN-DSH-001-S04 \u00b7 Schedule disrupted",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-04-ReviewGoal.dc.html": {
+   "x": 27360,
+   "y": 24770,
+   "w": 1440,
+   "h": 1640,
+   "title": "LRN-DSH-001-S04 \u00b7 Review goal",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-04-AllCompleted.dc.html": {
+   "x": 28880,
+   "y": 24770,
+   "w": 1440,
+   "h": 1460,
+   "title": "LRN-DSH-001-S04 \u00b7 All learning completed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-AccessInterrupted.dc.html": {
+   "x": 30400,
+   "y": 24770,
+   "w": 1440,
+   "h": 1780,
+   "title": "LRN-DSH-001-S05 \u00b7 Insufficient DLP",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-NoAlternatives.dc.html": {
+   "x": 31920,
+   "y": 24770,
+   "w": 1440,
+   "h": 1440,
+   "title": "LRN-DSH-001-S05 \u00b7 No alternatives",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-SubscriptionExpired.dc.html": {
+   "x": 33440,
+   "y": 24770,
+   "w": 1440,
+   "h": 1600,
+   "title": "LRN-DSH-001-S05 \u00b7 Subscription expired",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-PaymentFailed.dc.html": {
+   "x": 34960,
+   "y": 24770,
+   "w": 1440,
+   "h": 1600,
+   "title": "LRN-DSH-001-S05 \u00b7 Payment unsuccessful",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-PaymentPending.dc.html": {
+   "x": 36480,
+   "y": 24770,
+   "w": 1440,
+   "h": 1600,
+   "title": "LRN-DSH-001-S05 \u00b7 Payment pending",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-SponsorshipEnded.dc.html": {
+   "x": 38000,
+   "y": 24770,
+   "w": 1440,
+   "h": 1600,
+   "title": "LRN-DSH-001-S05 \u00b7 Sponsorship ended",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-05-StatusUnknown.dc.html": {
+   "x": 39520,
+   "y": 24770,
+   "w": 1440,
+   "h": 1600,
+   "title": "LRN-DSH-001-S05 \u00b7 Status unconfirmed",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-06-GoalCompleted.dc.html": {
+   "x": 41040,
+   "y": 24770,
+   "w": 1440,
+   "h": 1740,
+   "title": "LRN-DSH-001-S06 \u00b7 Journey + other learning",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-06-JourneyOnly.dc.html": {
+   "x": 42560,
+   "y": 24770,
+   "w": 1440,
+   "h": 1740,
+   "title": "LRN-DSH-001-S06 \u00b7 Journey only",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-06-SkillGoal.dc.html": {
+   "x": 44080,
+   "y": 24770,
+   "w": 1440,
+   "h": 1440,
+   "title": "LRN-DSH-001-S06 \u00b7 Skill goal",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-06-CertificationPending.dc.html": {
+   "x": 45600,
+   "y": 24770,
+   "w": 1440,
+   "h": 1520,
+   "title": "LRN-DSH-001-S06 \u00b7 Certification pending",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-06-NoCredentials.dc.html": {
+   "x": 47120,
+   "y": 24770,
+   "w": 1440,
+   "h": 1440,
+   "title": "LRN-DSH-001-S06 \u00b7 No credentials",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-ComponentsByState.dc.html": {
+   "x": 48640,
+   "y": 24770,
+   "w": 1440,
+   "h": 920,
+   "title": "LRN-DSH-001 \u00b7 components by state",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-StatesAndTransitions.dc.html": {
+   "x": 50160,
+   "y": 24770,
+   "w": 1440,
+   "h": 760,
+   "title": "LRN-DSH-001 \u00b7 states and transitions",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DSH-BalancesAndAccess.dc.html": {
+   "x": 51680,
+   "y": 24770,
+   "w": 1440,
+   "h": 640,
+   "title": "LRN-DSH-001-S05 \u00b7 balances and access",
+   "is_interactive": true
+  },
+  "DSH-FirstActionByIntention.dc.html": {
+   "x": 53200,
+   "y": 24770,
+   "w": 1440,
+   "h": 760,
+   "title": "LRN-DSH-001 \u00b7 first action by intention",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "GLB-ProfileMenu.dc.html": {
+   "x": 0,
+   "y": 27150,
+   "w": 1440,
+   "h": 1000,
+   "title": "LRN-GLB-C001 \u00b7 Profile menu \u00b7 not verified",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "GLB-ProfileMenuInProgress.dc.html": {
+   "x": 1520,
+   "y": 27150,
+   "w": 1440,
+   "h": 1000,
+   "title": "Profile menu \u00b7 verification in progress",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "GLB-ProfileMenuVerified.dc.html": {
+   "x": 3040,
+   "y": 27150,
+   "w": 1440,
+   "h": 1000,
+   "title": "Profile menu \u00b7 verified (compact)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "GLB-ProfileMenuActionRequired.dc.html": {
+   "x": 4560,
+   "y": 27150,
+   "w": 1440,
+   "h": 1000,
+   "title": "Profile menu \u00b7 action required",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "GLB-RoleSwitcher.dc.html": {
+   "x": 6080,
+   "y": 27150,
+   "w": 1440,
+   "h": 1000,
+   "title": "GLB-M001 \u00b7 Switch role",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "GLB-RolesAndIdentity.dc.html": {
+   "x": 7600,
+   "y": 27150,
+   "w": 1440,
+   "h": 700,
+   "title": "LRN-GLB-C001 \u00b7 one account, many roles",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-Intro.dc.html": {
+   "x": 9120,
+   "y": 27150,
+   "w": 1440,
+   "h": 760,
+   "title": "LRN-SET-002 \u00b7 Verify your identity",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-IntroRequired.dc.html": {
+   "x": 10640,
+   "y": 27150,
+   "w": 1440,
+   "h": 840,
+   "title": "Identity verification \u00b7 required for a service",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-Details.dc.html": {
+   "x": 12160,
+   "y": 27150,
+   "w": 1440,
+   "h": 720,
+   "title": "Identity verification \u00b7 1 personal details",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-Document.dc.html": {
+   "x": 13680,
+   "y": 27150,
+   "w": 1440,
+   "h": 900,
+   "title": "Identity verification \u00b7 2 document (live)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-DocumentUploaded.dc.html": {
+   "x": 15200,
+   "y": 27150,
+   "w": 1440,
+   "h": 860,
+   "title": "Identity verification \u00b7 2 document uploaded",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-Confirmation.dc.html": {
+   "x": 16720,
+   "y": 27150,
+   "w": 1440,
+   "h": 880,
+   "title": "Identity verification \u00b7 3 confirmation (live)",
+   "is_interactive": true
+  },
+  "KYC-InProgress.dc.html": {
+   "x": 18240,
+   "y": 27150,
+   "w": 1440,
+   "h": 620,
+   "title": "Identity verification \u00b7 in progress",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-Verified.dc.html": {
+   "x": 19760,
+   "y": 27150,
+   "w": 1440,
+   "h": 620,
+   "title": "Identity verification \u00b7 verified",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-ActionRequired.dc.html": {
+   "x": 21280,
+   "y": 27150,
+   "w": 1440,
+   "h": 640,
+   "title": "Identity verification \u00b7 action required",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-Unable.dc.html": {
+   "x": 22800,
+   "y": 27150,
+   "w": 1440,
+   "h": 680,
+   "title": "Identity verification \u00b7 unable to verify",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-RewardGate.dc.html": {
+   "x": 24320,
+   "y": 27150,
+   "w": 1440,
+   "h": 900,
+   "title": "Rewards \u00b7 one more step (verification)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-VerifiedReturn.dc.html": {
+   "x": 25840,
+   "y": 27150,
+   "w": 1440,
+   "h": 600,
+   "title": "Identity verification \u00b7 back to reward claim",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "KYC-WhenRequired.dc.html": {
+   "x": 27360,
+   "y": 27150,
+   "w": 1440,
+   "h": 860,
+   "title": "LRN-SET-002 \u00b7 when verification applies",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Stub-SignOut.dc.html": {
+   "x": 0,
+   "y": 28570,
+   "w": 720,
+   "h": 420,
+   "title": "Session \u00b7 Sign out",
+   "is_interactive": true
+  },
+  "Stub-RoleOnboarding.dc.html": {
+   "x": 800,
+   "y": 28570,
+   "w": 720,
+   "h": 420,
+   "title": "Other roles \u00b7 Creator, validator and institution onboarding",
+   "is_interactive": true
+  },
+  "Stub-ExploreCanvas.dc.html": {
+   "x": 1600,
+   "y": 28570,
+   "w": 720,
+   "h": 420,
+   "title": "Credalio \u00b7 Learner \u00b7 Explore Learning \u00b7 Learning, wallets and other areas",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "COM-Overview.dc.html",
+  "COM-PostMenu.dc.html",
+  "COM-SavedPosts.dc.html",
+  "COM-CreatePost.dc.html",
+  "COM-ShareAchievement.dc.html",
+  "COM-PostLive.dc.html",
+  "COM-PostUnderReview.dc.html",
+  "COM-ReportPost.dc.html",
+  "COM-Reported.dc.html",
+  "COM-Nova.dc.html",
+  "COM-FirstTime.dc.html",
+  "COM-NoCommunities.dc.html",
+  "COM-NoConversations.dc.html",
+  "COM-Rules.dc.html",
+  "CDS-Discover.dc.html",
+  "CDS-Joined.dc.html",
+  "CDS-MyCommunities.dc.html",
+  "CDS-CommunityMenu.dc.html",
+  "CDS-Leave.dc.html",
+  "CDS-Nova.dc.html",
+  "CDS-NoResults.dc.html",
+  "CDS-NoRecommendations.dc.html",
+  "CDS-MembershipError.dc.html",
+  "CDS-CardAndAccess.dc.html",
+  "CSP-Space.dc.html",
+  "CSP-Visitor.dc.html",
+  "CSP-CreatePost.dc.html",
+  "CSP-About.dc.html",
+  "CSP-Members.dc.html",
+  "CSP-Notifications.dc.html",
+  "CSP-Nova.dc.html",
+  "CSP-NoSaved.dc.html",
+  "CSP-NoResults.dc.html",
+  "CSP-NewCommunity.dc.html",
+  "CSP-Locked.dc.html",
+  "CSP-LoadError.dc.html",
+  "CSP-LearningVsCommunity.dc.html",
+  "CDD-Discussion.dc.html",
+  "CDD-Replying.dc.html",
+  "CDD-ReplyPosted.dc.html",
+  "CDD-LessonQuestion.dc.html",
+  "CDD-AnswerAccepted.dc.html",
+  "CDD-Nova.dc.html",
+  "CDD-NovaSummary.dc.html",
+  "CDD-NoReplies.dc.html",
+  "CDD-NonMember.dc.html",
+  "CDD-ReplyUnderReview.dc.html",
+  "CDD-Locked.dc.html",
+  "CDD-NoAccess.dc.html",
+  "CDD-RemovedContent.dc.html",
+  "CDD-ReplyFailed.dc.html",
+  "CMP-Learner.dc.html",
+  "CMP-Creator.dc.html",
+  "CMP-Options.dc.html",
+  "CMP-BlockConfirm.dc.html",
+  "CMP-Blocked.dc.html",
+  "CMP-OwnProfile.dc.html",
+  "CMP-Visibility.dc.html",
+  "CMP-MessagingOff.dc.html",
+  "CMP-Unavailable.dc.html",
+  "CMP-PrivacyAndRoles.dc.html",
+  "MSG-Inbox.dc.html",
+  "MSG-ConversationMenu.dc.html",
+  "MSG-Archived.dc.html",
+  "MSG-NewMessage.dc.html",
+  "MSG-Notification.dc.html",
+  "MSG-FromNotification.dc.html",
+  "MSG-FirstTime.dc.html",
+  "MSG-AllCaughtUp.dc.html",
+  "MSG-NoSearchResults.dc.html",
+  "MSG-NoLearningSupport.dc.html",
+  "MSG-NoArchived.dc.html",
+  "MSG-Restricted.dc.html",
+  "MSG-LoadError.dc.html",
+  "MSG-HowMessagesWork.dc.html",
+  "CNV-AskWithReference.dc.html",
+  "CNV-MessageActions.dc.html",
+  "CNV-QuotedReply.dc.html",
+  "CNV-NovaExplain.dc.html",
+  "CNV-NovaDraft.dc.html",
+  "CNV-NewConversation.dc.html",
+  "CNV-Sent.dc.html",
+  "CNV-Priya.dc.html",
+  "CNV-Northgate.dc.html",
+  "CNV-Amara.dc.html",
+  "CNV-Kemi.dc.html",
+  "CNV-NotSent.dc.html",
+  "CNV-AttachmentFailed.dc.html",
+  "CNV-RecipientUnavailable.dc.html",
+  "CNV-Restricted.dc.html",
+  "CNV-AccessEnded.dc.html",
+  "CNV-ReferenceUnavailable.dc.html",
+  "CNV-Offline.dc.html",
+  "CNV-Blocked.dc.html",
+  "CNV-ReferencesAndDelivery.dc.html",
+  "NTF-Centre.dc.html",
+  "NTF-Dropdown.dc.html",
+  "NTF-AssignmentReminder.dc.html",
+  "NTF-AllCaughtUp.dc.html",
+  "NTF-NoUnread.dc.html",
+  "NTF-EmptyCategory.dc.html",
+  "NTF-Loading.dc.html",
+  "NTF-Error.dc.html",
+  "NTF-Unavailable.dc.html",
+  "NTF-NoAccess.dc.html",
+  "NTF-EventsAndRules.dc.html",
+  "SET-Profile.dc.html",
+  "SET-Learning.dc.html",
+  "SET-AICoach.dc.html",
+  "SET-Plan.dc.html",
+  "SET-Billing.dc.html",
+  "SET-Notifications.dc.html",
+  "SET-Privacy.dc.html",
+  "SET-Security.dc.html",
+  "SET-Account.dc.html",
+  "SET-ManageSubscription.dc.html",
+  "SET-CancellationScheduled.dc.html",
+  "SET-ChangePassword.dc.html",
+  "SET-VerifyIdentity.dc.html",
+  "SET-AccountClosure.dc.html",
+  "SET-DeletionRequested.dc.html",
+  "SET-Saved.dc.html",
+  "SET-Unsaved.dc.html",
+  "SET-Invalid.dc.html",
+  "SET-EmailPending.dc.html",
+  "SET-SaveFailed.dc.html",
+  "SET-ExportRequested.dc.html",
+  "SET-WhereSettingsApply.dc.html",
+  "HLP-Home.dc.html",
+  "HLP-Topic.dc.html",
+  "HLP-Article.dc.html",
+  "HLP-SearchResults.dc.html",
+  "HLP-NoResults.dc.html",
+  "HLP-ReportTransaction.dc.html",
+  "HLP-ExistingRequest.dc.html",
+  "HLP-ServiceNotice.dc.html",
+  "HLP-NoRequests.dc.html",
+  "HLP-LoadError.dc.html",
+  "HLP-WhoHelps.dc.html",
+  "SUP-Requests.dc.html",
+  "SUP-AwaitingReply.dc.html",
+  "SUP-ReplySent.dc.html",
+  "SUP-ResolvedRequest.dc.html",
+  "SUP-Resolution.dc.html",
+  "SUP-Reopened.dc.html",
+  "SUP-ClosedByYou.dc.html",
+  "SUP-ReplyFailed.dc.html",
+  "SUP-NoRequests.dc.html",
+  "SUP-NoOpenRequests.dc.html",
+  "SUP-Unavailable.dc.html",
+  "SUP-NewRequest.dc.html",
+  "SUP-FormIncomplete.dc.html",
+  "SUP-NewRequestFilled.dc.html",
+  "SUP-NovaDescribe.dc.html",
+  "SUP-AttachmentFailed.dc.html",
+  "SUP-SubmitFailed.dc.html",
+  "SUP-NewRequestContext.dc.html",
+  "SUP-Submitted.dc.html",
+  "SUP-HowSupportWorks.dc.html",
+  "SUP-RulesAndComponents.dc.html",
+  "PRF-MyProfile.dc.html",
+  "PRF-EditProfile.dc.html",
+  "PRF-FeaturedAchievements.dc.html",
+  "PRF-Saved.dc.html",
+  "PRF-NewLearner.dc.html",
+  "PRF-GoalNoJourney.dc.html",
+  "PRF-NoGoal.dc.html",
+  "PRF-GoalCompleted.dc.html",
+  "LIP-Overview.dc.html",
+  "LIP-Skills.dc.html",
+  "LIP-AddSkill.dc.html",
+  "LIP-Background.dc.html",
+  "LIP-ManageCV.dc.html",
+  "LIP-AddExperience.dc.html",
+  "LIP-AddEducation.dc.html",
+  "LIP-Qualifications.dc.html",
+  "LIP-AddQualification.dc.html",
+  "LIP-Preferences.dc.html",
+  "LIP-EditGoal.dc.html",
+  "LIP-NewDirection.dc.html",
+  "LIP-CVProcessing.dc.html",
+  "LIP-CVSuggestions.dc.html",
+  "LIP-CVFailed.dc.html",
+  "LIP-NovaCVReview.dc.html",
+  "LIP-NovaProgress.dc.html",
+  "LIP-NewLearner.dc.html",
+  "LIP-NoGoal.dc.html",
+  "LIP-NoSkills.dc.html",
+  "LIP-NoQualifications.dc.html",
+  "LIP-Updated.dc.html",
+  "LIP-SkillModel.dc.html",
+  "LIP-HowNovaUses.dc.html",
+  "LIP-PrivacyAndUpdates.dc.html",
+  "DSH-01-NewLearner.dc.html",
+  "DSH-02-JourneyReady.dc.html",
+  "DSH-02-AwaitingApproval.dc.html",
+  "DSH-02-FromScratch.dc.html",
+  "DSH-02-Preparing.dc.html",
+  "DSH-02-GenerationFailed.dc.html",
+  "DSH-02-ChangesSuggested.dc.html",
+  "DSH-02-NeedsAccess.dc.html",
+  "DSH-02-PlanExists.dc.html",
+  "DSH-03-Active.dc.html",
+  "DSH-03-Independent.dc.html",
+  "DSH-03-Program.dc.html",
+  "DSH-03-Certification.dc.html",
+  "DSH-03-NothingUpcoming.dc.html",
+  "DSH-03-Overdue.dc.html",
+  "DSH-03-RewardStates.dc.html",
+  "DSH-04-Returning.dc.html",
+  "DSH-04-ScheduleDisrupted.dc.html",
+  "DSH-04-ReviewGoal.dc.html",
+  "DSH-04-AllCompleted.dc.html",
+  "DSH-05-AccessInterrupted.dc.html",
+  "DSH-05-NoAlternatives.dc.html",
+  "DSH-05-SubscriptionExpired.dc.html",
+  "DSH-05-PaymentFailed.dc.html",
+  "DSH-05-PaymentPending.dc.html",
+  "DSH-05-SponsorshipEnded.dc.html",
+  "DSH-05-StatusUnknown.dc.html",
+  "DSH-06-GoalCompleted.dc.html",
+  "DSH-06-JourneyOnly.dc.html",
+  "DSH-06-SkillGoal.dc.html",
+  "DSH-06-CertificationPending.dc.html",
+  "DSH-06-NoCredentials.dc.html",
+  "DSH-ComponentsByState.dc.html",
+  "DSH-StatesAndTransitions.dc.html",
+  "DSH-BalancesAndAccess.dc.html",
+  "DSH-FirstActionByIntention.dc.html",
+  "GLB-ProfileMenu.dc.html",
+  "GLB-ProfileMenuInProgress.dc.html",
+  "GLB-ProfileMenuVerified.dc.html",
+  "GLB-ProfileMenuActionRequired.dc.html",
+  "GLB-RoleSwitcher.dc.html",
+  "GLB-RolesAndIdentity.dc.html",
+  "KYC-Intro.dc.html",
+  "KYC-IntroRequired.dc.html",
+  "KYC-Details.dc.html",
+  "KYC-Document.dc.html",
+  "KYC-DocumentUploaded.dc.html",
+  "KYC-Confirmation.dc.html",
+  "KYC-InProgress.dc.html",
+  "KYC-Verified.dc.html",
+  "KYC-ActionRequired.dc.html",
+  "KYC-Unable.dc.html",
+  "KYC-RewardGate.dc.html",
+  "KYC-VerifiedReturn.dc.html",
+  "KYC-WhenRequired.dc.html",
+  "Stub-SignOut.dc.html",
+  "Stub-RoleOnboarding.dc.html",
+  "Stub-ExploreCanvas.dc.html"
+ ],
+ "notes": {
+  "t45": {
+   "x": 0,
+   "y": -260,
+   "text": "LRN-COM-001 \u00b7 Community Overview",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t46": {
+   "x": 0,
+   "y": 2480,
+   "text": "LRN-COM-002 \u00b7 Discover Communities",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t47": {
+   "x": 0,
+   "y": 4390,
+   "text": "LRN-COM-003 \u00b7 Community Space",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t48": {
+   "x": 0,
+   "y": 7460,
+   "text": "LRN-COM-004 \u00b7 Discussion Details",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t49": {
+   "x": 0,
+   "y": 9660,
+   "text": "LRN-COM-005 \u00b7 Community Member Profile",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t50": {
+   "x": 0,
+   "y": 11370,
+   "text": "LRN-MSG-001 \u00b7 Messages Overview",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t51": {
+   "x": 0,
+   "y": 12910,
+   "text": "LRN-MSG-002 \u00b7 Conversation Workspace",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t54": {
+   "x": 0,
+   "y": 14450,
+   "text": "LRN-NTF-001 \u00b7 Notifications Centre",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t55": {
+   "x": 0,
+   "y": 16350,
+   "text": "LRN-SET-001 \u00b7 Account & Settings",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t56": {
+   "x": 0,
+   "y": 18170,
+   "text": "LRN-HLP-001 \u00b7 Help & Support",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t57": {
+   "x": 0,
+   "y": 19750,
+   "text": "LRN-HLP-002 \u00b7 Support Request Workspace",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t59": {
+   "x": 0,
+   "y": 21390,
+   "text": "LRN-PRF-001 \u00b7 My profile",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t60": {
+   "x": 0,
+   "y": 22930,
+   "text": "LRN-PRF-002 \u00b7 My learning profile (Learning Intelligence Profile)",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t61": {
+   "x": 0,
+   "y": 24510,
+   "text": "LRN-DSH-001 \u00b7 Adaptive learner dashboard",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t58": {
+   "x": 0,
+   "y": 26890,
+   "text": "LRN-GLB-C001 \u00b7 Profile menu, Switch role \u00b7 LRN-SET-002 \u00b7 Identity verification",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "t4": {
+   "x": 0,
+   "y": 28310,
+   "text": "Placeholder destinations (later specs)",
+   "kind": "title1",
+   "maxW": 4000
+  }
+ },
+ "designSystems": []
+}

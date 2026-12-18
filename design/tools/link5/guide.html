@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'GS';src:url(GoogleSans-latin.woff2) format('woff2');font-weight:400 700}
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'GS',system-ui;color:#0B1433}
+.pg{width:210mm;height:296.8mm;position:relative;overflow:hidden;page-break-after:always;padding:18mm 18mm 16mm}
+.top{display:flex;justify-content:space-between;align-items:center}.top img{height:7mm}.top span{font-size:7.5pt;color:#8A93AD}
+.ey{margin-top:12mm;font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:#1652F0}
+h1{font-size:19pt;font-weight:600;letter-spacing:-.01em;margin:1.5mm 0 3mm}h3{font-size:11pt;font-weight:600;margin:9mm 0 2.5mm}
+p,li,td{font-size:9pt;line-height:1.6;color:#3A4566}p{margin:0 0 2mm}
+.flow{display:flex;flex-wrap:wrap;gap:1.5mm 1.5mm;margin:3mm 0}.flow span{font-size:8pt;padding:1.2mm 3mm;border-radius:10mm;background:#EAF0FF;color:#0E3BB8;font-weight:500}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:4mm}.card{border:.35mm solid #E6EAF3;border-radius:4mm;padding:5mm}
+.card i{display:inline-flex;width:6mm;height:6mm;border-radius:50%;background:#1652F0;color:#fff;font-style:normal;font-size:8pt;font-weight:600;align-items:center;justify-content:center}
+.card b{display:block;font-size:9.5pt;margin:3mm 0 1.5mm}.card p{font-size:8.5pt}.card .u{color:#1652F0}
+table{width:100%;border-collapse:collapse;margin-top:2mm}td{padding:2.2mm 2mm;border-top:.3mm solid #EEF1F7;vertical-align:top}td:first-child{width:38mm;color:#0B1433;font-weight:500}
+code{font-family:inherit;font-size:8.5pt;background:#F5F8FF;padding:.3mm 1.2mm;border-radius:1mm;color:#0E3BB8}
+.note{margin-top:4mm;padding:4mm 5mm;border-radius:4mm;background:#F5F8FF;font-size:8.5pt;color:#3A4566}
+ul{margin:2mm 0;padding-left:0;list-style:none}li{margin:0 0 3mm;padding-left:5mm;position:relative}li::before{content:'';position:absolute;left:0;top:2.2mm;width:1.8mm;height:1.8mm;border-radius:50%;background:#1652F0}li b{color:#0B1433}
+.ft{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7pt;color:#8A93AD}
+</style></head><body>
+<div class="pg"><div class="top"><img src="credalio-wordmark.png"><span>Link 5 · Developer guide</span></div><div class="ey">START HERE</div><h1>What is built, and where to find it</h1>
+<p>This guide explains the Link 5 design handoff: what it covers, what you received, and how to find your way around it. It takes about five minutes to read.</p>
+<h3>What is built</h3>
+<p>Link 5 is the validator experience, in two parts. Part 5A takes someone from signing up to becoming a qualified validator: sign-up, readiness and identity, evidence and agreements, orientation, role training and the Role Assessment. Part 5B covers the work itself: assignments, the validation workspace and report, the practice test, My Validations, discussions, calendar and meetings, performance, career progression, profile, settings, Your Assistant and help. Every screen is designed for desktop and mobile, including empty, error, pending and success states.</p>
+<div class="flow"><span>Sign-up</span><span>My Qualifications</span><span>Readiness</span><span>Identity check</span><span>Evidence</span><span>Agreements</span><span>Orientation</span><span>Role training</span><span>Walkthrough</span><span>Validation Centre</span><span>Role Assessment</span><span>Assignments</span><span>Declaration</span><span>Practice test</span><span>Validation workspace</span><span>Validation report</span><span>My Validations</span><span>Discussions</span><span>Calendar</span><span>Meetings</span><span>Performance</span><span>Career progression</span><span>Profile</span><span>Settings</span><span>Your Assistant</span><span>Help</span></div>
+<p>471 screens (942 boards, desktop + mobile): 239 in 5A and 232 in 5B, plus 41 shared sources.</p>
+<h3>What you received</h3>
+<div class="cards">
+<div class="card"><i>1</i><b>Clickable prototype</b><p>The two design canvas links, 5A and 5B. Every screen side by side, desktop and mobile, in flow order.</p><p class="u">Use it to: see the flow, click through it, inspect any screen.</p></div>
+<div class="card"><i>2</i><b>Developer package (zip)</b><p>The code of every screen in both parts, all images, the fonts, design tokens, a screen index and a README.</p><p class="u">Use it to: build. Exact values live here.</p></div>
+<div class="card"><i>3</i><b>Screen book (PDF)</b><p>Every screen on its own page, desktop and mobile, in flow order, with a contents page. Long pages are split into parts.</p><p class="u">Use it to: review, plan tickets, discuss with the team.</p></div>
+<div class="card"><i>4</i><b>Screenshots (zip)</b><p>Every board as a full-length image, numbered in flow order.</p><p class="u">Use it to: attach to tickets and specs.</p></div>
+</div>
+<div class="ft"><span>Credalio · Link 5 (Validator) design handoff · December 2026</span><span>1 / 3</span></div></div>
+
+<div class="pg"><div class="top"><img src="credalio-wordmark.png"><span>Link 5 · Developer guide</span></div><div class="ey">NAVIGATE</div><h1>Finding your way around</h1>
+<h3>1 · The prototype (two canvases)</h3>
+<p>5A and 5B are two canvases. In each, screens sit in flow order under row titles. Each row is a desktop board (1440 wide) next to its mobile board (390 wide). The first board of each canvas maps which sections live in which part.</p>
+<p>Press Play to click through. Animations (Nova thinking, progress paths, timers, confetti) only run in Play mode.</p>
+<h3>2 · The developer package</h3>
+<table>
+<tr><td>index.html</td><td>Every screen in flow order, by part, section and group, with desktop and mobile links. Start here.</td></tr>
+<tr><td>screens/5a · screens/5b</td><td>The code: one responsive .dc.html file per screen, plus the small runtime that renders it.</td></tr>
+<tr><td>tokens/</td><td>Colours, type, radii, shadows, sizes, breakpoints and motion as CSS variables and JSON.</td></tr>
+<tr><td>assets/ · fonts/</td><td>Every image used (logo, Nova and the Copilot characters, avatars, the Nova card background) and Google Sans.</td></tr>
+<tr><td>screens.csv</td><td>Each screen's part, section, group, file, props, and which screens it links to.</td></tr>
+<tr><td>README.md</td><td>The detailed reference: sections, patterns, links, open items.</td></tr>
+</table>
+<div class="note"><b>To open it:</b> unzip, then run <code>python3 -m http.server 8000</code> inside the folder and open <code>localhost:8000</code>. Opening files directly with file:// does not work (browsers block the scripts).</div>
+<h3>3 · Screen names</h3>
+<p><code>AREA-NUMBER</code> plus a short name, for example <code>RA-Q17-Unanswered</code>. In 5A: D dashboard, OB sign-up, QU qualifications, R readiness, VO orientation, RT role training, WT walkthrough, VC Validation Centre, RA Role Assessment. In 5B: WS workspace, ASG assignments, PC practice test, MV My Validations, DSC discussions, CAL calendar and meetings, PER performance, PRO career, QUAL qualifications, VP profile, SET settings, YA Your Assistant.</p>
+<div class="ft"><span>Credalio · Link 5 (Validator) design handoff · December 2026</span><span>2 / 3</span></div></div>
+
+<div class="pg"><div class="top"><img src="credalio-wordmark.png"><span>Link 5 · Developer guide</span></div><div class="ey">BUILD</div><h1>Five things to know before you build</h1>
+<ul>
+<li><b>One file per screen, not per device.</b> Each screen is responsive. The mobile board only previews the same file at 390 wide.</li>
+<li><b>States are props, not copies.</b> A board like QU-08 just shows the Qualifications source with <code>q="declined"</code>. Build one component with a prop. screens.csv lists every board's props.</li>
+<li><b>Values come from the code.</b> Treat the files as a precise reference for colour, size, spacing, radius, shadow and motion, and rebuild them in your own components. The tokens folder has the shared values.</li>
+<li><b>Build these patterns once:</b> the validator shell, the focus flow, the lesson player, the three-pane validation workspace, the outcome page, the drawer / bottom sheet, the Nova card and thinking state, and the info tooltip.</li>
+<li><b>Responsive rules:</b> breakpoints at 1080, 960 (the sidebar becomes a drawer) and 760. Touch targets are at least 44px. All motion turns off with "reduce motion".</li>
+</ul>
+<h3>Good to know</h3>
+<table>
+<tr><td>Links</td><td>Buttons that lead to another screen work in the package. Buttons that act on the page (Save, Send, Upload, Join Zoom), links into the other part, and links to other products (Credit Wallet in Link 1, creator and learner) are <code>#</code>. Use index.html to find a section in the other part.</td></tr>
+<tr><td>Copy</td><td>The client's content, trimmed where it overloaded a screen. UK spelling, with "organization" and "authorize" spelt with a z.</td></tr>
+<tr><td>Creio vs Credits</td><td>Creio (AI usage) is always gold with the gold coin. Credits (wallet) always use the cobalt "C" coin.</td></tr>
+<tr><td>Samples</td><td>Fees, earnings, scores, durations and dates are samples for the client to confirm. Exam questions 10–16 and 18–27 reuse the nine question formats shown.</td></tr>
+<tr><td>Font</td><td>Google Sans, from Google Fonts. Please confirm its licence before shipping; Google Sans Flex or Inter are the closest alternatives.</td></tr>
+</table>
+<div class="ft"><span>Credalio · Link 5 (Validator) design handoff · December 2026</span><span>3 / 3</span></div></div>
+</body></html>

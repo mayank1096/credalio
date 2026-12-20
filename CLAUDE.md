@@ -4,7 +4,7 @@
 - The designer directs and Claude builds. Keep chat replies SHORT; if the designer says "tldr", the reply was too long.
 - Give complete, honest answers up front, including what is missing or not done. Never say "enough" without listing what is not covered.
 - Commit and push after each change (`git push -u origin <current branch>`). Always commit as mayank1096: set `GIT_AUTHOR_NAME=mayank1096 GIT_AUTHOR_EMAIL=mayank1096@users.noreply.github.com` and the same `GIT_COMMITTER_*`, with no trailers. History was rewritten on 2026-11-03, so `git pull --rebase` before pushing.
-- Start each session by reading `docs/link3-plan.md`, which says what's done and what's next. Update it at the end of each batch.
+- Start each session by reading the current plan (`docs/learner-plan.md`), which says what’s done and what’s next. Update it at the end of each batch.
 - Full build log (every generator, blob id, past decision, by topic): see `docs/history.md` for how to open it. Grep it for details; never read it whole.
 
 - **Never mention Claude, Anthropic or "built by AI"** anywhere in what we deliver: canvases, handoff READMEs, zips, PDFs, screenshots, code comments, commit messages (no Co-Authored-By / Claude-Session trailers). Don't put artifact links in handoff files; say "link shared with this handoff". Check before every delivery: `grep -ri -E "claude|anthropic"` on design/handoff, both canvases and the unzipped packages must return nothing.
@@ -24,10 +24,11 @@
 - **Landing handoff DELIVERED-READY** (2026-11-17): `design/handoff/landing/` (README, tokens, assets, developer package zip, screenshots zip, screen book PDF, developer guide PDF). Build steps: `design/tools/landing/README.md`.
 - **Link 4 handoff DELIVERED-READY** (2026-11-17): `design/handoff/link4/` (same set as Landing). Missing 4 boards (STU-023, STU-020B solo + team, COL-001-SOLO) follow separately. Build steps: `design/tools/link4/README.md`.
 - **Link 5 handoff DELIVERED-READY** (2026-12-18): `design/handoff/link5/` (same set as Link 4; one package with `screens/5a` + `screens/5b`, 471 screens). Section-map boards left out. Build steps: `design/tools/link5/README.md`.
-- **NOW: new project (started 2026-10-27), two client links. Landing link FIRST, then Link 4. Read `docs/next-project.md` first.**
-  - **Link 4** = Course Studio + Manage Published Course: https://claude.ai/artifact/3RdUuYV5KDmaKATNxvRqyJ
-  - **Landing link** = landing page, learners, pricing, creators, validators: https://claude.ai/artifact/W174uLihc1ZtqgMRojf3M2
-  - Client instructions: `reference/link4/client-instructions.pdf`. Client canvases saved in `reference/link4/` and `reference/landing/`.
+- **NOW: Learner links (started 2026-12-20).** Read `docs/learner-plan.md` (plan, batches, progress) and `docs/learner-brief.md` (client direction) first.
+  - **Learner Link 1** = Learner, people & account: client canvas https://claude.ai/artifact/1wvFwfv9g38La8Lg7wshcZ
+  - **Learner Link 2** = Explore Learning: client canvas https://claude.ai/artifact/DRiumbWdYxv5GKE1aExXGX
+  - About 627 screens (Link 1 222, Link 2 405), desktop + mobile; three canvases (L1, L2A, L2B).
+  - Earlier projects (Landing, Link 4, Link 5) are delivered; their plans are `docs/next-project.md` and `docs/link5-plan.md`.
 - **Client reference** (content source only, about 98% correct): `reference/project/`. Screen list: `screens.md`.
 - **Artifact file limit:** 512 files per canvas version. Check the count before adding boards.
 
@@ -87,7 +88,7 @@
   - run `design/tools/audit.py` + `cleancss.py` (no unused CSS, no build comments or dates in code)
   - check that no page errors, broken images or broken links remain
   - link every new button to its destination (unwired = `href="#"`)
-  - update `screens.md` and `docs/link3-plan.md`
+  - update `screens.md` and the current plan (`docs/learner-plan.md`)
 - **Delivery tools** (reuse them for every link; Link 2 steps in `design/tools/link2/README.md`):
   - `design/tools/package.py`: offline developer package zip
   - `renderall.js` / `cmp.py` / `prep.sh`: render and pixel-compare

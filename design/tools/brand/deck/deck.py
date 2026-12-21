@@ -230,7 +230,7 @@ slide('', side('Components', ['A small set of shared pieces builds every screen.
 # illustrations
 ill = ('<div class="ill"><figure class="il big"><img src="landing-float-crop.png" alt=""><figcaption>The path · hero scenes</figcaption></figure>'
        + ''.join('<figure class="il"><img src="%s.webp" alt=""><figcaption>%s</figcaption></figure>' % (f, c) for f, c in
-                 (('check-inbox-v2', 'Waiting · check your inbox'), ('email-confirmed', 'Success · confirmed'), ('coming-soon', 'Coming soon'), ('add-credits', 'Wallet · add credits')))
+                 (('check-inbox-v2', 'Waiting · check your inbox'), ('email-confirmed', 'Success · confirmed')))
        + '</div>')
 slide('', side('Visual language · illustrations', ['Our illustrations show real people on their way somewhere: learners, creators and validators, drawn in soft blues with navy accents.',
                                                     'They live on white, fade softly at the edges and often follow a path that rises towards a flag. That path is the brand idea made visible: becoming.',

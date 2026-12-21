@@ -95,13 +95,13 @@ slide('', '<div class="cov-l">%s</div><div class="cov-m"><span>Brand guidelines<
 
 # 2 concept
 slide('Design concept', '<div class="cg"><img src="landing-paths-crop.png" alt=""></div><div class="cc"><h1 class="disp stag"><span>The feeling</span><span class="i1">of becoming</span></h1>'
-      '<div class="cr"><p class="lead">The identity of Credalio revolves around becoming: the quiet, steady feeling of turning into the next version of yourself. A design language that always shows where you are heading, how far you have come and what comes next.</p>'
+      '<div class="cr"><p class="lead">Credalio is built around one idea: becoming the next version of yourself. So every screen shows where you’re heading, how far you’ve come and what to do next.</p>'
       '<div class="cc-l">%s</div></div></div>' % logo(40))
 
 # 3 values
-VAL = [('Personal', 'It speaks to one person at a time. Credalio knows who you are and who you want to become, and every screen is shaped around that. Warm, human and never generic.'),
-       ('Calm', 'It removes rather than adds. Space breathes, one action leads each screen, and complexity stays out of sight until you need it. Premium through restraint.'),
-       ('Becoming', 'It always moves forward. Progress is visible, achievements are earned and verified, and Nova is there as a coach when guidance helps. A sense of direction on every page.')]
+VAL = [('Personal', 'Every learner sees their own goal, their own progress and their own next step. We write to one person, in a warm and human voice.'),
+       ('Calm', 'One main action per screen, plenty of space, and detail tucked away until someone needs it. When in doubt, we take something out.'),
+       ('Becoming', 'Progress is always visible, achievements are earned and verified, and Nova steps in as a coach when it can help.')]
 slide('Design values', '<div class="vg"><img src="landing-learner-think.webp" alt=""></div><div class="vl">%s</div>' % (''.join('<div><h2 class="disp">%s</h2><p>%s</p></div>' % v for v in VAL)))
 
 # 4 logo hero
@@ -122,7 +122,7 @@ tiles = [tile(logo(58), 'Credalio logo'), tile(mark(96), 'Credalio mark'), tile(
 slide('', side('Logo versions', ['Our logo comes in a few forms. The Credalio logo is the default, used wherever there is room for it.',
                                   'The mark, the open C made of five petals, is used where the full logo can’t fit: app icons, favicons and profile images.',
                                   'Inside the product, a small navy label can name the space you are in, as the validator app does today. The same rule applies to Learner and Creator: the label always sits to the right of the logo.'],
-                                 ['Logo files: SVG, in blue, navy and white']) + '<div class="g3">%s</div>' % ''.join(tiles), 'split')
+                                 ['Logo files: SVG and PNG, in logo blue, navy and white']) + '<div class="g3">%s</div>' % ''.join(tiles), 'split')
 
 # 6 clear space
 X = 30
@@ -136,7 +136,7 @@ col_tiles = [('#FFFFFF', '#1E4497', 'Logo blue on white'), ('#EAF0FF', '#1E4497'
              ('#1652F0', '#FFFFFF', 'White on cobalt'), ('#0B1433', '#FFFFFF', 'White on navy'), ('#1E4497', '#FFFFFF', 'White on logo blue')]
 slide('', side('Logo colour', ['We use the logo in logo blue, navy or white. That’s it.',
                                 'On white and the light blues, use logo blue. On cobalt, navy or logo blue, use white.',
-                                'On the Nova gradient and other soft backgrounds, use logo blue. Never place the logo on a photo without a calm, even area behind it.']) +
+                                'On the Nova gradient and other soft backgrounds, use logo blue. On a photo, place it only over a plain, even area.']) +
       '<div class="g3 sq">%s</div>' % ''.join('<figure class="tl" style="background:%s;%s"><div class="tl-in">%s</div><figcaption style="color:%s">%s</figcaption></figure>' % (bg, 'box-shadow:inset 0 0 0 1.5px #E6EAF3' if bg == '#FFFFFF' else '', logo(46, fg), ink(bg) if bg not in ('#FFFFFF', '#EAF0FF', '#F7F9FD') else '#5B6582', cap) for bg, fg, cap in col_tiles), 'split')
 
 # 8 don'ts
@@ -146,13 +146,13 @@ dont = [('<div style="transform:scaleX(1.45)">%s</div>' % logo(40), 'Don’t str
         (logo(44, '#9DB8F7'), 'Not enough contrast', '#EAF0FF'),
         ('<div style="position:relative"><div style="position:absolute;left:5px;top:6px">%s</div><div style="position:relative">%s</div></div>' % (logo(44, '#9DB8F7'), logo(44)), 'Don’t add effects or shadows', '#F5F7FB'),
         (logo(44, '#7EA0F7'), 'Don’t fade the logo', '#1652F0')]
-slide('', side('Logo · please don’t', ['A few things that weaken the logo. When in doubt, use the logo as it comes, in one of the three colours, on a calm background.']) +
+slide('', side('Logo · please don’t', ['Common mistakes to avoid. When in doubt, use the logo as supplied, in one of the three colours, on a plain background.']) +
       '<div class="g3 sq">%s</div>' % ''.join('<figure class="tl no" style="background:%s"><div class="tl-in">%s</div><i class="slash"></i><figcaption style="color:%s">%s</figcaption></figure>' % (bg, inner, '#FFFFFF' if bg == '#1652F0' else '#5B6582', cap) for inner, cap, bg in dont), 'split')
 
 # 9 navy & white
 def sw(name, hx, h=120, extra=''):
     return '<div class="sw" style="background:%s;height:%dpx;color:%s;%s"><span>%s</span><span>%s</span></div>' % (hx, h, ink(hx), extra, name, hx)
-slide('', side('Navy & white', ['Credalio is built on navy and white. Navy carries every word; white gives everything room. Together they make the product feel calm and premium.',
+slide('', side('Navy & white', ['Credalio is built on navy and white: navy for text, white for space. Most screens are mostly these two.',
                                  'Text is always navy or white. Colour is for actions, status and moments, never for body text.',
                                  'Mist and the soft blues sit between them: backgrounds, cards and quiet surfaces.']) +
       '<div class="stack">%s%s<div class="row3">%s%s%s</div></div>' % (sw('Navy', '#0B1433', 400), sw('White', '#FFFFFF', 220, 'box-shadow:inset 0 0 0 1.5px #E6EAF3'),
@@ -188,23 +188,23 @@ slide('', side('Colour combinations', ['Use these pairs to keep every screen rea
       '<div class="g3 cmb">%s</div>' % ''.join(aa(b, i) for b, i in combos), 'split')
 
 # 13 typeface
-slide('', side('Typeface', ['Google Sans is our one typeface. Its geometric, open shapes feel friendly and intelligent, and it stays clear from a 12 px label to a 96 px headline.',
+slide('', side('Typeface', ['Google Sans is our one typeface. Its open, geometric shapes are friendly and easy to read, from a 12 px label to a 96 px headline.',
                              'We use three weights. 600 for headings, buttons and key values; 500 for labels, tags and chips; 400 for everything you read.',
                              'One family keeps the product calm. Hierarchy comes from size and weight, never from a second font.'], ['Google Fonts · Google Sans']) +
       '<div class="tf"><div class="tfw"><div class="lab hd">Font weights</div><p class="w4">400 · Regular</p><p class="w5">500 · Medium</p><p class="w6">600 · Semibold</p></div>'
       '<h1 class="tfn">Google Sans</h1><div class="tfg"><p>AaBbCcDdEeFfGgHhIiJj<br>KkLlMmNnOoPpQqRrSsTt<br>UuVvWwXxYyZz</p><p>0123456789<br>!?@#$€£%&amp;*()<br>“Becoming”</p></div></div>', 'split')
 
 # 14 type scale
-SC = [('Display', 'Google Sans 600', '72 / 1.04', '−3%', '<p class="ts d">Become who you’re becoming</p>'),
+SC = [('Display', 'Google Sans 600', '72 / 1.04', '−3%', '<p class="ts d">Build the skills for your next role</p>'),
       ('Heading 1', 'Google Sans 600', '36 / 1.12 · mobile 24', '−3%', '<p class="ts h1">Your learning, shaped around you</p>'),
       ('Heading 2', 'Google Sans 600', '24 / 1.2', '−2%', '<p class="ts h2">Three steps to your first credential</p>'),
       ('Body', 'Google Sans 400', '16 / 1.55', '0', '<p class="ts b">Nova looks at your goal and what you already know, then suggests the next step that moves you forward.</p>'),
       ('Button', 'Google Sans 600', '15.5', '0', '<span class="btn">Continue learning<span class="ar">%s</span></span>' % ARROW),
       ('Label · tag', 'Google Sans 500', '13 / 12', '0', '<p class="ts l">In progress · 3 of 5 complete</p>')]
-slide('', side('Type usage & scaling', ['How our sizes work together. Headings are tight and confident, body text is generous and easy to read.',
+slide('', side('Type usage & scaling', ['How our sizes work together. Headings are set tight; body text gets room to breathe.',
                                          'On mobile, H1 drops to 24 and body stays at 14–15. Never set body text below 14 px.']) +
       '<div class="scale"><div class="sh"><span></span><span>Typeface & weight</span><span>Size / line height</span><span>Letter spacing</span></div>%s</div>'
-      % ''.join('<div class="sr"><div>%s</div><span>%s</span><span>%s</span><span>%s</span></div>' % (ex, f, z, ls) for _, f, z, ls, ex in SC), 'split')
+      % ''.join('<div class="sr"><div><small class="role">%s</small>%s</div><span>%s</span><span>%s</span><span>%s</span></div>' % (n, ex, f, z, ls) for n, f, z, ls, ex in SC), 'split')
 
 # 15 icons
 fi = ''.join('<span>%s</span>' % ico(b) for b in ICONS[:40])
@@ -232,9 +232,9 @@ ill = ('<div class="ill"><figure class="il big"><img src="landing-float-crop.png
        + ''.join('<figure class="il"><img src="%s.webp" alt=""><figcaption>%s</figcaption></figure>' % (f, c) for f, c in
                  (('check-inbox-v2', 'Waiting · check your inbox'), ('email-confirmed', 'Success · confirmed')))
        + '</div>')
-slide('', side('Visual language · illustrations', ['Our illustrations show real people on their way somewhere: learners, creators and validators, drawn in soft blues with navy accents.',
-                                                    'They live on white, fade softly at the edges and often follow a path that rises towards a flag. That path is the brand idea made visible: becoming.',
-                                                    'Use them for moments that matter: welcome, waiting, success, empty and coming-soon states. Never as decoration on busy screens.']) + ill, 'split')
+slide('', side('Visual language · illustrations', ['Our illustrations show people on their way somewhere: learners, creators and validators, drawn in soft blues with navy accents.',
+                                                    'They sit on white, fade out at the edges and often follow a path that rises towards a flag, which is our idea of becoming, drawn.',
+                                                    'Use them for welcome, waiting, success, empty and coming-soon states, not as decoration on busy screens.']) + ill, 'split')
 
 # 17 Nova
 nova = ('<div class="nv"><div class="nvc"><div class="nvh"><span class="nva"><img src="copilot-nova.webp" alt=""></span><div><b>Nova</b><small>Your learning coach</small></div></div>'

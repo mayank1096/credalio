@@ -22,8 +22,8 @@ p{margin:0}
 /* concept */
 .cg{position:absolute;left:0;right:0;bottom:0;line-height:0}
 .cg img{width:1920px;height:auto;display:block}
-.cc{position:absolute;left:120px;right:120px;top:120px;display:flex;justify-content:space-between;align-items:flex-end}
-.stag{font-size:132px;white-space:nowrap}
+.cc{position:absolute;left:120px;right:120px;top:92px;display:flex;justify-content:space-between;align-items:flex-end}
+.stag{font-size:118px;white-space:nowrap}
 .stag span{display:block}
 .stag .i1{padding-left:120px;color:#1652F0}
 .lead{margin:0 0 14px;max-width:560px;font-size:22px;line-height:1.5;color:#3A4566}
@@ -199,3 +199,5 @@ p{margin:0}
 .il.big{position:relative}
 .il.big img{object-fit:cover;object-position:center bottom;padding:0;width:100%;height:100%}
 .il.big figcaption{position:absolute;left:0;bottom:0}
+
+.role{display:block;font-size:13px;font-weight:500;color:#8A93AD;margin-bottom:10px}

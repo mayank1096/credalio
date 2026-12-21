@@ -4,9 +4,12 @@ import os, re, sys, json, shutil, math
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, '..', '..', '..')  # design/
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-for f in ('copilot-nova', 'copilot-maya', 'copilot-alex', 'copilot-sage', 'profile-bg'):
+for f in ('copilot-nova', 'copilot-maya', 'copilot-alex', 'copilot-sage', 'profile-bg', 'landing-paths', 'landing-learner-think', 'landing-float', 'check-inbox-v2', 'email-confirmed', 'coming-soon', 'add-credits'):
     shutil.copy(os.path.join(D, 'illustrations', f + '.webp'), OUT)
 shutil.copy(os.path.join(D, 'handoff/build/credalio-link5-developer-package/fonts/GoogleSans-latin.woff2'), OUT)
+for f in ('landing-paths', 'landing-float'):  # crop the transparent margins so the scene fills its frame
+    im = Image.open(os.path.join(D, 'illustrations', f + '.webp')).convert('RGBA')
+    a = im.split()[3].point(lambda v: 255 if v > 24 else 0); im.crop(a.getbbox()).save(os.path.join(OUT, f + '-crop.png'))
 
 def svgpath(f):
     s = open(os.path.join(HERE, f)).read()
@@ -44,6 +47,7 @@ CREIO = ('<svg width="%d" height="%d" viewBox="0 0 64 64"><defs><linearGradient 
          '<linearGradient id="gb%s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9CF5A"/><stop offset="1" stop-color="#E2A024"/></linearGradient></defs><circle cx="32" cy="34" r="29" fill="#B8740A" opacity=".35"/>'
          '<circle cx="32" cy="32" r="29" fill="url(#ga%s)"/><circle cx="32" cy="32" r="22" fill="url(#gb%s)" stroke="#FFF1C2" stroke-opacity=".7" stroke-width="1.5"/><path d="M32 18l2.9 9.3 9.3 2.9-9.3 2.9L32 42.4l-2.9-9.3-9.3-2.9 9.3-2.9z" fill="#FFF8DF"/>'
          '<ellipse cx="23" cy="19" rx="9" ry="5" fill="#FFFFFF" opacity=".35" transform="rotate(-30 23 19)"/></svg>')
+def ccoin(s): return '<svg width="%d" height="%d" viewBox="0 0 64 64"><circle cx="32" cy="34" r="29" fill="#0E3BB8"/><circle cx="32" cy="32" r="29" fill="#1652F0"/><circle cx="32" cy="32" r="22" fill="none" stroke="#6E96FF" stroke-width="1.5"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="GS" font-weight="700" font-size="28" fill="#FFFFFF">C</text></svg>' % (s, s)
 _cn = [0]
 def creio(s):
     _cn[0] += 1; k = str(_cn[0]); return CREIO % (s, s, k, k, k, k)
@@ -90,15 +94,15 @@ def slide(label, body, cls='', foot=True):
 slide('', '<div class="cov-l">%s</div><div class="cov-m"><span>Brand guidelines</span></div><div class="cov-b"><b>Credalio</b><span>%s</span></div>' % (logo(118, '#FFFFFF'), VER), 'dark')
 
 # 2 concept
-slide('Design concept', '<div class="cg">%s</div><div class="cc"><h1 class="disp stag"><span>The feeling</span><span class="i1">of becoming</span></h1>'
-      '<p class="lead">The identity of Credalio revolves around becoming: the quiet, steady feeling of turning into the next version of yourself. A design language that always shows where you are heading, how far you have come and what comes next.</p>'
-      '<div class="cc-l">%s</div></div>' % (concept_grid(), logo(40)))
+slide('Design concept', '<div class="cg"><img src="landing-paths-crop.png" alt=""></div><div class="cc"><h1 class="disp stag"><span>The feeling</span><span class="i1">of becoming</span></h1>'
+      '<div class="cr"><p class="lead">The identity of Credalio revolves around becoming: the quiet, steady feeling of turning into the next version of yourself. A design language that always shows where you are heading, how far you have come and what comes next.</p>'
+      '<div class="cc-l">%s</div></div></div>' % logo(40))
 
 # 3 values
 VAL = [('Personal', 'It speaks to one person at a time. Credalio knows who you are and who you want to become, and every screen is shaped around that. Warm, human and never generic.'),
        ('Calm', 'It removes rather than adds. Space breathes, one action leads each screen, and complexity stays out of sight until you need it. Premium through restraint.'),
        ('Becoming', 'It always moves forward. Progress is visible, achievements are earned and verified, and Nova is there as a coach when guidance helps. A sense of direction on every page.')]
-slide('Design values', '<div class="vg">%s</div><div class="vl">%s</div>' % (mark_dots(), ''.join('<div><h2 class="disp">%s</h2><p>%s</p></div>' % v for v in VAL)))
+slide('Design values', '<div class="vg"><img src="landing-learner-think.webp" alt=""></div><div class="vl">%s</div>' % (''.join('<div><h2 class="disp">%s</h2><p>%s</p></div>' % v for v in VAL)))
 
 # 4 logo hero
 slide('', '<div class="hero">%s</div>' % logo(170))
@@ -117,13 +121,13 @@ tiles = [tile(logo(58), 'Credalio logo'), tile(mark(96), 'Credalio mark'), tile(
          tile('<div class="lk">%s%s</div>' % (logo(40), lab_tag('Validator')), 'With product label · Validator')]
 slide('', side('Logo versions', ['Our logo comes in a few forms. The Credalio logo is the default, used wherever there is room for it.',
                                   'The mark, the open C made of five petals, is used where the full logo can’t fit: app icons, favicons and profile images.',
-                                  'Inside the product, a small navy label names the space you are in: Learner, Creator or Validator. It always sits to the right of the logo.'],
+                                  'Inside the product, a small navy label can name the space you are in, as the validator app does today. The same rule applies to Learner and Creator: the label always sits to the right of the logo.'],
                                  ['Logo files: SVG, in blue, navy and white']) + '<div class="g3">%s</div>' % ''.join(tiles), 'split')
 
 # 6 clear space
-X = 34
+X = 30
 cs = ('<div class="csw"><div class="csb" style="padding:%dpx">%s<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>'
-      '<div class="csx"><span>x</span> = height of the mark’s petal</div></div>') % (X * 1.6, logo(120, '#1E4497', 'style="position:relative;z-index:1"'))
+      '<div class="csx"><span>x</span> = height of the mark’s petal</div></div>') % (X, logo(120, '#1E4497', 'style="position:relative;z-index:1"'))
 slide('', side('Logo clear space', ['To give the logo room to breathe, keep a clear space around it equal to the height of one petal of the mark, marked x.',
                                      'Nothing enters this space: no text, no edges, no other logos. The minimum width is 96 px on screen and 24 mm in print.']) + '<div class="panel cs">%s</div>' % cs, 'split')
 
@@ -140,8 +144,8 @@ dont = [('<div style="transform:scaleX(1.45)">%s</div>' % logo(40), 'Don’t str
         ('<div style="transform:rotate(-12deg)">%s</div>' % logo(44), 'Don’t rotate the logo', '#F5F7FB'),
         (logo(44, '#2BB673'), 'Don’t recolour the logo', '#F5F7FB'),
         (logo(44, '#9DB8F7'), 'Not enough contrast', '#EAF0FF'),
-        ('<div style="filter:drop-shadow(0 8px 10px rgba(11,20,51,.45))">%s</div>' % logo(44), 'Don’t add effects or shadows', '#F5F7FB'),
-        ('<div style="opacity:.35">%s</div>' % logo(44, '#FFFFFF'), 'Don’t use opacity on the logo', '#1652F0')]
+        ('<div style="position:relative"><div style="position:absolute;left:5px;top:6px">%s</div><div style="position:relative">%s</div></div>' % (logo(44, '#9DB8F7'), logo(44)), 'Don’t add effects or shadows', '#F5F7FB'),
+        (logo(44, '#7EA0F7'), 'Don’t fade the logo', '#1652F0')]
 slide('', side('Logo · please don’t', ['A few things that weaken the logo. When in doubt, use the logo as it comes, in one of the three colours, on a calm background.']) +
       '<div class="g3 sq">%s</div>' % ''.join('<figure class="tl no" style="background:%s"><div class="tl-in">%s</div><i class="slash"></i><figcaption style="color:%s">%s</figcaption></figure>' % (bg, inner, '#FFFFFF' if bg == '#1652F0' else '#5B6582', cap) for inner, cap, bg in dont), 'split')
 
@@ -169,7 +173,7 @@ UI = [('White', '#FFFFFF'), ('Mist', '#F7F9FD'), ('Soft blue 1', '#F5F8FF'), ('S
 uir = ''.join('<div class="tr3">%s</div>' % ''.join(sw(n, h, 140, 'box-shadow:inset 0 0 0 1.5px #E6EAF3' if h == '#FFFFFF' else '') for n, h in UI[i:i + 3]) for i in range(0, 12, 3))
 slide('', side('Interface colours', ['The product needs a few more quiet colours for hierarchy: surfaces, dividers and secondary text.',
                                       'Surfaces go from white to mist and the soft blues. Lines separate with 1.5 px hairlines rather than boxes. Text steps down from navy through the inks to the faded label.',
-                                      'Every text colour here passes WCAG AA on white for its intended size.']) +
+                                      'Navy and the four inks pass WCAG AA for body text on white. The faded label is only for short labels and hints, never for sentences.']) +
       '<div class="tones">%s<div class="tr3 two">%s%s</div></div>' % (uir, sw('Error border', '#D92D20', 140), sw('Error text', '#B42318', 140)), 'split')
 
 # 12 combinations
@@ -223,9 +227,18 @@ slide('', side('Components', ['A small set of shared pieces builds every screen.
                                'Cards use a 16–22 px radius with 1.5 px borders, and hairlines separate what’s inside. Selected options are soft blue with a cobalt border, so they never look like the primary button.',
                                'Progress always travels along a cobalt line.']) + comp, 'split')
 
+# illustrations
+ill = ('<div class="ill"><figure class="il big"><img src="landing-float-crop.png" alt=""><figcaption>The path · hero scenes</figcaption></figure>'
+       + ''.join('<figure class="il"><img src="%s.webp" alt=""><figcaption>%s</figcaption></figure>' % (f, c) for f, c in
+                 (('check-inbox-v2', 'Waiting · check your inbox'), ('email-confirmed', 'Success · confirmed'), ('coming-soon', 'Coming soon'), ('add-credits', 'Wallet · add credits')))
+       + '</div>')
+slide('', side('Visual language · illustrations', ['Our illustrations show real people on their way somewhere: learners, creators and validators, drawn in soft blues with navy accents.',
+                                                    'They live on white, fade softly at the edges and often follow a path that rises towards a flag. That path is the brand idea made visible: becoming.',
+                                                    'Use them for moments that matter: welcome, waiting, success, empty and coming-soon states. Never as decoration on busy screens.']) + ill, 'split')
+
 # 17 Nova
 nova = ('<div class="nv"><div class="nvc"><div class="nvh"><span class="nva"><img src="copilot-nova.webp" alt=""></span><div><b>Nova</b><small>Your learning coach</small></div></div>'
-        '<div class="nvpg"><div><b>Data Foundations</b><span>8 of 10 lessons</span></div><i><u style="width:80%%"></u></i></div><div class="nvt"><span class="orb"><i></i></span><span>Looking at your goal and this week’s plan…</span></div>'
+        '<div class="nvpg"><div><b>Data Foundations</b><span>8 of 10 lessons</span></div><i><u style="width:80%%"></u></i></div><div class="nvt"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="none" stroke="#DCE5FB" stroke-width="3"/><path d="M11 2.5a8.5 8.5 0 0 1 8.5 8.5" fill="none" stroke="#1652F0" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3.5" fill="#1652F0"/></svg><span>Looking at your goal and this week’s plan…</span></div>'
         '<p class="nvm">You’re two lessons from finishing Data Foundations. Want to do the next one tonight? It takes about 20 minutes.</p>'
         '<div class="crow"><span class="btn sm">Start lesson<span class="ar">%s</span></span><span class="ghost sm">Not now</span></div></div>'
         '<div class="nvch">%s</div></div>') % (ARROW, ''.join('<figure><div class="nvp"><img src="copilot-%s.webp" alt=""></div><figcaption>%s</figcaption></figure>' % (n.lower(), n) for n in ('Nova', 'Maya', 'Alex', 'Sage')))
@@ -236,9 +249,9 @@ slide('', side('Nova · your coach', ['Nova is a personal coach, not a chatbot. 
 # 18 currencies & status
 cur = ('<div class="cur">'
        '<figure class="panel"><div class="cbig">%s</div><b>Creio</b><p>Powers Nova and every AI action. Always gold: the coin, a warm gold surface and brown text.</p><span class="cpill">%s 1,240 Creio</span></figure>'
-       '<figure class="panel"><div class="cbig"><i class="ccoin">C</i></div><b>Credits</b><p>The wallet for courses and services. Always the cobalt C coin, never gold.</p><span class="cpill cb"><i class="ccoin sm">C</i> 320 Credits</span></figure>'
+       '<figure class="panel"><div class="cbig">%s</div><b>Credits</b><p>The wallet for courses and services. Always the cobalt C coin, never gold.</p><span class="cpill cb">%s 320 Credits</span></figure>'
        '<figure class="panel st"><b>Status</b><div class="strow"><i style="background:#2BB673"></i><span>Complete</span><i style="background:#1652F0"></i><span>In progress</span><i style="background:#D68C14"></i><span>Action needed</span><i style="background:#AEB6CC"></i><span>Not started · in review · declined</span></div>'
-       '<p>Status colour always comes with a word or an icon, never colour alone. No rainbow, no emoji.</p></figure></div>') % (creio(150), creio(22))
+       '<p>Status colour always comes with a word or an icon, never colour alone. No rainbow, no emoji.</p></figure></div>') % (creio(150), creio(22), ccoin(150), ccoin(22))
 slide('', side('Value & status', ['Two currencies live in Credalio, and they must never be confused. Creio is gold. Credits are cobalt.',
                                    'Four status colours tell people where things stand, the same way on every screen.']) + cur, 'split')
 

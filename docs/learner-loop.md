@@ -57,7 +57,7 @@ Any board under 8 is redesigned from its job, not tweaked, then re-rendered and 
 - micro-interactions present where they add meaning, calm, reduced-motion safe
 Fix everything.
 
-(5) FRESH REVIEW. Spawn a reviewer subagent that gets only the screenshots, learner-quality-rules.md and two reference screens, with no access to my reasoning. References until learner screens exist: R-09h-Experience and D-06-ActiveWork in canvas 5A; after batch 1, the two best-scored learner screens. Also give it docs/learner-brief.md. It must score every board and list every crowding, laziness, Become Engine, Nova-coaching, overload and consistency problem, and any spot where a micro-interaction would add meaning. Fix every finding, and apply each fix to every screen and state with the same pattern, desktop and mobile, on every learner canvas.
+(5) FRESH REVIEW. Spawn a reviewer subagent that gets only the screenshots, learner-quality-rules.md, docs/learner-brief.md and two reference screens, with no access to my reasoning. References until learner screens exist: R-09h-Experience and D-06-ActiveWork in canvas 5A; after batch 1, the two best-scored learner screens. It must score every board and list every crowding, laziness, Become Engine, Nova-coaching, overload and consistency problem, and any spot where a micro-interaction would add meaning. Fix every finding, and apply each fix to every screen and state with the same pattern, desktop and mobile, on every learner canvas.
 
 (6) SHIP.
 - audit.py + cleancss.py

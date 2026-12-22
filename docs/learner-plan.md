@@ -58,7 +58,7 @@ Create each canvas from the Design artifact type when its first batch starts; re
 After batch 21: audit, then handoff (same set as Link 5; tools in `design/tools/link5/`).
 
 ## How each batch runs (same as Link 5)
-To run it unattended, paste the loop in `docs/learner-loop.md` into a new chat.
+To run it unattended, paste the loop in `docs/learner-loop.md` into a new chat. **Read `docs/learner-quality-rules.md` first**: the designer's real complaints, with hard spacing numbers.
 1. Read the client boards for the batch (content only). Apply the designer's rule in `CLAUDE.md`: think from scratch, $24k quality.
 2. Build with the shared kit (`design/generator/landing3/kit.py` values, `design/generator/link5/v5kit.py` shell patterns): one responsive source per screen, states as variants, desktop + mobile boards.
 3. Run `docs/batch-quality-prompt.md` on the batch and fix everything.

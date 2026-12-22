@@ -24,7 +24,7 @@
 - **Landing handoff DELIVERED-READY** (2026-11-17): `design/handoff/landing/` (README, tokens, assets, developer package zip, screenshots zip, screen book PDF, developer guide PDF). Build steps: `design/tools/landing/README.md`.
 - **Link 4 handoff DELIVERED-READY** (2026-11-17): `design/handoff/link4/` (same set as Landing). Missing 4 boards (STU-023, STU-020B solo + team, COL-001-SOLO) follow separately. Build steps: `design/tools/link4/README.md`.
 - **Link 5 handoff DELIVERED-READY** (2026-12-18): `design/handoff/link5/` (same set as Link 4; one package with `screens/5a` + `screens/5b`, 471 screens). Section-map boards left out. Build steps: `design/tools/link5/README.md`.
-- **NOW: Learner links (started 2026-12-20).** Read `docs/learner-plan.md` (plan, batches, progress) and `docs/learner-brief.md` (client direction) first. The unattended build loop is in `docs/learner-loop.md`.
+- **NOW: Learner links (started 2026-12-20).** Read `docs/learner-plan.md` (plan, batches, progress) and `docs/learner-brief.md` (client direction) first. The unattended build loop is in `docs/learner-loop.md`; the rules it enforces (every past designer complaint + hard spacing numbers) are in `docs/learner-quality-rules.md`.
   - **Learner Link 1** = Learner, people & account: client canvas https://claude.ai/artifact/1wvFwfv9g38La8Lg7wshcZ
   - **Learner Link 2** = Explore Learning: client canvas https://claude.ai/artifact/DRiumbWdYxv5GKE1aExXGX
   - About 627 screens (Link 1 222, Link 2 405), desktop + mobile; three canvases (L1, L2A, L2B).

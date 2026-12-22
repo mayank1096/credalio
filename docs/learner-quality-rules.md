@@ -54,6 +54,18 @@ Rules that go with the numbers:
 7. **Desktop uses the width**: actions top right level with the heading; secondary actions beside, not below; bars, rails and dialog buttons full width.
 8. **Mobile is designed separately**: H1 24, body 14–15, one-line rows (left and right text on one line), full-width primary, 2 buttons max per row, chevron rows instead of repeated "View" buttons, swipe chip rows, accordions for secondary content.
 
+## Micro-interactions (add where they mean something)
+
+Plan one or two per screen in the THINK step. Good uses, all in keeping with "the feeling of becoming":
+- progress that fills when the screen opens (course, journey, goal, streak, wallet balance)
+- the cobalt path: the current node lights up, completed nodes settle, the line draws towards the next step
+- a milestone or achievement moment: the emblem lands, confetti only on real success screens
+- Nova's thinking state before every reply (existing `nv-think`), and Nova's card easing in when it has a next step
+- numbers that count up (score, hours, credits earned)
+- cards, options and chips answering hover, press and selection; a saved or added item confirming itself
+- skeletons that resolve smoothly while content loads
+Rules: calm and quick (200–600 ms, ease-out), never looping for attention, never blocking reading. They only run in canvas Play mode and must switch off under `prefers-reduced-motion`. No motion on every element: one or two meaningful moments per screen.
+
 ## Consistency rules
 
 - Reuse the kit (`ds-*`, tipx, `ko-*` outcome layout, Nova card + thinking state, coins). If something is missing, add it to the kit, then use it.

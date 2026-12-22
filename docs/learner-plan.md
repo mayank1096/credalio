@@ -14,6 +14,10 @@ Every real screen gets desktop (1440) + mobile (390): about 1,250 boards. Notes/
 Placeholders ("Stub-…") point to other links; wire those buttons to `#` or to our existing boards.
 Counts are approximate (sorted by board name and size).
 
+## Agreement (2026-12-21)
+$3,400 for both learner links, 2–3 weeks. Milestones: $1,200 to activate, $1,100 after complete delivery, $1,100 after revisions.
+Brand guidelines deck for the client: `design/brand/` (built by `design/tools/brand/deck/deck.py`); reuse its colours, type and logo SVGs.
+
 ## The feeling (from the client, never lose it)
 Credalio's **Become Engine**: not a course platform, an experience that helps people become the next version of themselves.
 - Every screen answers: **where am I heading, how far have I come, why it matters, what have I achieved** (direction, progress, purpose, achievement).
